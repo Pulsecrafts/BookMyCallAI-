@@ -19,4 +19,4 @@
 <script src="app.js"></script><script>const{$,state,saveState,requireAuth,shell}=BMC;if(requireAuth()){shell("agent.html");const s=state(),f=$("#f");
 Object.entries(s.agent).forEach(([k,v])=>{if(f.elements[k])f.elements[k].type==="checkbox"?f.elements[k].checked=!!v:f.elements[k].value=v});
 f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));["recordCalls","reviewRequests","missedTextBack","twoWaySms","reminders","reminder24h","reminder2h","reviewEngine"].forEach(k=>d[k]=!!d[k]);Object.assign(s.agent,d);saveState(s);bmcTrack("agent_saved");$("#st").textContent="Saved ✓";$("#st").className="form-status ok"};}
-</script><script src="pwa.js"></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

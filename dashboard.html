@@ -27,4 +27,4 @@ $("#integrations").innerHTML=(s.integrations||[]).map(([n,st])=>`<p><strong>${es
 $("#bookings").innerHTML=s.bookings.map(b=>`<article class="booking-card"><strong>${esc(b.when)}</strong><p>${esc(b.customer)} — ${esc(b.job)}</p><p><span class="badge badge-green">${esc(b.status)}</span></p></article>`).join("");
 $("#csv").onclick=()=>{const csv="time,caller,phone,reason,outcome,duration\n"+c.map(x=>[x.time,x.caller,x.phone,x.reason,x.outcome,x.duration].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="bookmycall-calls.csv";a.click();bmcTrack("export_csv")};}
-</script><script src="pwa.js"></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

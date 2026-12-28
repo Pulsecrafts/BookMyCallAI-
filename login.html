@@ -14,4 +14,4 @@
 <script src="app.js"></script><script>const{$,read,hash}=BMC;$("#f").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const email=d.email.trim().toLowerCase();
 const pass=await hash(d.password);const u=read("bmc_users",[]).find(x=>x.email===email&&x.pass===pass);
 if(!u){$("#st").textContent="Email or password not recognised in this browser.";$("#st").className="form-status err";return}
-localStorage.setItem("bmc_session",email);bmcTrack("login");const n=new URLSearchParams(location.search).get("next");location.href=/^[a-z-]+\.html$/.test(n||"")?n:"dashboard.html"};</script><script src="pwa.js"></script></body></html>
+localStorage.setItem("bmc_session",email);bmcTrack("login");const n=new URLSearchParams(location.search).get("next");location.href=/^[a-z-]+\.html$/.test(n||"")?n:"dashboard.html"};</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

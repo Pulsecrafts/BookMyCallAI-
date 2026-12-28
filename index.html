@@ -39,7 +39,7 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">For HVAC &amp; dental practices in the USA</p>
-      <h1>Every missed call is a job your competitor books.</h1>
+      <h1>Every missed call is a job your <span class="grad-text">competitor books.</span></h1>
       <p class="lead">BookMyCall AI answers after-hours and overflow calls in <strong>English and Spanish</strong>, books the appointment, triages emergencies, <strong>texts back missed calls</strong>, sends reminders and Google review requests — so you wake up to booked jobs, not voicemails. <strong>14-day free trial.</strong></p>
 
       <div class="trade-toggle" role="tablist" aria-label="Choose your trade">
@@ -60,14 +60,19 @@
         <li>✓ Missed-call text-back + two-way SMS</li>
         <li>✓ Reminders + Google review engine</li>
       </ul>
+      <div class="trust-strip" aria-label="Highlights"><span>14-day free trial</span><span>No new phone number</span><span>Live in days</span><span>Cancel in-app</span></div>
     </div>
 
+    <div class="hero-visual">
+    <div class="float-chip chip-a" aria-hidden="true"><span class="chip-ico">📅</span><span>Booked<small>Tomorrow 8–10 AM</small></span></div>
+    <div class="float-chip chip-b" aria-hidden="true"><span class="chip-ico">💬</span><span>Text-back sent<small>Missed call recovered</small></span></div>
     <div class="hero-card" aria-label="Sample call summary">
       <div class="hero-card-head">
         <span class="live-dot" aria-hidden="true"></span>
         <strong>Call answered · 11:42 PM</strong>
         <span class="badge badge-green">Booked</span>
       </div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="mini-transcript" id="heroTranscript">
         <p><span>Caller</span> “Our AC stopped cooling and it's 89 degrees inside.”</p>
         <p><span>Mia</span> “I'm sorry — let's get a tech out. Is anyone elderly or a baby at home? … I can book tomorrow 8–10 AM, or escalate tonight's on-call tech.”</p>
@@ -80,6 +85,7 @@
         <div><dt>Sent to you</dt><dd>Text + email + dashboard</dd></div>
       </dl>
       <p class="fineprint">Illustrative sample. Your receptionist uses your services, hours, service area, and pricing rules.</p>
+    </div>
     </div>
   </section>
 
@@ -344,5 +350,5 @@
 
 <script>/* Analytics placeholder: set BMC_ANALYTICS_ID + load GA4/Plausible after consent in production. */window.BMC_ANALYTICS_ID="";</script>
 <script src="app.js"></script><script src="script.js"></script>
-<script src="pwa.js"></script></body>
+<script src="premium.js"></script><script src="pwa.js"></script></body>
 </html>

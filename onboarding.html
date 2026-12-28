@@ -35,4 +35,4 @@ else{c.innerHTML=`<h2>Calendar & booking</h2><form class="app-form" id="f"><div 
 <label>Buffer between jobs<select name="buffer">${["None","15 min","30 min","60 min"].map(t=>`<option ${s.calendar.buffer===t?"selected":""}>${t}</option>`).join("")}</select></label></div>
 <p class="fineprint">Calendar connection is completed with our team during setup (OAuth link sent by email). Status: <strong>${s.calendar.connected?"Connected":"Pending setup"}</strong></p></form>${nav(1,"Finish — configure agent →")}`;
 bind(()=>{Object.assign(s.calendar,Object.fromEntries(new FormData($("#f"))));saveState(s)});}}
-render();}</script><script src="pwa.js"></script></body></html>
+render();}</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

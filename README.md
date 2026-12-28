@@ -17,7 +17,8 @@ sells it and captures demo leads.
 | Path | What it is |
 |---|---|
 | `index.html` | Landing page: hero, trade toggle (HVAC/Dental), demo simulator, dashboard mock, pricing, lead form, FAQ |
-| `styles.css` | Indigo/violet + coral theme, mobile responsive |
+| `styles.css` / `app.css` | Premium light indigo/violet/coral glass UI: gradient hero, animated call card + waveform, floating chips, glass cards, styled comparison/pricing/dashboard, mobile responsive, reduced-motion safe |
+| `premium.js` | Progressive micro-interactions: scroll reveal, animated stat counters, header shadow, hero tilt (pointer + motion-safe; no content depends on it) |
 | `script.js` | Demo call simulator (booking / emergency / pricing / hours + free-text), dashboard sample data, lead form |
 | `api/lead.js` | Vercel serverless lead capture (log + optional webhook/email) |
 | `logo.svg` | Official BookMyCall AI logo — use this only, do not redraw |

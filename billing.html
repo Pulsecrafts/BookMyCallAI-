@@ -27,4 +27,4 @@ $("#cancelSt").textContent=/cancel/i.test(s.plan.status||"")?"Cancellation recor
 $("#exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}));a.download="bookmycall-workspace.json";a.click();bmcTrack("export_json")};
 $("#cancelBtn").onclick=()=>{if(confirm("Cancel your BookMyCall AI subscription? No retention call — access runs to the end of the paid period, and you can export all data first.")){s.plan.status="Cancels at period end";saveState(s);bmcTrack("cancel_subscription");render()}};
 render();}
-</script><script src="pwa.js"></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

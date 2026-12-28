@@ -16,4 +16,4 @@
 <script src="app.js"></script><script>const{$,read,write,hash}=BMC;$("#f").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
 let users=read("bmc_users",[]);if(users.some(u=>u.email===d.email)){$("#st").textContent="Account exists — please log in.";$("#st").className="form-status err";return}
 users.push({name:d.name,business:d.business,email:d.email,pass:await hash(d.password),created:new Date().toISOString()});write("bmc_users",users);
-localStorage.setItem("bmc_session",d.email);bmcTrack("signup");location.href="onboarding.html"};</script><script src="pwa.js"></script></body></html>
+localStorage.setItem("bmc_session",d.email);bmcTrack("signup");location.href="onboarding.html"};</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>
