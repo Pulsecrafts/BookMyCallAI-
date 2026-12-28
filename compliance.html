@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliance &amp; BAA — BookMyCall AI</title><meta name="description" content="How BookMyCall AI handles HIPAA/BAA requests, call-recording consent, SMS consent, AI disclosure, data export and deletion.">
+<link rel="canonical" href="https://bookmycall.ai/compliance.html"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Compliance &amp; BAA — BookMyCall AI"><meta property="og:description" content="BAA on request, recording consent, SMS opt-out, export and deletion — in plain English."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycall.ai/compliance.html"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body>
+<header class="site-header"><a class="brand" href="index.html"><img src="logo.svg" alt="BookMyCall AI logo" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
+<nav class="main-nav" aria-label="Main"><a href="index.html#pricing">Pricing</a><a href="index.html#compare">Compare</a><a href="compliance.html">Compliance</a><a href="login.html">Log in</a></nav>
+<a class="btn btn-primary header-cta" href="signup.html">Start 14-day trial</a></header>
+<main class="app-main legal"><h1>Compliance &amp; BAA</h1>
+<p>Plain-English summary of how we handle regulated calls. This page is information, not legal advice — confirm requirements for your state and practice with your own counsel.</p>
+
+<h2>HIPAA &amp; Business Associate Agreement (BAA)</h2>
+<ul>
+<li><strong>BAA available on request before go-live</strong> for dental and other healthcare practices — email <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> and we will countersign before any patient call is answered.</li>
+<li>We do not claim HIPAA certification (there is no official HIPAA certification). A signed BAA, minimum-necessary call scripts, and access controls are the commitment.</li>
+<li>Scripts avoid collecting clinical detail beyond what booking requires: no diagnoses, no payment-card numbers, no insurance member IDs read aloud unless you explicitly configure it.</li>
+<li>Transcripts/recordings are access-controlled to your workspace. You can export or request deletion at any time (below).</li>
+<li>Voice/SMS subprocessors used for your account are disclosed in the BAA pack so your compliance review sees the full chain.</li>
+</ul>
+
+<h2>Call recording &amp; AI disclosure</h2>
+<ul>
+<li>Callers hear a notice that they are speaking with an AI assistant and that the call may be recorded, where required — and you can keep the notice on in every state (recommended).</li>
+<li>Two-party-consent states are handled by the opening notice; if a caller declines recording, Mia takes a message without recording where your configuration allows.</li>
+<li>Mia identifies as an AI assistant and never claims to be human. A human callback path is always offered.</li>
+</ul>
+
+<h2>SMS: missed-call text-back, two-way texting, reminders, reviews</h2>
+<ul>
+<li>Texts are sent only in response to a call, booking, or an existing customer relationship you configure — not cold marketing blasts.</li>
+<li>Every thread honours <strong>STOP</strong> (opt out), <strong>HELP</strong>, and quiet-hours rules you set. Opt-outs are suppressed immediately.</li>
+<li>Appointment reminders and Google review requests use templates you approve, sent from your business number/identity where the carrier allows.</li>
+<li>Review requests are sent neutrally to customers after completed jobs — never filtered by sentiment and never incentivised, per Google policy.</li>
+</ul>
+
+<h2>Emergency safety</h2>
+<ul>
+<li>Emergency triage follows rules you approve (e.g. gas smell, no heat with a vulnerable person, dental trauma/swelling) and escalates to your on-call person.</li>
+<li>Mia is not a substitute for 911. Life-safety situations are directed to 911 first.</li>
+<li>Mia never gives medical, dental, or technical repair advice beyond approved first-step guidance in your script.</li>
+</ul>
+
+<h2>Your data: export, cancel, delete</h2>
+<ul>
+<li><strong>Export in-app:</strong> calls/transcripts (CSV) from the dashboard and full workspace data (JSON) from Settings — no support ticket needed.</li>
+<li><strong>Cancel in-app:</strong> Billing → Cancel subscription. No retention call, no long-term contract. Access runs to the end of the paid period; export before it ends.</li>
+<li><strong>Deletion:</strong> request deletion of recordings/transcripts by email; we confirm completion. Default retention is configurable per workspace.</li>
+<li>We do not sell caller data and do not train public models on your calls.</li>
+</ul>
+
+<h2>Security basics</h2>
+<ul>
+<li>Encryption in transit (TLS) and at rest with our hosting/voice providers; least-privilege workspace access; audit-friendly call logs.</li>
+<li>Production auth, payments (Stripe), and voice webhooks replace the demo login before customer data is processed — see README production checklist.</li>
+</ul>
+<p class="fineprint">Questions or BAA request: <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p>
+</main>
+<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance</a></p></footer>
+<script src="app.js"></script><script src="pwa.js"></script></body></html>

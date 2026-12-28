@@ -18,8 +18,8 @@ function seed(email){
   services:[{name:"Diagnostic visit",price:"$89",duration:"60 min"},{name:"Tune-up",price:"$129",duration:"90 min"}],
   faqs:[{q:"Do you offer free estimates?",a:"Estimates for replacements are free; diagnostics are $89, waived with repair."}],
   calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min"},
-  agent:{name:"Mia",voice:"Warm female (US)",language:"English",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true},
-  plan:{name:"Growth",price:199,setup:299,status:"Trial",minutesUsed:86,minutesIncluded:250,renews:"—"},
+  agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar (roadmap)",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
+  plan:{name:"Core",price:149,setup:299,billing:"monthly",status:"14-day trial",callsUsed:86,callsIncluded:300,minutesUsed:86,minutesIncluded:300,renews:"Trial ends in 14 days"},
   onboarded:false,
   calls:[
    {id:1,time:"Today 11:42 PM",caller:"Sarah M.",phone:"(512) 555-0142",reason:"AC no-cool",outcome:"booked",duration:"2:41",urgency:"Normal",transcript:"Caller: Our AC stopped cooling.\nMia: I'm sorry — let's get a tech out. I can book tomorrow 8–10 AM.\nCaller: Tomorrow morning works."},
@@ -27,13 +27,24 @@ function seed(email){
    {id:3,time:"Today 6:03 PM",caller:"Priya K.",phone:"(737) 555-0111",reason:"Tune-up pricing",outcome:"info",duration:"1:12",urgency:"Normal",transcript:"Caller: How much is a tune-up?\nMia: Tune-ups are $129. Would you like me to book one this week?"},
    {id:4,time:"Yesterday 10:26 PM",caller:"Marcus T.",phone:"(512) 555-0177",reason:"Reschedule visit",outcome:"booked",duration:"2:05",urgency:"Normal",transcript:"Caller: Can I move Thursday to Friday?\nMia: Done — Friday 10 AM–12 PM. You'll get a text confirmation."},
    {id:5,time:"Yesterday 7:44 PM",caller:"Elena V.",phone:"(512) 555-0130",reason:"Service area check",outcome:"info",duration:"0:48",urgency:"Normal",transcript:"Caller: Do you serve Round Rock?\nMia: Yes, we do. Would you like to book a diagnostic?"}],
+  sms:[{who:"Sarah M.",text:"Thanks! Tomorrow 8–10 works.",when:"11:47 PM",dir:"in"},{who:"Mia",text:"Confirmed ✓ Tech will text when on the way. Reply STOP to opt out.",when:"11:47 PM",dir:"out"},{who:"Elena V.",text:"¿Sirven en Round Rock?",when:"Yesterday",dir:"in"}],
+  reminders:[{who:"Sarah M.",what:"24h reminder",when:"Tomorrow 8 AM",status:"Scheduled"},{who:"David L.",what:"2h reminder",when:"Tomorrow 11 AM",status:"Scheduled"}],
+  reviews:{sent:18,clicked:11,rating:"Sample"}, integrations:[["Housecall Pro","Roadmap"],["Jobber","Roadmap"],["Open Dental","Roadmap"],["Google Calendar","Roadmap"]],
   bookings:[
    {when:"Tomorrow 8–10 AM",customer:"Sarah M.",job:"AC no-cool diagnostic",status:"Confirmed"},
    {when:"Tomorrow 1–3 PM",customer:"David L.",job:"Seasonal tune-up",status:"Confirmed"},
    {when:"Friday 10 AM–12 PM",customer:"Marcus T.",job:"Repair follow-up",status:"Confirmed"}]};
 }
 function currentUser(){const e=localStorage.getItem(LS.session); if(!e) return null; return read(LS.users,[]).find(u=>u.email===e)||null}
-function state(){const u=currentUser(); if(!u) return null; let s=read(LS.state+u.email,null); if(!s){s=seed(u.email); s.profile.name=u.name; s.profile.business=u.business||""; write(LS.state+u.email,s)} return s}
+function state(){const u=currentUser(); if(!u) return null; let s=read(LS.state+u.email,null); if(!s){s=seed(u.email); s.profile.name=u.name; s.profile.business=u.business||""; write(LS.state+u.email,s); return s}
+ /* migrate pre-Core/Pro workspaces + fill new feature defaults */
+ const d=seed(u.email); let dirty=false;
+ if(["Starter","Growth"].includes(s.plan?.name)){s.plan={...d.plan,callsUsed:s.plan.minutesUsed||0,minutesUsed:s.plan.minutesUsed||0};dirty=true}
+ if(s.plan && s.plan.callsIncluded==null){s.plan.callsIncluded=s.plan.name==="Pro"?700:300;s.plan.callsUsed=s.plan.minutesUsed||0;dirty=true}
+ for(const k of ["sms","reminders","reviews","integrations"]) if(s[k]==null){s[k]=d[k];dirty=true}
+ s.agent={...d.agent,...s.agent};
+ if(dirty) write(LS.state+u.email,s);
+ return s}
 function saveState(s){const u=currentUser(); if(u) write(LS.state+u.email,s)}
 function requireAuth(){ if(!currentUser()){ location.href="login.html?next="+encodeURIComponent(location.pathname.split("/").pop()||"dashboard.html"); return false} return true}
 function shell(active){

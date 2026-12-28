@@ -40,13 +40,15 @@ const TRADES = {
         ["agent", "Our office hours are Monday to Friday, 7 AM–7 PM, and Saturday 8 AM–2 PM. For emergencies we have an on-call technician 24/7. Would you like to book a visit, or is this urgent?"],
         ["caller", "Just booking a tune-up."],
         ["agent", "I have Saturday at 9 AM available for a tune-up. Want me to reserve it?"]
-      ]
+      ],
+      spanish: [["caller","Hola, mi aire acondicionado no enfría. ¿Pueden venir hoy?"],["agent","Hola, soy Mia de Summit Air HVAC. Claro que sí — ¿el sistema enciende pero no enfría, o no enciende?"],["caller","Enciende, pero sale aire caliente."],["agent","Perfecto. Tengo mañana de 8 a 10 AM o de 1 a 3 PM para la visita de diagnóstico. ¿Qué horario le conviene?"],["caller","Mañana a las 8, por favor."],["agent","Listo — quedó reservado para mañana de 8 a 10 AM. Recibirá un mensaje de confirmación y un recordatorio. ¿Me confirma su nombre y dirección?"]]
     },
     outcomes: {
       booking: { outcome: "Appointment booked", urgency: "Normal", detail: "AC no-cool diagnostic", when: "Tomorrow, 8–10 AM", next: "Confirmation text sent · Job notes to dispatch" },
       emergency: { outcome: "Emergency escalated", urgency: "HIGH", detail: "No heat, elderly resident at home", when: "Immediate", next: "On-call tech paged · Callback within 15 min" },
       pricing: { outcome: "Price question answered", urgency: "Normal", detail: "Diagnostic fee explained, repair quoted on site", when: "Tomorrow, 10 AM–12 PM (offered)", next: "Awaiting caller confirmation" },
-      hours: { outcome: "Hours answered + booking offered", urgency: "Normal", detail: "Weekend hours + 24/7 emergency cover explained", when: "Saturday, 9 AM (offered)", next: "Awaiting caller confirmation" }
+      hours: { outcome: "Hours answered + booking offered", urgency: "Normal", detail: "Weekend hours + 24/7 emergency cover explained", when: "Saturday, 9 AM (offered)", next: "Awaiting caller confirmation" },
+      spanish: { outcome: "Appointment booked (Spanish)", urgency: "Normal", detail: "AC no-cool — caller served in Spanish", when: "Tomorrow, 8–10 AM", next: "Confirmation + reminder texts in Spanish" }
     }
   },
   dental: {
@@ -85,13 +87,15 @@ const TRADES = {
         ["agent", "We're open Monday to Thursday, 8 AM–5 PM, Friday 8 AM–2 PM, and two Saturdays a month, 9 AM–1 PM. This Saturday we have a 10 AM opening. Would you like me to book it?"],
         ["caller", "That works."],
         ["agent", "Booked for Saturday, 10 AM. You'll get a confirmation text with parking and check-in details."]
-      ]
+      ],
+      spanish: [["caller","Hola, tengo un dolor de muela fuerte. ¿Tienen cita hoy?"],["agent","Hola, soy Mia de BrightSmile Dental. Lamento que le duela — ¿hay hinchazón o sangrado?"],["caller","No, solo dolor fuerte."],["agent","Entiendo. Lo marco como urgente y le reservo hoy a las 3:30 PM. Recibirá un mensaje de confirmación. ¿Me confirma su nombre y teléfono?"]]
     },
     outcomes: {
       booking: { outcome: "Appointment booked", urgency: "Normal", detail: "New patient exam + cleaning", when: "Thursday, 9:00 AM", next: "Intake form + reminder text scheduled" },
       emergency: { outcome: "Emergency slot held", urgency: "HIGH", detail: "Chipped front tooth, sharp pain", when: "Today, 3:30 PM", next: "Doctor notified · First-aid guidance given" },
       pricing: { outcome: "Price question answered", urgency: "Normal", detail: "New-patient bundle + insurance verification offered", when: "Friday, 10:00 AM (offered)", next: "Insurance check before visit" },
-      hours: { outcome: "Hours answered + booked", urgency: "Normal", detail: "Saturday hours explained", when: "Saturday, 10:00 AM", next: "Confirmation text sent" }
+      hours: { outcome: "Hours answered + booked", urgency: "Normal", detail: "Saturday hours explained", when: "Saturday, 10:00 AM", next: "Confirmation text sent" },
+      spanish: { outcome: "Emergency slot held (Spanish)", urgency: "HIGH", detail: "Severe tooth pain — caller served in Spanish", when: "Today, 3:30 PM", next: "Doctor notified · Confirmation text in Spanish" }
     }
   }
 };
@@ -191,6 +195,9 @@ function greet() {
 function replyTo(text) {
   const t = text.toLowerCase();
   const hvac = currentTrade === "hvac";
+  if (/(hola|gracias|aire acondicionado|dolor|muela|cita|mañana|no enfría|no enfria)/.test(t))
+    return { msg: TRADES[currentTrade].scenarios.spanish[1][1] + " " + TRADES[currentTrade].scenarios.spanish[3][1],
+      outcome: TRADES[currentTrade].outcomes.spanish };
   if (/(emergency|urgent|burning smell|gas|flood|no heat|freezing|chipped|knocked out|swelling|bleeding|severe pain)/.test(t))
     return { msg: hvac
         ? "That sounds urgent — I'm alerting the on-call technician now with your number. Please confirm your address, and if you smell gas, leave the house and call 911 first."
@@ -410,3 +417,18 @@ renderTryList();
 greet();
 renderDashboard();
 renderBookings();
+
+/* Pricing billing-period toggle (setup waived on annual) */
+document.querySelectorAll("[data-billing]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-billing]").forEach(b =>
+      b.classList.toggle("is-active", b === btn));
+    const annual = btn.dataset.billing === "annual";
+    document.querySelectorAll("[data-setup]").forEach((el, i) => {
+      el.textContent = annual
+        ? "Setup waived on annual · $" + (i === 0 ? "1,788" : "2,988") + "/yr billed annually"
+        : "+ $299 one-time setup · or $0 setup on annual ($" + (i === 0 ? "1,788" : "2,988") + "/yr)";
+    });
+    if (window.bmcTrack) bmcTrack("pricing_billing_toggle", { period: btn.dataset.billing });
+  });
+});

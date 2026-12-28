@@ -4,8 +4,9 @@ AI receptionist MVP for US HVAC companies and dental practices: answers
 after-hours / overflow calls, books appointments, triages emergencies, and
 sends the owner a summary + transcript after every call.
 
-**Pricing:** $299 one-time setup + $149 / $199 / $249 per month
-(Starter / Growth / Pro). See the landing page pricing section.
+**Pricing:** Core **$149/mo (300 calls)** / Pro **$249/mo (700 calls)**, 14-day free trial,
+$299 one-time setup on monthly billing, **setup waived on annual**. Per answered call
+(spam/sub-15s excluded), overage $0.75 Core / $0.50 Pro. See landing pricing + comparison.
 
 This repo is the **marketing site + demo simulator + dashboard mock + sales
 kit**. The live voice agent runs on a voice provider (below) — this site
@@ -74,8 +75,9 @@ quoting margins:
 | Vapi | ~$0.05/min platform + model/voice/telephony providers | Most flexible, more moving parts to configure |
 | Bland AI | ~$0.14/min | Simple API, strong outbound features |
 
-At Growth plan ($199/mo, 250 min included), voice cost is roughly
-$14–$35/mo per client — healthy margin before support time.
+At Core ($149/mo, 300 calls ≈ 600–900 min), voice cost is the margin driver —
+model per-client minutes before quoting; Pro ($249/mo, 700 calls) needs the
+cheapest reliable provider tier.
 
 ### Setup steps (per client)
 
@@ -96,7 +98,7 @@ $14–$35/mo per client — healthy margin before support time.
    public number.
 5. **Post-call webhook** → your endpoint: store transcript + recording,
    text/email the owner the summary, create the dashboard record, and
-   (Growth+) schedule the Google review request after job completion.
+   schedule reminders + the Google review request after job completion.
 6. **Test before go-live**: booking, emergency, pricing, hours, angry
    caller, Spanish speaker, bad connection. Client approves a test call.
 7. **Compliance basics**: disclose it's an AI assistant if asked (and where
@@ -107,7 +109,7 @@ $14–$35/mo per client — healthy margin before support time.
 
 ### Per-client onboarding checklist
 
-- [ ] Setup fee paid ($299) + monthly plan chosen
+- [ ] Trial started / setup fee paid ($299 monthly, waived annual) + plan chosen
 - [ ] Services, hours, service area, approved prices collected
 - [ ] Emergency definition + on-call number confirmed
 - [ ] Calendar connected, booking windows/rules set
@@ -140,3 +142,24 @@ tracker; honour opt-outs immediately.
 - `agent.html`, `billing.html` (Stripe at go-live), `settings.html` (export/delete demo data).
 - `privacy.html`, `terms.html`, `robots.txt`, `sitemap.xml`, OG/JSON-LD on landing, analytics placeholder (`BMC_ANALYTICS_ID`, no tracking until set + consent).
 - Shared: `app.js` / `app.css`. Separate brand/site from PulseCrafts; deploy own repo/domain bookmycall.ai.
+
+## Top-5 upgrade (2026-12-29)
+- Pricing: Core $149/300 calls, Pro $249/700 calls, 14-day trial, setup waived annual.
+- Landing comparison table vs Goodcall / Smith.ai / Rosie / Upfirst / Frontdesk with
+  Dec 2026 published-pricing sources linked; competitor wins (e.g. Goodcall Growth
+  at 500 unique customers) stated honestly.
+- Features in UI/config: EN/ES auto-detect (+ Spanish demo scenario), emergency
+  triage, missed-call text-back, two-way SMS, 24h/2h reminders, Google review
+  engine. Native Housecall Pro / Jobber / Open Dental / Google Calendar integrations
+  are labelled **Roadmap** everywhere until shipped (dashboard/CSV/calendar-invite sync meanwhile).
+- `compliance.html` — BAA on request before go-live, recording/AI disclosure, SMS
+  STOP/HELP + quiet hours, neutral review requests, export/cancel/delete. No HIPAA
+  certification claimed.
+- PWA: `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `service-worker.js`
+  (app-shell cache only, never /api/), `pwa.js` install prompt (Android/desktop
+  beforeinstallprompt + iOS Add-to-Home-Screen guidance).
+- In-app cancel + export in `billing.html`; dashboard SMS/reminders/reviews/
+  integrations panels; agent toggles for all automation above. Old Starter/Growth
+  workspaces migrate to Core in `app.js`.
+- Production still required before real customers: real auth/DB, Stripe, voice +
+  SMS provider (A2P 10DLC), calendar/integration OAuth, signed BAA subprocessors.

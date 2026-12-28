@@ -125,7 +125,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--indigo);margin:0 0 .4rem}
 .booking-card p{margin:.3rem 0;color:var(--muted)}
 
 /* Pricing */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto;gap:1.2rem;align-items:stretch}
 .price-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;display:flex;flex-direction:column}
 .price-featured{border:2px solid var(--violet);box-shadow:var(--shadow)}
 .price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%)}
@@ -174,3 +174,25 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--indigo);margin:0 0 .4rem}
   html{scroll-behavior:auto}
   .live-dot{animation:none}
 }
+
+/* Comparison, integrations, install */
+.compare-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px rgba(49,46,129,.07)}
+.compare-table{width:100%;border-collapse:collapse;min-width:880px}
+.compare-table th,.compare-table td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}
+.compare-table th{background:#f3efff;color:var(--indigo)}
+.compare-table td:first-child,.compare-table th:first-child{font-weight:700;color:var(--indigo)}
+.compare-table .us{background:#f3efff;font-weight:600}
+.compare-table .yes{color:#166534;font-weight:800}.compare-table .no{color:var(--muted)}
+.badge-roadmap{background:#fef3c7;color:#92400e}.badge-live{background:#dcfce7;color:#166534}
+.integrations-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.integrations-grid article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.integrations-grid h3{margin:.4rem 0;color:var(--indigo)}.integrations-grid p{margin:0;color:var(--muted)}
+.billing-toggle{display:flex;gap:.5rem;justify-content:center;margin:0 0 1.6rem}
+.billing-toggle button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.3rem;font-weight:700;cursor:pointer;color:var(--muted)}
+.billing-toggle button.is-active{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.install-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:120;display:flex;align-items:center;gap:.8rem;background:var(--indigo);color:#fff;padding:.7rem 1rem;border-radius:18px;box-shadow:var(--shadow);max-width:calc(100vw - 2rem)}
+.install-bar img{border-radius:8px}.install-bar small{display:block;color:#c7c2f5}
+.install-dismiss{background:none;border:0;color:#fff;font-size:1rem;cursor:pointer;padding:.3rem}
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media(max-width:960px){.integrations-grid{grid-template-columns:1fr 1fr}.panel-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.integrations-grid{grid-template-columns:1fr}.install-bar{left:1rem;right:1rem;transform:none}}
