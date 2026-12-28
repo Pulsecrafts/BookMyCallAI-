@@ -4,16 +4,46 @@
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body>
 <header class="site-header"><a class="brand" href="index.html"><img src="logo.svg" alt="" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a><nav class="main-nav"><a href="index.html#demo">Demo</a><a href="index.html#pricing">Pricing</a></nav></header>
-<main class="auth-wrap"><div class="card"><h1>Create account</h1><p class="section-sub">Free demo setup. No card required. <span class="fineprint">(Demo auth — stored only in this browser until production auth is connected.)</span></p>
+<main class="auth-wrap"><div class="card"><h1>Create account</h1><p class="section-sub"><strong>Card required before your 14-day free trial starts</strong> — you are not charged for the plan during the trial, and you can cancel anytime before it ends. <span class="fineprint">(Account stored only in this browser until production auth is connected; card is collected by Stripe, never by us.)</span></p>
 <form class="auth-form" id="f"><label>Your name *<input name="name" required autocomplete="name"></label>
 <label>Business name *<input name="business" required autocomplete="organization"></label>
 <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
 <label>Password * (8+ characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+<fieldset class="plan-picker"><legend>Choose your plan *</legend>
+<label class="check"><input type="radio" name="plan" value="core" checked> <strong>Core — $149/mo</strong> · 300 calls/mo</label>
+<label class="check"><input type="radio" name="plan" value="pro"> <strong>Pro — $249/mo</strong> · 700 calls/mo</label>
+<label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly — $299 one-time setup charged today, plan $0 for 14 days</option><option value="annual">Annual — setup waived, $0 today, billed after trial</option></select></label>
+<p class="fineprint" id="dueToday" role="status"></p></fieldset>
 <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
-<button class="btn btn-primary btn-lg btn-block">Create account</button><p class="form-status" id="st" role="status"></p></form>
+<button class="btn btn-primary btn-lg btn-block" id="submitBtn">Continue to card checkout</button><p class="form-status" id="st" role="status"></p></form>
 <p>Already have an account? <a href="login.html">Log in</a></p></div></main>
 <footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p></footer>
-<script src="app.js"></script><script>const{$,read,write,hash}=BMC;$("#f").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
-let users=read("bmc_users",[]);if(users.some(u=>u.email===d.email)){$("#st").textContent="Account exists — please log in.";$("#st").className="form-status err";return}
-users.push({name:d.name,business:d.business,email:d.email,pass:await hash(d.password),created:new Date().toISOString()});write("bmc_users",users);
-localStorage.setItem("bmc_session",d.email);bmcTrack("signup");location.href="onboarding.html"};</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>
+<script src="app.js"></script><script>
+const{$,read,write,hash,state,saveState,startCheckout}=BMC;
+const PRICES={core:149,pro:249};
+function due(){const plan=document.querySelector("[name=plan]:checked").value,b=$("#billingSel").value;
+ $("#dueToday").textContent=b==="monthly"
+  ?"Due today: $299 one-time setup. Then $0 for 14 days, then $"+PRICES[plan]+"/mo unless you cancel."
+  :"Due today: $0 (setup waived on annual). Then $0 for 14 days, then $"+(PRICES[plan]*12).toLocaleString()+"/yr unless you cancel.";}
+document.querySelectorAll("[name=plan]").forEach(r=>r.onchange=due);$("#billingSel").onchange=due;due();
+const pre=new URLSearchParams(location.search);
+if(PRICES[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()}
+if(pre.get("checkout")==="cancelled"){$("#st").textContent="Checkout cancelled — no card collected, no trial started. Pick a plan and continue when ready.";$("#st").className="form-status err"}
+$("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disabled=true;btn.textContent="Redirecting to Stripe…";
+ const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
+ let users=read("bmc_users",[]);let user=users.find(u=>u.email===d.email);
+ if(!user){user={name:d.name,business:d.business,email:d.email,pass:await hash(d.password),created:new Date().toISOString()};
+  users.push(user);write("bmc_users",users);}
+ localStorage.setItem("bmc_session",d.email);bmcTrack("signup",{plan:d.plan,billing:d.billing});
+ const s=state();if(s){s.profile.name=d.name;s.profile.business=d.business;
+  s.plan={...s.plan,name:d.plan==="pro"?"Pro":"Core",price:PRICES[d.plan],
+   callsIncluded:d.plan==="pro"?700:300,minutesIncluded:d.plan==="pro"?700:300,
+   billing:d.billing,setup:d.billing==="annual"?0:299,
+   status:"Payment required — add card to start 14-day trial",renews:"Trial starts after card checkout"};
+  saveState(s);}
+ try{await startCheckout({plan:d.plan,billing:d.billing,email:d.email,business:d.business,returnTo:"signup"})}
+ catch(err){btn.disabled=false;btn.textContent="Continue to card checkout";
+  $("#st").innerHTML="Account created, but card checkout could not start: "+err.message+
+   " Your trial has <strong>not</strong> started — finish from <a href='billing.html'>Billing</a> once payments are live.";
+  $("#st").className="form-status err";}};
+</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>

@@ -53,6 +53,13 @@ to a pre-filled email to hello@bookmycall.ai so no lead is lost.
 
    | Variable | Purpose |
    |---|---|
+   | `STRIPE_SECRET_KEY` | **Required for payments.** Stripe secret key (test or live) |
+   | `STRIPE_WEBHOOK_SECRET` | **Required in production.** Signing secret for `/api/webhook` |
+   | `STRIPE_PRICE_CORE_MONTHLY` / `_CORE_ANNUAL` / `_PRO_MONTHLY` / `_PRO_ANNUAL` | Optional pre-created Price IDs; otherwise `price_data` fallback ($149/$249, annual 12×) |
+   | `STRIPE_PRICE_SETUP` | Optional one-time $299 setup Price ID |
+   | `SITE_URL` | Optional canonical origin for checkout/portal return URLs |
+   | `STRIPE_AUTOMATIC_TAX` | Optional `true`, only after Stripe Tax is configured |
+   | `BILLING_WEBHOOK_URL` | Optional. Forward Stripe event summaries to a CRM |
    | `LEAD_WEBHOOK_URL` | Optional. CRM / Sheets / Zapier webhook for demo leads |
    | `RESEND_API_KEY` | Optional. Email each lead via Resend |
    | `LEAD_TO_EMAIL` | Where lead emails go (e.g. hello@bookmycall.ai) |
@@ -140,7 +147,7 @@ tracker; honour opt-outs immediately.
 - `signup.html` / `login.html` — demo auth in localStorage (hashed, browser-only). Production: replace with Clerk/Auth.js/Supabase + DB.
 - `onboarding.html` — 5-step wizard: business, hours, services/prices, FAQs, calendar.
 - `dashboard.html` — calls/bookings, filters/search, transcripts, CSV export (sample data until voice webhook live).
-- `agent.html`, `billing.html` (Stripe at go-live), `settings.html` (export/delete demo data).
+- `agent.html`, `billing.html` (Stripe Checkout + portal), `success.html` (trial activation), `settings.html` (export/delete demo data).
 - `privacy.html`, `terms.html`, `robots.txt`, `sitemap.xml`, OG/JSON-LD on landing, analytics placeholder (`BMC_ANALYTICS_ID`, no tracking until set + consent).
 - Shared: `app.js` / `app.css`. Separate brand/site from PulseCrafts; deploy own repo/domain bookmycall.ai.
 
@@ -162,5 +169,62 @@ tracker; honour opt-outs immediately.
 - In-app cancel + export in `billing.html`; dashboard SMS/reminders/reviews/
   integrations panels; agent toggles for all automation above. Old Starter/Growth
   workspaces migrate to Core in `app.js`.
-- Production still required before real customers: real auth/DB, Stripe, voice +
+- Production still required before real customers: real auth/DB, voice +
   SMS provider (A2P 10DLC), calendar/integration OAuth, signed BAA subprocessors.
+
+## Stripe payments — card before trial (2026-12-29)
+
+Flow: **choose plan (signup/billing) → Stripe Checkout (card required) →
+14-day trial → auto-charge unless cancelled**. Cancel anytime in the Stripe
+billing portal from `billing.html`; no card data ever touches this site.
+
+| Plan | Monthly | Annual | Setup |
+|---|---|---|---|
+| Core (300 calls) | $149/mo | $1,788/yr | $299 at checkout monthly · **waived annual** |
+| Pro (700 calls) | $249/mo | $2,988/yr | $299 at checkout monthly · **waived annual** |
+
+- `api/checkout.js` — `POST` creates a subscription Checkout Session with
+  `trial_period_days: 14` and `payment_method_collection: "always"` (card on
+  file before trial). Monthly adds the $299 one-time setup line item, charged
+  today; the plan itself is $0 until trial end. Annual has no setup line and
+  $0 due today. Uses `STRIPE_PRICE_*` Price IDs when set, else `price_data`
+  fallback. `GET ?session_id=` verifies the session for `success.html`.
+  Without `STRIPE_SECRET_KEY` it returns `503 stripe_not_configured` and the
+  UI blocks trial start — no free trial without a card.
+- `success.html` — verifies the session server-side, then activates the
+  trial locally (plan, trial-end date, Stripe customer/subscription IDs)
+  and sends the user to onboarding.
+- `api/webhook.js` — Stripe webhook receiver; verifies `Stripe-Signature`
+  when `STRIPE_WEBHOOK_SECRET` is set, logs structured events
+  (`type:"bookmycall_stripe_event"`), optional `BILLING_WEBHOOK_URL` forward.
+- `api/portal.js` — Stripe Billing Portal session for cancel / update card /
+  invoices / plan change (email must match the Stripe customer; derive the
+  customer from the signed-in workspace once production auth/DB lands).
+- `signup.html` — plan + billing picker with due-today copy, then straight
+  to Checkout. `billing.html` — plan buttons start Checkout; existing
+  subscribers manage/cancel in the portal (no duplicate subscriptions).
+- No Stripe SDK dependency — REST API via `fetch`, form-encoded. No keys in
+  code; see `.env.example`.
+
+### Go-live checklist (Stripe)
+
+1. Stripe Dashboard → create account, complete business/bank verification
+   for live mode. Start in **test mode**.
+2. (Optional) Products → create Core/Pro monthly+annual prices and a $299
+   one-time setup price; put the Price IDs in `STRIPE_PRICE_*`. Skipping
+   this is fine — `price_data` fallback creates them at checkout.
+3. Vercel → set `STRIPE_SECRET_KEY` (+ `SITE_URL`).
+4. Stripe → Developers → Webhooks → add `https://<domain>/api/webhook` with
+   events: `checkout.session.completed`, `customer.subscription.created`,
+   `customer.subscription.updated`, `customer.subscription.deleted`,
+   `customer.subscription.trial_will_end`, `invoice.paid`,
+   `invoice.payment_failed`. Put the signing secret in
+   `STRIPE_WEBHOOK_SECRET`.
+5. Stripe → Settings → Billing → Customer portal → enable cancellation,
+   payment-method update, invoice history (and plan switching if wanted).
+6. Test end-to-end with card `4242 4242 4242 4242`: monthly (setup charged,
+   trial starts), annual ($0 today), cancel during trial (no plan charge),
+   failed-card and portal cancel paths. Then swap in live keys.
+7. Before real customers: production auth + DB so webhook events flip the
+   workspace server-side (trialing/active/past-due/cancelled), dunning
+   emails for `invoice.payment_failed`, and sales-tax setup if applicable.

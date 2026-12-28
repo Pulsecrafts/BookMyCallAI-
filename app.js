@@ -1,5 +1,6 @@
 /* BookMyCall AI app shell — DEMO auth/state in localStorage.
-   Production TODO: replace with real auth (Clerk/Auth.js/Supabase), DB, Stripe, voice provider webhooks. */
+   Stripe Checkout/portal/webhook wired (api/checkout.js, portal.js, webhook.js).
+   Production TODO: real auth (Clerk/Auth.js/Supabase) + DB driven by webhook, voice provider. */
 (function(){
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -19,7 +20,7 @@ function seed(email){
   faqs:[{q:"Do you offer free estimates?",a:"Estimates for replacements are free; diagnostics are $89, waived with repair."}],
   calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min"},
   agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar (roadmap)",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
-  plan:{name:"Core",price:149,setup:299,billing:"monthly",status:"14-day trial",callsUsed:86,callsIncluded:300,minutesUsed:86,minutesIncluded:300,renews:"Trial ends in 14 days"},
+  plan:{name:"Core",price:149,setup:299,billing:"monthly",status:"Payment required — add card to start 14-day trial",callsUsed:0,callsIncluded:300,minutesUsed:0,minutesIncluded:300,renews:"Trial starts after card checkout",stripeCustomerId:null,stripeSubscriptionId:null,trialEnds:null},
   onboarded:false,
   calls:[
    {id:1,time:"Today 11:42 PM",caller:"Sarah M.",phone:"(512) 555-0142",reason:"AC no-cool",outcome:"booked",duration:"2:41",urgency:"Normal",transcript:"Caller: Our AC stopped cooling.\nMia: I'm sorry — let's get a tech out. I can book tomorrow 8–10 AM.\nCaller: Tomorrow morning works."},
@@ -57,5 +58,26 @@ function shell(active){
  <button class="btn btn-ghost" id="logoutBtn">Log out</button></header>`;
  $("#logoutBtn").onclick=()=>{localStorage.removeItem(LS.session); bmcTrack("logout"); location.href="index.html"};
 }
-window.BMC={$,$$,read,write,hash,esc,currentUser,state,saveState,requireAuth,shell,seed};
+
+/* Stripe Checkout: card required BEFORE the 14-day trial (api/checkout.js).
+   Redirects to Stripe-hosted checkout; success.html activates the trial. */
+async function startCheckout(opts){
+ const u=currentUser();
+ const res=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({plan:opts.plan,billing:opts.billing,returnTo:opts.returnTo||"billing",
+   email:opts.email||u?.email||"",business:opts.business||state()?.profile.business||u?.business||""})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok||!data.url) throw new Error(data.error||"Could not start card checkout.");
+ bmcTrack("checkout_started",{plan:opts.plan,billing:opts.billing});
+ location.href=data.url;
+}
+async function openBillingPortal(){
+ const u=currentUser(), s=state();
+ const res=await fetch("/api/portal",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({customerId:s?.plan.stripeCustomerId,email:u?.email||""})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok||!data.url) throw new Error(data.error||"Could not open billing portal.");
+ location.href=data.url;
+}
+window.BMC={$,$$,read,write,hash,esc,currentUser,state,saveState,requireAuth,shell,seed,startCheckout,openBillingPortal};
 })();
