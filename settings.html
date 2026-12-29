@@ -10,4 +10,4 @@
 f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));["name","business","phone","city"].forEach(k=>s.profile[k]=d[k]);s.notifications={text:!!d.notifyText,email:!!d.notifyEmail,weekly:!!d.weeklyReport};saveState(s);$("#st").textContent="Saved ✓";$("#st").className="form-status ok"};
 $("#exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}));a.download="bookmycall-workspace.json";a.click()};
 $("#deleteBtn").onclick=()=>{if(confirm("Delete this demo workspace from this browser?")){localStorage.removeItem("bmc_state_"+u.email);localStorage.removeItem("bmc_session");location.href="index.html"}};}
-</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>

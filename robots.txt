@@ -8,4 +8,7 @@ Disallow: /settings.html
 Disallow: /login.html
 Disallow: /signup.html
 Disallow: /success.html
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/
 Sitemap: https://bookmycallai.vercel.app/sitemap.xml

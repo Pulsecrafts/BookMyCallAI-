@@ -1,7 +1,9 @@
 // BookMyCall AI lead capture.
-// Stores nothing by itself: logs structured JSON (visible in Vercel logs) and
-// forwards to LEAD_WEBHOOK_URL / Resend email when those env vars are set.
+// Stores the lead for the owner dashboard (private Vercel Blob via _store.js,
+// in-memory fallback), logs structured JSON (Vercel logs), and forwards to
+// LEAD_WEBHOOK_URL / Resend email when those env vars are set.
 // No secrets in code — configure in Vercel project settings.
+import { saveEvent } from "./_store.js";
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
@@ -25,7 +27,7 @@ export default async function handler(req, res) {
     source: clean(b.source, 120),
     page: clean(b.page, 300),
     submittedAt: clean(b.submittedAt, 40) || new Date().toISOString(),
-    ip: (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || null,
+    at: new Date().toISOString(),
     city: req.headers["x-vercel-ip-city"] || null,
     region: req.headers["x-vercel-ip-country-region"] || null,
     country: req.headers["x-vercel-ip-country"] || null
@@ -37,7 +39,7 @@ export default async function handler(req, res) {
 
   console.log(JSON.stringify(lead));
 
-  const jobs = [];
+  const jobs = [saveEvent("leads", lead).catch(err => console.error("lead store failed", String(err)))];
   if (process.env.LEAD_WEBHOOK_URL) {
     jobs.push(fetch(process.env.LEAD_WEBHOOK_URL, {
       method: "POST",

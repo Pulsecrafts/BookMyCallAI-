@@ -1,12 +1,12 @@
 /* BookMyCall AI PWA service worker — app-shell cache only.
    Never cache API responses, auth, or call/patient data. */
-const CACHE = "bookmycall-shell-v7";
+const CACHE = "bookmycall-shell-v8";
 const SHELL = [
   "/", "/index.html", "/dashboard.html", "/agent.html", "/billing.html",
   "/settings.html", "/login.html", "/signup.html", "/onboarding.html",
   "/compliance.html", "/privacy.html", "/terms.html", "/success.html",
   "/styles.css", "/app.css", "/app.js", "/script.js", "/pwa.js", "/premium.js",
-  "/logo.svg", "/manifest.webmanifest"
+  "/logo.svg", "/manifest.webmanifest", "/track.js"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,7 +18,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.pathname.startsWith("/api/")) return;
+  if (e.request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
   e.respondWith(
     fetch(e.request).then(res => {
       if (res.ok && url.origin === location.origin) {

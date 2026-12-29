@@ -38,4 +38,4 @@ $("#cancelBtn").onclick=async()=>{
  if(s.plan.stripeCustomerId){try{await openBillingPortal()}catch(e){$("#cancelSt").textContent=e.message;$("#cancelSt").className="form-status err"}return}
  if(confirm("Cancel your BookMyCall AI subscription? No retention call — access runs to the end of the paid period, and you can export all data first.")){s.plan.status="Cancels at period end";saveState(s);bmcTrack("cancel_subscription");render()}};
 render();}
-</script><script src="premium.js"></script><script src="pwa.js"></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>

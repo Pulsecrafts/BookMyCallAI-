@@ -228,3 +228,14 @@ billing portal from `billing.html`; no card data ever touches this site.
 7. Before real customers: production auth + DB so webhook events flip the
    workspace server-side (trialing/active/past-due/cancelled), dunning
    emails for `invoice.payment_failed`, and sales-tax setup if applicable.
+
+## Owner dashboard (/admin)
+Private owner dashboard at `/admin` (noindex, not linked publicly, robots-disallowed):
+visitors (today/7d/30d, pages, referrers, city/country, devices), Stripe customers,
+subscriptions by plan/status, MRR, revenue, trials ending, payments, and website leads,
+with search + CSV export. Auth: set `ADMIN_PASSWORD` in Vercel (bookmycallai →
+Settings → Environment Variables → Production) and redeploy; without it /admin shows
+setup instructions and admin APIs return 503. Visitor/lead events are stored durably
+in a private Vercel Blob store (`BLOB_READ_WRITE_TOKEN`, auto-set when connected);
+without it they fall back to in-memory (reset on cold start). Optional
+`VISIT_WEBHOOK_URL` / `LEAD_WEBHOOK_URL` forwarding. Raw IPs are never stored.
