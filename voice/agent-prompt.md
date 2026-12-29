@@ -81,10 +81,10 @@ engine. Real voice calls activate during founding setup (Retell deferred) —
 the booking engine and website demo work today.
 
 Tools (Retell custom functions → BookMyCall API):
-- `check_availability` — GET https://bookmycallai.vercel.app/api/calendar/availability?workspace={{workspace_id}}&days=7&durationMin={{service_duration}}&timezone={{timezone}}
+- `check_availability` — GET https://bookmycall.pulsecrafts.com/api/calendar/availability?workspace={{workspace_id}}&days=7&durationMin={{service_duration}}&timezone={{timezone}}
   Returns real free slots (working hours minus existing bookings and, when
   Google Calendar is connected, calendar free/busy). Offer only returned slots.
-- `book_appointment` — POST https://bookmycallai.vercel.app/api/calendar/book
+- `book_appointment` — POST https://bookmycall.pulsecrafts.com/api/calendar/book
   Body: { workspaceId, name, phone, email?, service, start (ISO), durationMin,
   timezone, address?, notes?, emergency? }
   Flow: check availability → offer 2–3 slots → capture full name, callback

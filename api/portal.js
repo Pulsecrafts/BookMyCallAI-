@@ -43,7 +43,7 @@ export default async function handler(req, res) {
       return res.status(403).json({ ok: false, error: "Customer/email mismatch." });
     }
     const origin = (process.env.SITE_URL || "").replace(/\/$/, "")
-      || `${req.headers["x-forwarded-proto"] || "https"}://${req.headers["x-forwarded-host"] || req.headers.host || "bookmycallai.vercel.app"}`;
+      || `${req.headers["x-forwarded-proto"] || "https"}://${req.headers["x-forwarded-host"] || req.headers.host || "bookmycall.pulsecrafts.com"}`;
     const session = await stripe("billing_portal/sessions", key, {
       customer: customerId,
       return_url: `${origin}/billing.html`

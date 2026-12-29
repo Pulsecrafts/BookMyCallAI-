@@ -55,7 +55,7 @@ If not, you've lost two minutes."
   30-minute call with me; we do the rest."
 - **"Not interested."**
   "No problem at all. If after-hours calls ever become a headache, we're at
-  bookmycallai.vercel.app. Thanks for your time."
+  bookmycall.pulsecrafts.com. Thanks for your time."
 
 ## Close
 

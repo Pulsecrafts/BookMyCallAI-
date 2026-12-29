@@ -38,7 +38,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycallai.vercel.app
+bookmycall.pulsecrafts.com
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -70,7 +70,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycallai.vercel.app
+bookmycall.pulsecrafts.com
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -92,7 +92,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycallai.vercel.app
+bookmycall.pulsecrafts.com
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -120,7 +120,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycallai.vercel.app
+bookmycall.pulsecrafts.com
 
 ---
 
@@ -136,7 +136,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycallai.vercel.app
+bookmycall.pulsecrafts.com
 
 
 ## Physician practice variant

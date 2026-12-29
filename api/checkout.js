@@ -136,7 +136,7 @@ function originOf(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
   const host = req.headers["x-forwarded-host"] || req.headers.host;
   const proto = req.headers["x-forwarded-proto"] || "https";
-  return host ? `${proto}://${host}` : "https://bookmycallai.vercel.app";
+  return host ? `${proto}://${host}` : "https://bookmycall.pulsecrafts.com";
 }
 
 export default async function handler(req, res) {

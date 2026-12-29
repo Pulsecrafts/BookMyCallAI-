@@ -92,14 +92,14 @@
    "name": "check_availability",
    "type": "custom_function",
    "method": "GET",
-   "url": "https://bookmycallai.vercel.app/api/calendar/availability?workspace={{workspace_id}}&days=7&durationMin={{service_duration}}&timezone={{timezone}}",
+   "url": "https://bookmycall.pulsecrafts.com/api/calendar/availability?workspace={{workspace_id}}&days=7&durationMin={{service_duration}}&timezone={{timezone}}",
    "note": "Returns real free slots only. Never invent availability."
   },
   {
    "name": "book_appointment",
    "type": "custom_function",
    "method": "POST",
-   "url": "https://bookmycallai.vercel.app/api/calendar/book",
+   "url": "https://bookmycall.pulsecrafts.com/api/calendar/book",
    "parameters": {
     "workspaceId": "{{workspace_id}}",
     "name": "string",
@@ -119,7 +119,7 @@
    "name": "cancel_or_reschedule",
    "type": "custom_function",
    "method": "POST",
-   "url": "https://bookmycallai.vercel.app/api/calendar/manage",
+   "url": "https://bookmycall.pulsecrafts.com/api/calendar/manage",
    "parameters": {
     "workspaceId": "{{workspace_id}}",
     "bookingId": "string",
@@ -146,10 +146,10 @@
   "call_ended",
   "call_analyzed"
  ],
- "webhook_url": "https://bookmycallai.vercel.app/api/voice-webhook",
+ "webhook_url": "https://bookmycall.pulsecrafts.com/api/voice-webhook",
  "calendar": {
   "provider": "google_calendar_oauth",
-  "connect_url": "https://bookmycallai.vercel.app/api/calendar/connect",
+  "connect_url": "https://bookmycall.pulsecrafts.com/api/calendar/connect",
   "fallback": "Cal.com/Calendly booking link or pending booking + .ics until Google connected",
   "outlook": "roadmap"
  }

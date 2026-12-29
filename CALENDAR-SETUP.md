@@ -18,7 +18,7 @@ owner completes these steps. Never share the client secret in chat.
 4. APIs & Services → Credentials → Create credentials → OAuth client ID:
    - Application type: **Web application**. Name: BookMyCall AI Web.
    - Authorised redirect URI (exact):
-     `https://bookmycallai.vercel.app/api/calendar/callback`
+     `https://bookmycall.pulsecrafts.com/api/calendar/callback`
 5. Copy the Client ID and Client secret.
 6. Vercel → project **bookmycallai** → Settings → Environment Variables:
    add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (Production, sensitive),

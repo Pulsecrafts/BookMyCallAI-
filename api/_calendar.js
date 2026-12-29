@@ -10,7 +10,7 @@ import { saveRecord, loadRecord, deleteRecord, saveEvent, loadEvents, hashId } f
 export const clean = (v, max = 300) => String(v ?? "").trim().slice(0, max);
 export const googleConfigured = () =>
   Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
-export const REDIRECT_URI = "https://bookmycallai.vercel.app/api/calendar/callback";
+export const REDIRECT_URI = "https://bookmycall.pulsecrafts.com/api/calendar/callback";
 export const SCOPES = [
   "https://www.googleapis.com/auth/calendar.events",
   "https://www.googleapis.com/auth/calendar.freebusy"
@@ -180,7 +180,7 @@ export function makeIcs(booking) {
   const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const esc = v => String(v || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BookMyCall AI//Booking//EN",
-    "BEGIN:VEVENT", `UID:${booking.id}@bookmycallai.vercel.app`,
+    "BEGIN:VEVENT", `UID:${booking.id}@bookmycall.pulsecrafts.com`,
     `DTSTAMP:${fmt(new Date().toISOString())}`,
     `DTSTART:${fmt(booking.start)}`, `DTEND:${fmt(booking.end)}`,
     `SUMMARY:${esc(booking.service)} — ${esc(booking.name)}`,

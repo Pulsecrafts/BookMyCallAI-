@@ -1,0 +1,1 @@
+Paused 2026-12-29 02:46 IST. Resume: add STRIPE_SECRET_KEY to Vercel bookmycallai, redeploy, test checkout, webhook, voice, domain, outreach 50 leads. Site bookmycall.pulsecrafts.com, repo Pulsecrafts/BookMyCallAI-.

@@ -11,4 +11,4 @@ Disallow: /success.html
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
-Sitemap: https://bookmycallai.vercel.app/sitemap.xml
+Sitemap: https://bookmycall.pulsecrafts.com/sitemap.xml
