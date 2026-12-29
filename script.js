@@ -477,7 +477,7 @@ document.getElementById("leadForm").addEventListener("submit", async e => {
   if (data.company_website) return; // honeypot
   if (!data.name || !data.business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || "")) {
     status.className = "form-status err";
-    status.textContent = "Please add your name, business name, and a valid work email.";
+    status.textContent = "Please add your name, business name, and a valid email.";
     return;
   }
   if (!data.consent) {

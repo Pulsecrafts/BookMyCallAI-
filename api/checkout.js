@@ -63,7 +63,7 @@ function lineItem(plan, billing) {
       recurring: { interval: annual ? "year" : "month" },
       product_data: {
         name: `BookMyCall AI ${plan.name}`,
-        description: `${plan.calls} answered calls/month, then ${plan.overage}/call. No setup fee — done-for-you setup included free. ${annual ? "Billed annually (2 months free). " : ""}Founding-pilot EN/ES AI receptionist configured during setup after signup. BookMyCall AI is a product of PulseCrafts LLC, its parent company.`
+        description: `${plan.calls} answered calls/month, then ${plan.overage} USD/call. Prices in USD only. No setup fee — done-for-you setup included free. ${annual ? "Billed annually (2 months free). " : ""}Founding-pilot EN/ES AI receptionist configured during setup after signup. BookMyCall AI is a product of PulseCrafts LLC, its parent company.`
       }
     }
   };
@@ -86,6 +86,9 @@ export function buildCheckoutParams({ plan, billing, email, business, origin, re
     // Card on file is mandatory before the trial starts.
     payment_method_types: ["card"],
     payment_method_collection: "always",
+    // USD only: no Adaptive Pricing / automatic currency conversion.
+    adaptive_pricing: { enabled: false },
+    locale: "en-US",
     line_items: [lineItem(p, billing)],
     subscription_data: {
       trial_period_days: TRIAL_DAYS,

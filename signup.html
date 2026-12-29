@@ -34,7 +34,7 @@
      <label>Practice / business name *<input name="business" required autocomplete="organization" placeholder="Summit Air HVAC"></label>
     </div>
     <label>Practice / business type<select name="specialty"><option>Primary Care / Family Medicine</option><option>Internal Medicine</option><option>Pediatrics</option><option>Cardiology</option><option>Dermatology</option><option>Orthopedics</option><option>OB/GYN</option><option>Ophthalmology / Optometry</option><option>ENT</option><option>Gastroenterology</option><option>Neurology</option><option>Psychiatry / Therapy</option><option>Physiotherapy / Rehab</option><option>Chiropractic</option><option>Urgent Care</option><option>Dental</option><option>HVAC / Home Services</option><option>Other Practice</option></select></label>
-    <label>Work email *<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
+    <label>Email *<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
     <label>Password * <span class="fineprint">(8+ characters)</span><span class="pw-wrap"><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password"><button type="button" id="pwToggle" aria-pressed="false">Show</button></span></label>
     <fieldset class="plan-picker"><legend>Choose your plan *</legend>
      <div class="plan-options"><label class="plan-option"><input type="radio" name="plan" value="starter"><strong>Starter</strong><span class="plan-price">$9<small>/mo</small></span><span>25 answered calls/mo</span><small>Then $0.60/call · spam &amp; sub-15s free</small></label>
@@ -42,7 +42,7 @@
       <label class="plan-option is-selected"><input type="radio" name="plan" value="core" checked><span class="plan-badge">Most popular</span><strong>Core</strong><span class="plan-price">$149<small>/mo</small></span><span>300 answered calls/mo</span><small>Then $0.75/call · spam &amp; sub-15s free</small></label>
       <label class="plan-option"><input type="radio" name="plan" value="pro"><strong>Pro</strong><span class="plan-price">$249<small>/mo</small></span><span>700 answered calls/mo</span><small>Then $0.50/call · spam &amp; sub-15s free · multi-location</small></label>
       <label class="plan-option"><input type="radio" name="plan" value="scale"><strong>Scale</strong><span class="plan-price">$349<small>/mo</small></span><span>1,100 answered calls/mo</span><small>Then $0.45/call · spam &amp; sub-15s free · multi-location</small></label></div>
-     <label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly — no setup fee, $0 today, plan $0 for 14 days</option><option value="annual">Annual — 2 months free, no setup fee, $0 today, billed after trial</option></select></label>
+     <label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly (USD) — no setup fee, $0 today, plan $0 for 14 days</option><option value="annual">Annual (USD) — 2 months free, no setup fee, $0 today, billed after trial</option></select></label>
      <p class="due-today" id="dueToday" role="status"></p>
     </fieldset>
     <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
@@ -65,8 +65,8 @@ function due(){const plan=document.querySelector("[name=plan]:checked").value,b=
  $("#sumBilling").textContent=b==="monthly"?"Monthly billing · no setup fee":"Annual billing — 2 months free · no setup fee";
  document.querySelectorAll(".plan-option").forEach(el=>el.classList.toggle("is-selected",el.querySelector("input").checked));
  $("#dueToday").textContent=b==="monthly"
-  ?"Due today: $0. No setup fee. Then $0 for 14 days, then $"+P.price+"/mo unless you cancel."
-  :"Due today: $0. No setup fee. Then $0 for 14 days, then $"+(P.price*10).toLocaleString()+"/yr (2 months free) unless you cancel.";}
+  ?"Due today: $0 USD. No setup fee. Then $0 for 14 days, then $"+P.price+"/mo USD unless you cancel."
+  :"Due today: $0 USD. No setup fee. Then $0 for 14 days, then $"+(P.price*10).toLocaleString()+"/yr USD (2 months free) unless you cancel.";}
 document.querySelectorAll("[name=plan]").forEach(r=>r.onchange=due);$("#billingSel").onchange=due;due();
 const pre=new URLSearchParams(location.search);
 if(PLANS[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()}
