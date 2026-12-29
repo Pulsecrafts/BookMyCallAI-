@@ -188,6 +188,23 @@
         <ul class="try-list" id="tryList"></ul>
       </aside>
     </div>
+    <div class="card" style="margin-top:22px">
+      <h3>📅 Test the booking engine</h3>
+      <p class="fineprint">This is the same booking flow Mia uses on a call: capture caller details, check availability, prevent double-booking, confirm. Demo mode stores a pending booking and gives you a calendar (.ics) file — with your Google Calendar connected, it books directly into your calendar.</p>
+      <form id="demoBookForm" class="lead-form">
+        <div class="form-row">
+          <label>Caller name *<input name="name" required placeholder="Sarah Miller"></label>
+          <label>Caller phone *<input name="phone" type="tel" required placeholder="(512) 555-0100"></label>
+        </div>
+        <div class="form-row">
+          <label>Service *<select name="service"><option>Diagnostic visit</option><option>Tune-up</option><option>New-patient exam</option><option>Urgent visit</option></select></label>
+          <label>Date *<input name="date" type="date" required></label>
+          <label>Time *<input name="time" type="time" value="10:00" required></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Book this slot (demo)</button>
+        <p class="form-status" id="demoBookStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
   <!-- DASHBOARD MOCK -->
@@ -278,12 +295,12 @@
   <!-- INTEGRATIONS -->
   <section class="section" id="integrations">
     <h2>Integrations</h2>
-    <p class="section-sub">Native integrations are on the roadmap and labelled as such — until each ships, bookings sync via calendar invite + dashboard/CSV and our team wires your workflow during setup. No vapourware.</p>
+    <p class="section-sub">Google Calendar booking is built in — connect it in onboarding and Mia books directly into your calendar. Housecall Pro, Jobber, Open Dental and Outlook are roadmap and labelled as such. No vapourware.</p>
     <div class="integrations-grid">
       <article><span class="badge badge-roadmap">Roadmap</span><h3>Housecall Pro</h3><p>Jobs, dispatch notes, and customer records synced for HVAC teams.</p></article>
       <article><span class="badge badge-roadmap">Roadmap</span><h3>Jobber</h3><p>Requests and visits created automatically from answered calls.</p></article>
       <article><span class="badge badge-roadmap">Roadmap</span><h3>Open Dental</h3><p>Appointments and recall reminders for dental practices, BAA-first.</p></article>
-      <article><span class="badge badge-roadmap">Roadmap</span><h3>Google Calendar</h3><p>Real-time availability and booking into the calendar you already use.</p></article>
+      <article><span class="badge badge-green">Connect in onboarding</span><h3>Google Calendar</h3><p>Mia checks free/busy and books directly into your calendar with caller details. Connect it in onboarding or Agent settings; Cal.com/Calendly link also supported. Outlook: roadmap.</p></article>
     </div>
   </section>
 
@@ -377,7 +394,7 @@
       <details><summary>Does it speak Spanish?</summary><p>Yes — Mia auto-detects English or Spanish and continues in the caller's language, including booking, emergency triage, and follow-up texts.</p></details>
       <details><summary>What about missed calls, reminders, and reviews?</summary><p>Missed calls get an instant text-back and two-way SMS continues the conversation. Booked customers get confirmation plus 24-hour and 2-hour reminders, and after a completed job a neutral Google review request is sent automatically.</p></details>
       <details><summary>Do you sign a BAA for dental practices?</summary><p>Yes — a BAA is available on request and countersigned before go-live. See <a href="compliance.html">Compliance &amp; BAA</a> for recording consent, SMS opt-out, and data handling.</p></details>
-      <details><summary>Which integrations are live today?</summary><p>Housecall Pro, Jobber, Open Dental, and Google Calendar native integrations are on the roadmap and labelled as such above. Until each ships, bookings sync via calendar invite, dashboard, and CSV export, wired during your setup.</p></details>
+      <details><summary>Which integrations are live today?</summary><p>Google Calendar: connect it in onboarding or Agent settings and Mia checks availability and books directly into your calendar with caller details (double-booking prevented). A Cal.com/Calendly booking link also works today. Housecall Pro, Jobber, Open Dental and Outlook Calendar are roadmap and labelled as such.</p></details>
       <details><summary>How do trial, setup, and cancellation work?</summary><p>Card is required before the 14-day free trial starts (collected securely by Stripe). There is no setup fee on any plan — done-for-you setup (setup call, agent configuration, test call) is included free — and $0 is due today on monthly or annual billing. Annual billing is 2 months free. Cancel anytime before the trial ends — in the Stripe billing portal, no retention call — and the first plan charge never happens. Export all calls/data (CSV + JSON) anytime.</p></details>
       <details><summary>Who operates BookMyCall AI?</summary><p>BookMyCall AI is a product of PulseCrafts LLC, its parent company. Stripe payments for BookMyCall AI are processed for PulseCrafts LLC.</p></details>
       <details><summary>Is live calling active the moment I pay?</summary><p>No — and we say so before checkout. BookMyCall AI is onboarding founding-pilot customers: after signup we configure your agent and voice line, you approve a test call, then forwarding goes live. The demo simulator shows the intended call flow today.</p></details>
@@ -394,5 +411,5 @@
 
 <script>/* Analytics placeholder: set BMC_ANALYTICS_ID + load GA4/Plausible after consent in production. */window.BMC_ANALYTICS_ID="";</script>
 <script src="app.js"></script><script src="script.js"></script>
-<script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body>
+<script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body>
 </html>

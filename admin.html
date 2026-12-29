@@ -83,6 +83,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 20px 34p
 
   <div data-pane="overview">
     <div class="cards" id="overviewCards"></div>
+    <section class="panel"><h2>Recent bookings captured</h2><p class="hint">Caller bookings from demo/voice flow. “Pending calendar” = captured safely, not yet on the customer's Google Calendar.</p>
+      <div class="scroll"><table id="bookingsTable"></table></div></section>
     <section class="panel"><h2>At a glance</h2><p class="hint" id="glanceHint"></p>
       <div class="grid2" id="glance"></div></section>
   </div>
@@ -189,6 +191,7 @@ function render(){
    card("Visitors 30 days",v.visitors30d,`${v.pageviews30d} pageviews`),
    card("Sessions tracked",b.sessions??0,`avg ${b.avgPagesPerSession||0} pages · ${dur(b.avgSessionSec)}`),
    card("Leads",d.leads.total,"demo requests"),
+   card("Bookings captured",(d.bookings||{}).total||0,`${(d.bookings||{}).booked||0} on calendar · ${(d.bookings||{}).pending||0} pending`),
    card("Customers",t.customers??"—","Stripe customers"),
    card("Trialing / Active",`${t.trialing??"—"} / ${t.active??"—"}`,`${t.pastDue||0} past due · ${t.cancelled||0} cancelled`),
    card("MRR",money(t.mrr),`${money(t.mrrWithTrial)} incl. trials`),
@@ -228,6 +231,9 @@ function render(){
   $("trialEnding").innerHTML=(s.trialEndingSoon||[]).length
    ?s.trialEndingSoon.map(x=>`<div class="bar-row"><span>${esc(x.email||x.business||x.id)} · ${esc(x.plan)}</span><b>${esc(when(x.trialEnd))}</b></div>`).join("")
    :'<div class="empty">No trials ending in the next 7 days.</div>';
+  table($("bookingsTable"),["When","Caller","Service","Status",""],
+   ((d.bookings||{}).recent||[]).map(x=>`<tr><td>${esc(when(x.start))}</td><td><b>${esc(x.name)}</b><br><small>${esc(x.phone)}</small></td><td>${esc(x.service)}${x.emergency?" 🚨":""}</td><td><span class="pill ${x.status==="booked"?"active":x.status==="cancelled"?"canceled":"trialing"}">${esc(x.status)}</span></td><td>${x.eventLink?`<a href="${esc(x.eventLink)}" target="_blank" rel="noopener">Calendar event</a>`:""}</td></tr>`),
+   "No bookings captured yet.");
   renderSessions();renderSubs();renderPayments();renderLeads();
 }
 const EVENT_LABEL={pageview:"Viewed page",page_exit:"Left page",cta_click:"Clicked",pricing_viewed:"Viewed pricing",

@@ -8,7 +8,7 @@
 import crypto from "node:crypto";
 
 const BLOB_API = "https://blob.vercel-storage.com";
-const mem = globalThis.__bmcAdminMem || (globalThis.__bmcAdminMem = { visits: [], leads: [] });
+const mem = globalThis.__bmcAdminMem || (globalThis.__bmcAdminMem = { visits: [], leads: [], bookings: [] });
 const MAX_MEM = 2000;
 
 export function blobConfigured() {
@@ -72,18 +72,18 @@ function eventPath(kind, at) {
 }
 
 export async function saveEvent(kind, obj) {
-  // kind: "visits" | "leads"
+  // kind: "visits" | "leads" | "bookings"
   if (blobConfigured()) {
     await blobPut(eventPath(kind, obj.at || obj.submittedAt), obj);
     return { stored: "blob" };
   }
-  mem[kind].push(obj);
+  (mem[kind] = mem[kind] || []).push(obj);
   if (mem[kind].length > MAX_MEM) mem[kind].splice(0, mem[kind].length - MAX_MEM);
   return { stored: "memory" };
 }
 
 export async function loadEvents(kind, max = 5000) {
-  if (!blobConfigured()) return [...mem[kind]];
+  if (!blobConfigured()) return [...(mem[kind] || [])];
   const blobs = await blobList(`data/${kind}/`, max);
   const out = [];
   const batch = 25;
@@ -128,4 +128,28 @@ export function deviceOf(ua = "") {
     : /Mac OS/.test(s) ? "macOS"
     : /Linux/.test(s) ? "Linux" : "Other";
   return { device, browser, os };
+}
+
+// Generic private records (calendar tokens encrypted by caller, workspace
+// booking-link settings). Stored as single JSON blobs under data/records/.
+const memRecords = globalThis.__bmcRecords || (globalThis.__bmcRecords = {});
+export async function saveRecord(name, obj) {
+  if (blobConfigured()) { await blobPut(`data/records/${name}.json`, obj); return { stored: "blob" }; }
+  memRecords[name] = obj; return { stored: "memory" };
+}
+export async function loadRecord(name) {
+  if (!blobConfigured()) return memRecords[name] || null;
+  const blobs = await blobList(`data/records/${name}.json`, 5);
+  const hit = blobs.find(b => b.pathname === `data/records/${name}.json`) || blobs[0];
+  return hit ? blobRead(hit.url) : null;
+}
+export async function deleteRecord(name) {
+  if (!blobConfigured()) { delete memRecords[name]; return; }
+  const blobs = await blobList(`data/records/${name}.json`, 5);
+  for (const b of blobs) {
+    await fetch(`${BLOB_API}/delete`, {
+      method: "POST", headers: blobHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify({ urls: [b.url] })
+    }).catch(() => {});
+  }
 }

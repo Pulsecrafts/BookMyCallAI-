@@ -1,0 +1,156 @@
+{
+ "agent_name": "Mia \u2014 {{business_name}}",
+ "data_retention_days": 90,
+ "end_call_after_silence_seconds": 30,
+ "greeting": "Thanks for calling {{business_name}}, this is Mia. How can I help?",
+ "interruption_sensitivity": 0.8,
+ "language": {
+  "auto_switch_on_caller_language": true,
+  "languages": [
+   "en-US",
+   "es-US"
+  ],
+  "mode": "multilingual"
+ },
+ "llm": {
+  "model": "tell-1",
+  "note": "Test quality, then trial gpt-4.1-mini ($0.013/min) to cut stack $0.12 -> ~$0.098/min. Keep prompt < 4000 input tokens/turn."
+ },
+ "max_call_duration_seconds": 600,
+ "phone_number": {
+  "cost_usd_per_month": 2,
+  "forwarding": "client conditional forwarding: after-hours / no-answer / busy",
+  "type": "retell_us_local"
+ },
+ "pii_removal": false,
+ "post_call_analysis_fields": [
+  {
+   "name": "outcome",
+   "type": "enum",
+   "values": [
+    "booked",
+    "emergency_escalated",
+    "message_taken",
+    "info_only",
+    "reschedule",
+    "spam_or_wrong_number"
+   ]
+  },
+  {
+   "name": "urgency",
+   "type": "enum",
+   "values": [
+    "normal",
+    "urgent",
+    "emergency"
+   ]
+  },
+  {
+   "name": "caller_name",
+   "type": "string"
+  },
+  {
+   "name": "callback_number",
+   "type": "string"
+  },
+  {
+   "name": "service_requested",
+   "type": "string"
+  },
+  {
+   "name": "preferred_window",
+   "type": "string"
+  },
+  {
+   "name": "booked_window",
+   "type": "string"
+  },
+  {
+   "name": "language",
+   "type": "enum",
+   "values": [
+    "en",
+    "es",
+    "other"
+   ]
+  },
+  {
+   "name": "summary",
+   "type": "string"
+  }
+ ],
+ "provider": "retell",
+ "record_calls": true,
+ "recording_notice": "This call may be recorded for quality and booking purposes.",
+ "responsiveness": 0.9,
+ "sms": {
+  "enabled": false,
+  "note": "Phase 2 after A2P 10DLC: $4 brand + $15 campaign one-time, $20/mo, $0.01/msg, STOP/HELP + quiet hours."
+ },
+ "tools": [
+  {
+   "name": "check_availability",
+   "type": "custom_function",
+   "method": "GET",
+   "url": "https://bookmycallai.vercel.app/api/calendar/availability?workspace={{workspace_id}}&days=7&durationMin={{service_duration}}&timezone={{timezone}}",
+   "note": "Returns real free slots only. Never invent availability."
+  },
+  {
+   "name": "book_appointment",
+   "type": "custom_function",
+   "method": "POST",
+   "url": "https://bookmycallai.vercel.app/api/calendar/book",
+   "parameters": {
+    "workspaceId": "{{workspace_id}}",
+    "name": "string",
+    "phone": "string",
+    "email": "string?",
+    "service": "string",
+    "start": "ISO datetime",
+    "durationMin": "number",
+    "timezone": "IANA",
+    "address": "string?",
+    "notes": "string?",
+    "emergency": "boolean"
+   },
+   "note": "409 slot_taken -> offer alternatives. pending_calendar -> team confirms, do not claim on calendar."
+  },
+  {
+   "name": "cancel_or_reschedule",
+   "type": "custom_function",
+   "method": "POST",
+   "url": "https://bookmycallai.vercel.app/api/calendar/manage",
+   "parameters": {
+    "workspaceId": "{{workspace_id}}",
+    "bookingId": "string",
+    "action": "cancel|reschedule",
+    "newStart": "ISO?"
+   }
+  },
+  {
+   "name": "escalate_emergency",
+   "note": "Transfer/alert on-call number first; booking never delays escalation."
+  },
+  {
+   "name": "take_message",
+   "note": "Name, callback number, reason, urgency."
+  }
+ ],
+ "voice": {
+  "provider": "retell-platform",
+  "selection": "warm female US, natural; verify Spanish pronunciation",
+  "speed": 1.0
+ },
+ "webhook_events": [
+  "call_started",
+  "call_ended",
+  "call_analyzed"
+ ],
+ "webhook_url": "https://bookmycallai.vercel.app/api/voice-webhook",
+ "calendar": {
+  "provider": "google_calendar_oauth",
+  "connect_url": "https://bookmycallai.vercel.app/api/calendar/connect",
+  "fallback": "Cal.com/Calendly booking link or pending booking + .ics until Google connected",
+  "outlook": "roadmap"
+ }
+}

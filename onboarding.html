@@ -33,6 +33,6 @@ else{c.innerHTML=`<h2>Calendar & booking</h2><form class="app-form" id="f"><div 
 <label>Calendar provider<select name="provider">${["Google Calendar","Outlook Calendar","Other / dispatch board"].map(t=>`<option ${s.calendar.provider===t?"selected":""}>${t}</option>`).join("")}</select></label>
 <label>Booking window<select name="bookingWindow">${["Next 3 days","Next 7 days","Next 14 days"].map(t=>`<option ${s.calendar.bookingWindow===t?"selected":""}>${t}</option>`).join("")}</select></label>
 <label>Buffer between jobs<select name="buffer">${["None","15 min","30 min","60 min"].map(t=>`<option ${s.calendar.buffer===t?"selected":""}>${t}</option>`).join("")}</select></label></div>
-<p class="fineprint">Calendar connection is completed with our team during setup (OAuth link sent by email). Status: <strong>${s.calendar.connected?"Connected":"Pending setup"}</strong></p></form>${nav(1,"Finish — configure agent →")}`;
-bind(()=>{Object.assign(s.calendar,Object.fromEntries(new FormData($("#f"))));saveState(s)});}}
-render();}</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>
+</form><div class="card" data-calendar-card style="margin-top:14px"></div>${nav(1,"Finish — configure agent →")}`;
+bind(()=>{Object.assign(s.calendar,Object.fromEntries(new FormData($("#f"))));saveState(s)});if(window.BMC_CAL)BMC_CAL.renderCard(document.querySelector("[data-calendar-card]"));}}
+render();}</script><script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>

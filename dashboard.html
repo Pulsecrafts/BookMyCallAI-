@@ -8,8 +8,8 @@
 <div class="card"><h2>⏰ Reminders</h2><div id="reminders"></div><p class="fineprint">Confirmation + 24h + 2h reminders, reschedule by reply.</p></div>
 <div class="card"><h2>⭐ Google review engine</h2><div id="reviews"></div><p class="fineprint">Neutral requests after completed jobs — never sentiment-filtered.</p></div>
 </div>
-<div class="card"><h2>Integrations</h2><div id="integrations"></div><p class="fineprint">Native sync is roadmap until each integration ships — bookings sync via calendar invite, dashboard and CSV meanwhile. <a href="compliance.html">Compliance &amp; BAA</a> · <a href="billing.html">Cancel / export</a></p></div>
-<h2>Upcoming bookings</h2><div class="booking-grid" id="bookings"></div><p class="fineprint">Sample call data until your number is live; real calls arrive via voice-provider webhook.</p></main>
+<div class="card"><h2>Integrations</h2><div id="integrations"></div><p class="fineprint">Google Calendar: connect in Agent settings so Mia books directly into your calendar. Housecall Pro, Jobber, Open Dental and Outlook are roadmap. <a href="compliance.html">Compliance &amp; BAA</a> · <a href="billing.html">Cancel / export</a></p></div>
+<h2>Captured bookings (real)</h2><div class="booking-grid" id="realBookings"><p class="fineprint">Loading bookings…</p></div><h2>Upcoming bookings (sample)</h2><div class="booking-grid" id="bookings"></div><p class="fineprint">Sample call data until your number is live; real calls arrive via voice-provider webhook.</p></main>
 <footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
 <script src="app.js"></script><script>const{$,esc,state,requireAuth,shell}=BMC;if(requireAuth()){shell("dashboard.html");const s=state();
 $("#sub").textContent=(s.profile.business||"Your business")+" · "+s.agent.name+" · "+s.agent.mode;
@@ -27,4 +27,4 @@ $("#integrations").innerHTML=(s.integrations||[]).map(([n,st])=>`<p><strong>${es
 $("#bookings").innerHTML=s.bookings.map(b=>`<article class="booking-card"><strong>${esc(b.when)}</strong><p>${esc(b.customer)} — ${esc(b.job)}</p><p><span class="badge badge-green">${esc(b.status)}</span></p></article>`).join("");
 $("#csv").onclick=()=>{const csv="time,caller,phone,reason,outcome,duration\n"+c.map(x=>[x.time,x.caller,x.phone,x.reason,x.outcome,x.duration].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="bookmycall-calls.csv";a.click();bmcTrack("export_csv")};}
-</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>
+</script><script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>

@@ -303,11 +303,20 @@ export default async function handler(req, res) {
   }
   if (!isAuthed(req)) return res.status(401).json({ ok: false, error: "Login required." });
   try {
-    const [stripe, visits, leads] = await Promise.all([
+    const [stripe, visits, leads, bookingRows] = await Promise.all([
       stripeSummary().catch(err => ({ configured: true, error: String(err.message || err) })),
       loadEvents("visits").catch(err => { console.error("visits load", String(err)); return []; }),
-      loadEvents("leads").catch(err => { console.error("leads load", String(err)); return []; })
+      loadEvents("leads").catch(err => { console.error("leads load", String(err)); return []; }),
+      loadEvents("bookings").catch(err => { console.error("bookings load", String(err)); return []; })
     ]);
+    const bookingById = new Map();
+    for (const r of bookingRows) {
+      if (!r.id) continue;
+      const prev = bookingById.get(r.id);
+      if (!prev || (r.updatedAt || r.createdAt || "") > (prev.updatedAt || prev.createdAt || "")) bookingById.set(r.id, r);
+    }
+    const allBookings = [...bookingById.values()]
+      .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
     const sortedLeads = [...leads].sort((a, b) =>
       (b.submittedAt || b.at || "").localeCompare(a.submittedAt || a.at || ""));
     return res.status(200).json({
@@ -323,7 +332,14 @@ export default async function handler(req, res) {
       stripe,
       visitors: visitorSummary(visits),
       behaviour: behaviourSummary(visits, stripe),
-      leads: { total: sortedLeads.length, recent: sortedLeads.slice(0, 200) }
+      leads: { total: sortedLeads.length, recent: sortedLeads.slice(0, 200) },
+      bookings: {
+        total: allBookings.length,
+        booked: allBookings.filter(b => b.status === "booked").length,
+        pending: allBookings.filter(b => b.status === "pending_calendar").length,
+        cancelled: allBookings.filter(b => b.status === "cancelled").length,
+        recent: allBookings.slice(0, 100).map(({ workspaceHash, ...b }) => b)
+      }
     });
   } catch (err) {
     console.error("admin data failed", String(err));

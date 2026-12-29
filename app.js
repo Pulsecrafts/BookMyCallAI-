@@ -18,8 +18,8 @@ function seed(email){
   hours:{mon:"8:00 AM – 6:00 PM",tue:"8:00 AM – 6:00 PM",wed:"8:00 AM – 6:00 PM",thu:"8:00 AM – 6:00 PM",fri:"8:00 AM – 6:00 PM",sat:"9:00 AM – 2:00 PM",sun:"Closed"},
   services:[{name:"Diagnostic visit",price:"$89",duration:"60 min"},{name:"Tune-up",price:"$129",duration:"90 min"}],
   faqs:[{q:"Do you offer free estimates?",a:"Estimates for replacements are free; diagnostics are $89, waived with repair."}],
-  calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min"},
-  agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar (roadmap)",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
+  calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min",workspaceId:null,bookingLink:null},
+  agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
   plan:{name:"Core",price:149,setup:0,billing:"monthly",status:"Payment required — add card to start 14-day trial",callsUsed:0,callsIncluded:300,minutesUsed:0,minutesIncluded:300,renews:"Trial starts after card checkout",stripeCustomerId:null,stripeSubscriptionId:null,trialEnds:null},
   onboarded:false,
   calls:[
@@ -30,7 +30,7 @@ function seed(email){
    {id:5,time:"Yesterday 7:44 PM",caller:"Elena V.",phone:"(512) 555-0130",reason:"Service area check",outcome:"info",duration:"0:48",urgency:"Normal",transcript:"Caller: Do you serve Round Rock?\nMia: Yes, we do. Would you like to book a diagnostic?"}],
   sms:[{who:"Sarah M.",text:"Thanks! Tomorrow 8–10 works.",when:"11:47 PM",dir:"in"},{who:"Mia",text:"Confirmed ✓ Tech will text when on the way. Reply STOP to opt out.",when:"11:47 PM",dir:"out"},{who:"Elena V.",text:"¿Sirven en Round Rock?",when:"Yesterday",dir:"in"}],
   reminders:[{who:"Sarah M.",what:"24h reminder",when:"Tomorrow 8 AM",status:"Scheduled"},{who:"David L.",what:"2h reminder",when:"Tomorrow 11 AM",status:"Scheduled"}],
-  reviews:{sent:18,clicked:11,rating:"Sample"}, integrations:[["Housecall Pro","Roadmap"],["Jobber","Roadmap"],["Open Dental","Roadmap"],["Google Calendar","Roadmap"]],
+  reviews:{sent:18,clicked:11,rating:"Sample"}, integrations:[["Google Calendar","Connect in Agent settings"],["Housecall Pro","Roadmap"],["Jobber","Roadmap"],["Open Dental","Roadmap"],["Outlook Calendar","Roadmap"]],
   bookings:[
    {when:"Tomorrow 8–10 AM",customer:"Sarah M.",job:"AC no-cool diagnostic",status:"Confirmed"},
    {when:"Tomorrow 1–3 PM",customer:"David L.",job:"Seasonal tune-up",status:"Confirmed"},
