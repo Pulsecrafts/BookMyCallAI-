@@ -2,7 +2,7 @@
 <title>Start your 14-day trial — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI founding-pilot trial. Plans from $9/mo to $349/mo, no setup fee, $0 due today. Card first, cancel anytime. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Start your 14-day trial — BookMyCall AI"><meta property="og:description" content="AI receptionist for physician practices of every specialty, dental and HVAC. From $9/mo, no setup fee, 14-day card-first trial."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycallai.vercel.app/signup"><meta property="og:image" content="https://bookmycallai.vercel.app/logo.svg"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body class="signup-page">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"></head><body class="signup-page">
 <main class="signup-split">
  <section class="signup-brand" aria-label="Why BookMyCall AI">
   <a class="brand signup-logo" href="index.html"><img src="logo.svg" alt="BookMyCall AI logo" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
@@ -25,13 +25,13 @@
  </section>
  <section class="signup-form-wrap" aria-label="Create your account">
   <div class="signup-card">
-   <p class="signup-step">Step 1 of 2 · Account &amp; plan</p>
+   <p class="signup-step">Step 1 of 2 · Account &amp; plan · about 2 minutes</p><ol class="ux-steps" aria-label="Signup progress"><li class="on">1. Account &amp; plan</li><li>2. Card (Stripe)</li><li>Then: setup call</li></ol>
    <h2>Create your account</h2>
    <p class="section-sub"><strong>Card required before your 14-day free trial starts.</strong> No plan charge during the trial; cancel anytime before it ends. Card is collected securely by Stripe, never by us.</p>
    <form class="auth-form" id="f">
     <div class="grid-2">
      <label>Your name *<input name="name" required autocomplete="name" placeholder="Jordan Smith"></label>
-     <label>Practice / business name *<input name="business" required autocomplete="organization" placeholder="Summit Air HVAC"></label>
+     <label>Practice / business name *<input name="business" required autocomplete="organization" placeholder="e.g. Bright Smiles Dental or Summit Air HVAC"></label>
     </div>
     <label>Practice / business type<select name="specialty"><option>Primary Care / Family Medicine</option><option>Internal Medicine</option><option>Pediatrics</option><option>Cardiology</option><option>Dermatology</option><option>Orthopedics</option><option>OB/GYN</option><option>Ophthalmology / Optometry</option><option>ENT</option><option>Gastroenterology</option><option>Neurology</option><option>Psychiatry / Therapy</option><option>Physiotherapy / Rehab</option><option>Chiropractic</option><option>Urgent Care</option><option>Dental</option><option>HVAC / Home Services</option><option>Other Practice</option></select></label>
     <label>Email *<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="emailHint"><small class="fineprint email-hint" id="emailHint">Any email works — Gmail, Outlook, or business email.</small></label>
@@ -47,12 +47,12 @@
     </fieldset>
     <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
     <p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Payments are processed by Stripe for PulseCrafts LLC. Founding pilot: live voice/SMS are configured during setup after signup and a test call you approve.</p>
-    <button class="btn btn-primary btn-lg btn-block" id="submitBtn">Continue to secure card checkout →</button>
+    <button class="btn btn-primary btn-lg btn-block" id="submitBtn" data-loading="Taking you to Stripe…">Continue to secure card checkout →</button>
     <p class="form-status" id="st" role="status"></p>
     <p class="signup-trust">🔒 Stripe secure checkout · No long-term contract · Cancel in-app</p>
    </form>
    <p class="signup-login">Already have an account? <a href="login.html">Log in</a> · <a href="index.html#demo">Try the demo first</a></p>
-   <p class="fineprint">Account is stored only in this browser until production auth is connected.</p>
+   <p class="fineprint">Questions before you start? Email <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> — a human replies. Account is stored only in this browser until production auth is connected.</p>
   </div>
  </section>
 </main>
@@ -93,4 +93,4 @@ $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disa
 const pw=document.querySelector("[name=password]"),tg=document.getElementById("pwToggle");
 tg.onclick=()=>{const show=pw.type==="password";pw.type=show?"text":"password";tg.textContent=show?"Hide":"Show";tg.setAttribute("aria-pressed",show);pw.focus()};
 document.querySelectorAll("#f input,#f select").forEach(el=>{el.addEventListener("blur",()=>el.classList.toggle("is-invalid",!el.checkValidity()));el.addEventListener("input",()=>el.classList.remove("is-invalid"))});
-</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script></body></html>

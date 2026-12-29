@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trial started — BookMyCall AI</title><meta name="description" content="Your BookMyCall AI trial is active."><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"></head><body>
 <header class="site-header"><a class="brand" href="index.html"><img src="logo.svg" alt="" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a><nav class="main-nav"><a href="dashboard.html">Dashboard</a><a href="billing.html">Billing</a></nav></header>
 <main class="auth-wrap"><div class="card"><h1 id="title">Confirming your card…</h1>
-<p class="section-sub" id="msg" role="status">Verifying your Stripe checkout — one moment.</p>
+<p class="section-sub" id="msg" role="status">Verifying your Stripe checkout — this usually takes a few seconds. Please don’t close this tab.</p>
 <div id="detail"></div>
 <p><a class="btn btn-primary btn-lg" href="onboarding.html" id="cta" hidden>Set up my receptionist</a>
 <a class="btn btn-ghost" href="billing.html">View billing</a></p>
 <p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Your payment is processed by Stripe for PulseCrafts LLC.</p><p class="fineprint"><strong>Next:</strong> complete onboarding, then our team configures your voice line and runs a test call for your approval before forwarding goes live.</p><p class="fineprint">Cancel anytime before your trial ends and the plan charge never happens — in-app from <a href="billing.html">Billing</a>, no phone call. Questions: <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a></p>
-</div></main>
+</div><div class="card"><h2>What happens next</h2><ol class="ux-steps"><li class="done">1. Card added ✓</li><li class="on">2. Finish setup (3 min)</li><li>3. We configure Mia</li><li>4. You approve a test call</li><li>5. Forwarding goes live</li></ol><p class="section-help">Your 14-day trial is already running. Nothing is charged until it ends, and cancelling in Billing before then means the first charge never happens.</p></div></main>
 <footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
 <script src="app.js"></script><script>
 const{$,esc,currentUser,state,saveState}=BMC;
@@ -57,4 +57,4 @@ function activate(info,verified){
     activate(fallback,false);
   }
 })();
-</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script></body></html>

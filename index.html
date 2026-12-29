@@ -16,8 +16,8 @@
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who operates BookMyCall AI?","acceptedAnswer":{"@type":"Answer","text":"BookMyCall AI is a product of PulseCrafts LLC, its parent company."}},{"@type":"Question","name":"When does my AI receptionist go live?","acceptedAnswer":{"@type":"Answer","text":"BookMyCall AI is onboarding founding-pilot customers. After signup we configure your agent, run a test call for your approval, then switch on call forwarding. Live calling is activated during setup, not instantly at checkout."}},{"@type":"Question","name":"How much does BookMyCall AI cost?","acceptedAnswer":{"@type":"Answer","text":"Starter is $9/month for 25 answered calls, Growth $49 for 100, Core $149 for 300, Pro $249 for 700 and Scale $349 for 1,100. There is no setup fee on any plan — done-for-you setup is included free — and $0 is due today on the 14-day card-first trial. Annual billing is 2 months free."}}]}</script>
-</head>
-<body>
+<link rel="stylesheet" href="ux.css"></head>
+<body class="has-mobile-cta">
 <a class="skip-link" href="#top">Skip to content</a>
 <div class="founding-banner" role="note"><strong>Founding pilot now onboarding</strong> — Doctors &amp; clinics of every specialty, dental, and HVAC. Your voice line is configured and test-approved during setup after signup, before forwarding goes live.</div>
 <header class="site-header">
@@ -187,8 +187,8 @@
 
   <!-- DEMO SIMULATOR -->
   <section class="section section-alt" id="demo">
-    <h2>Try a demo call</h2>
-    <p class="section-sub">This simulator shows how Mia handles real calls. Pick a scenario or type like a customer would. <span id="demoTradeNote">Showing HVAC flow — pick any specialty below.</span></p>
+    <h2>Try a demo call — takes 1 minute</h2>
+    <p class="section-sub"><strong>Step 1:</strong> pick your specialty. <strong>Step 2:</strong> tap a scenario below, or type like a patient/customer would — e.g. “I need an appointment tomorrow”. <strong>Step 3:</strong> try the booking form under the chat. This simulator shows how Mia handles real calls. <span id="demoTradeNote">Showing HVAC flow — pick any specialty below.</span></p>
 
     <div class="demo-wrap">
       <div class="phone" aria-label="Demo call simulator">
@@ -197,7 +197,7 @@
           <div><strong id="phoneBiz">Summit Air HVAC</strong><small id="callStatus">Ready — tap a scenario to start</small></div>
           <span class="call-timer" id="callTimer">00:00</span>
         </div>
-        <label class="fineprint">Demo specialty
+        <label class="fineprint"><strong>Step 1:</strong> Choose your specialty
           <select id="specialtySelect">
             <option value="primary">Primary Care / Family Medicine</option>
             <option value="internal">Internal Medicine</option>
@@ -219,7 +219,7 @@
             <option value="hvac">HVAC / Home Services</option>
           </select>
         </label>
-        <div class="scenario-row" role="group" aria-label="Demo scenarios">
+        <p class="fineprint" style="margin:.6rem 0 .3rem"><strong>Step 2:</strong> Tap a scenario, or type below</p><div class="scenario-row" role="group" aria-label="Demo scenarios">
           <button class="chip" data-scenario="booking">📅 Book appointment</button>
           <button class="chip" data-scenario="emergency">🚨 Emergency</button>
           <button class="chip" data-scenario="pricing">💲 Pricing / Insurance</button>
@@ -245,7 +245,7 @@
       </aside>
     </div>
     <div class="card" style="margin-top:22px">
-      <h3>📅 Test the booking engine</h3>
+      <h3>📅 Step 3: Test booking a slot</h3>
       <p class="fineprint">This is the same booking flow Mia uses on a call: capture caller details, check availability, prevent double-booking, confirm. Demo mode stores a pending booking and gives you a calendar (.ics) file — with your Google Calendar connected, it books directly into your calendar.</p>
       <form id="demoBookForm" class="lead-form">
         <div class="form-row">
@@ -257,7 +257,7 @@
           <label>Date *<input name="date" type="date" required></label>
           <label>Time *<input name="time" type="time" value="10:00" required></label>
         </div>
-        <button class="btn btn-primary" type="submit">Book this slot (demo)</button>
+        <button class="btn btn-primary" type="submit" data-loading="Checking availability…">Book this slot (demo)</button><p class="fineprint">No payment, no real appointment — this only tests the booking flow.</p>
         <p class="form-status" id="demoBookStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -265,7 +265,7 @@
 
   <!-- DASHBOARD MOCK -->
   <section class="section" id="dashboard">
-    <h2>Your dashboard</h2>
+    <h2>See every call and booking in one place</h2>
     <p class="section-sub">Every call, booking, and transcript in one place. <em>Sample data shown for illustration.</em></p>
 
     <div class="stat-grid">
@@ -350,7 +350,7 @@
 
   <!-- INTEGRATIONS -->
   <section class="section" id="integrations">
-    <h2>Integrations</h2>
+    <h2>Works with your calendar and tools</h2>
     <p class="section-sub">Google Calendar booking is built in — connect it in onboarding and Mia books directly into your calendar. Housecall Pro, Jobber, Open Dental and Outlook are roadmap and labelled as such. No vapourware.</p>
     <div class="integrations-grid">
       <article><span class="badge badge-roadmap">Roadmap</span><h3>Housecall Pro</h3><p>Jobs, dispatch notes, and customer records synced for HVAC teams.</p></article>
@@ -364,7 +364,7 @@
   <section class="section section-alt" id="get-started">
     <div class="lead-wrap">
       <div class="lead-copy">
-        <h2>Get your free demo</h2>
+        <h2>Get a free demo for your practice</h2>
         <p>Tell us about your business and we'll set up a demo receptionist with your services and hours — then you call it and hear it yourself before paying anything.</p>
         <ul class="hero-points">
           <li>✓ 14-day free trial — card required to start, cancel anytime before it ends</li>
@@ -456,7 +456,7 @@
 
   <!-- FAQ -->
   <section class="section section-alt" id="faq">
-    <h2>Questions</h2>
+    <h2>Common questions</h2>
     <div class="faq-list">
       <details><summary>Do I need a new phone number?</summary><p>No. Your existing number forwards to Mia after-hours or on overflow — your choice. Customers dial the number they already know.</p></details>
       <details><summary>What if it's a real emergency?</summary><p>Mia triages urgency using your rules. Medical red flags (for example chest pain or shortness of breath) are directed to 911/emergency care immediately and the practice is alerted — Mia never diagnoses or gives medical advice. HVAC emergencies (no heat with a vulnerable person at home) escalate to your on-call person with the caller's details.</p></details>
@@ -484,5 +484,5 @@
 
 <script>/* Analytics placeholder: set BMC_ANALYTICS_ID + load GA4/Plausible after consent in production. */window.BMC_ANALYTICS_ID="";</script>
 <script src="app.js"></script><script src="script.js"></script>
-<script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body>
+<script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script><div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="#demo">Try demo</a><a class="btn btn-primary" href="signup.html">Start $9 trial</a></div></body>
 </html>

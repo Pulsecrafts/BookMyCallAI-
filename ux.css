@@ -1,0 +1,63 @@
+/* BookMyCall AI — user-friendliness layer (loaded last on every page) */
+html{scroll-behavior:smooth}
+body{font-size:16px;line-height:1.55}
+img{max-width:100%;height:auto}
+/* Bigger, easier tap targets */
+.btn,button,input,select,textarea{min-height:44px}
+.btn-small{min-height:40px}
+a{display:inline-block}
+.main-nav a,.site-footer a{padding:.35rem .15rem}
+input,select,textarea{font-size:16px} /* prevents iOS zoom on focus */
+label .opt{font-weight:500;color:#6b6790;font-size:.85em}
+.field-hint{display:block;font-weight:500;color:#5b5785;font-size:.88rem;margin-top:.25rem}
+.field-error{display:none;font-weight:650;color:#be123c;font-size:.9rem;margin-top:.3rem}
+.field-error.show{display:block}
+input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#e11d48!important;box-shadow:0 0 0 4px rgba(225,29,72,.15)!important}
+.form-error-summary{display:none;background:#fff1f2;border:1.5px solid #fda4af;color:#881337;border-radius:14px;padding:.85rem 1rem;font-weight:650}
+.form-error-summary.show{display:block}
+.form-error-summary a{color:#881337;text-decoration:underline}
+/* Loading buttons */
+.btn.is-loading,button.is-loading{pointer-events:none;opacity:.85}
+.btn.is-loading::after,button.is-loading::after{content:"";width:16px;height:16px;margin-left:.55rem;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:bmc-spin .7s linear infinite;vertical-align:-3px;display:inline-block}
+@keyframes bmc-spin{to{transform:rotate(360deg)}}
+button:disabled{cursor:not-allowed;opacity:.65}
+/* Toasts */
+.bmc-toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:999;display:grid;gap:10px;width:min(92vw,460px)}
+.bmc-toast{background:#1e1b4b;color:#fff;border-radius:16px;padding:14px 18px;font-weight:650;box-shadow:0 18px 40px -14px rgba(30,27,75,.55);display:flex;gap:10px;align-items:flex-start;animation:bmc-toast-in .25s ease}
+.bmc-toast.ok{background:#065f46}.bmc-toast.err{background:#881337}
+.bmc-toast button{background:none;border:0;color:#fff;font-size:18px;line-height:1;cursor:pointer;min-height:auto;padding:2px 4px;margin-left:auto}
+@keyframes bmc-toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Help hints */
+.help-dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:800;border:0;cursor:pointer;vertical-align:2px;margin-left:.35rem;min-height:20px;padding:0}
+.help-text{display:none;font-weight:500;color:#5b5785;font-size:.9rem;background:#f5f3ff;border-radius:12px;padding:.6rem .8rem;margin-top:.45rem}
+.help-text.show{display:block}
+.section-help{color:#5b5785;margin:.2rem 0 1rem;max-width:46rem}
+.empty-state{text-align:center;padding:2rem 1.2rem;color:#5b5785}
+.empty-state strong{display:block;color:#171233;font-size:1.1rem;margin-bottom:.35rem}
+.empty-state .btn{margin-top:.9rem}
+/* Password strength */
+.pw-strength{height:6px;border-radius:99px;background:#e7e4f6;overflow:hidden;margin-top:.45rem}
+.pw-strength i{display:block;height:100%;width:0;border-radius:99px;background:#f59e0b;transition:width .25s,background .25s}
+.pw-strength-label{font-size:.85rem;font-weight:600;color:#5b5785;margin-top:.3rem;display:block}
+/* Progress steps */
+.ux-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem;padding:0;list-style:none}
+.ux-steps li{flex:1;min-width:86px;text-align:center;font-size:.8rem;font-weight:700;color:#6b6790;background:#f5f4fb;border:1.5px solid #e7e4f6;border-radius:12px;padding:.5rem .35rem}
+.ux-steps li.on{background:#ede9fe;color:#4c1d95;border-color:#c4b5fd}
+.ux-steps li.done{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+/* Sticky mobile CTA (landing) */
+.mobile-cta{display:none}
+@media(max-width:760px){
+ .mobile-cta{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1.5px solid #e7e4f6;border-radius:18px;padding:10px;box-shadow:0 18px 40px -16px rgba(30,27,75,.45)}
+ .mobile-cta .btn{flex:1;padding:.8rem .6rem}
+ body.has-mobile-cta{padding-bottom:92px}
+ .bmc-toasts{bottom:96px}
+ h1{font-size:2rem;line-height:1.15}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* Focus + motion + contrast */
+:focus-visible{outline:3px solid #f43f5e;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(forced-colors:active){.btn,.help-dot{border:1px solid ButtonText}}

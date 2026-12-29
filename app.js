@@ -52,7 +52,7 @@ function saveState(s){const u=currentUser(); if(u) write(LS.state+u.email,s)}
 function requireAuth(){ if(!currentUser()){ location.href="login.html?next="+encodeURIComponent(location.pathname.split("/").pop()||"dashboard.html"); return false} return true}
 function shell(active){
  const u=currentUser(), s=state();
- const nav=[["dashboard.html","Dashboard"],["onboarding.html","Onboarding"],["agent.html","Agent"],["billing.html","Billing"],["settings.html","Settings"]];
+ const nav=[["dashboard.html","Calls & bookings"],["onboarding.html","Setup"],["agent.html","Receptionist"],["billing.html","Billing"],["settings.html","Settings"]];
  const el=$("#appShell"); if(!el) return;
  el.innerHTML=`<header class="site-header"><a class="brand" href="index.html"><img src="logo.svg" alt="" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>${esc(s?.profile.business||"Your workspace")}</small></span></a>
  <nav class="main-nav app-nav">${nav.map(([h,l])=>`<a href="${h}" class="${h===active?"is-active":""}">${l}</a>`).join("")}</nav>

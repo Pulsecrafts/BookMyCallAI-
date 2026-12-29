@@ -164,7 +164,7 @@
                   (b.eventLink ? " <a href=\"" + esc(b.eventLink) + "\" target=\"_blank\" rel=\"noopener\">Open event</a>" : "") +
                   "</p></article>";
               }).join("")
-            : "<p class=\"fineprint\">No captured bookings yet. When Mia books a caller, it appears here with caller details and calendar status.</p>";
+            : "<div class=\"empty-state\"><strong>No bookings captured yet</strong>When Mia books a caller, it appears here with caller details and calendar status.<br><a class=\"btn btn-primary\" href=\"index.html#demo\">Try the booking demo</a></div>";
         })
         .catch(function () {
           bookingsEl.innerHTML = "<p class=\"fineprint\">Bookings could not be loaded right now.</p>";

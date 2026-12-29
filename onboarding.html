@@ -2,14 +2,14 @@
 <title>Onboarding — BookMyCall AI</title><meta name="description" content="Set up your AI receptionist."><meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Onboarding — BookMyCall AI"><meta property="og:description" content="Set up your AI receptionist."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycallai.vercel.app/"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body>
-<div id="appShell"></div><main class="app-main"><h1>Set up your receptionist</h1><p class="section-sub">Five steps. Mia only uses what you approve here — services, prices, hours, and emergency rules.</p><div class="progress" id="prog"></div><div class="card" id="stepCard"></div></main>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"></head><body>
+<div id="appShell"></div><main class="app-main"><h1>Set up your receptionist</h1><p class="section-sub">Five short steps, about 3 minutes. You can go back anytime — each step saves automatically. Mia only uses what you approve here: services, prices, hours, and emergency rules.</p><div class="progress" id="prog"></div><div class="card" id="stepCard"></div></main>
 <footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
 <script src="app.js"></script><script>const{$,$$,esc,state,saveState,requireAuth,shell}=BMC;if(requireAuth()){shell("onboarding.html");let s=state(),step=0;
-const steps=["Business","Hours","Services","FAQs","Calendar"];
+const steps=["Your business","Opening hours","Appointments","Common questions","Calendar"];
 function prog(){$("#prog").innerHTML=steps.map((x,i)=>`<span class="${i===step?"is-on":i<step?"is-done":""}">${i+1}. ${x}</span>`).join("")}
 function nav(back,next){return `<div class="wizard-nav"><button class="btn btn-ghost" id="back" ${step===0?"disabled":""}>← Back</button><button class="btn btn-primary" id="next">${next}</button></div>`}
-function bind(save){$("#back")&&($("#back").onclick=()=>{save();step--;render()});$("#next").onclick=()=>{if(save()===false)return;if(step<4){step++;render()}else{s.onboarded=true;saveState(s);bmcTrack("onboarding_complete");location.href="agent.html"}}}
+function bind(save){$("#back")&&($("#back").onclick=()=>{save();step--;render();window.scrollTo({top:0,behavior:"smooth"})});$("#next").onclick=()=>{if(save()===false)return;if(window.bmcToast)bmcToast("Saved ✓","ok");if(step<4){step++;render();window.scrollTo({top:0,behavior:"smooth"})}else{s.onboarded=true;saveState(s);bmcTrack("onboarding_complete");location.href="agent.html"}}}
 function render(){prog();const c=$("#stepCard");
 if(step===0){c.innerHTML=`<h2>Your business</h2><form class="app-form" id="f"><div class="grid-2">
 <label>Practice / business name *<input name="business" required value="${esc(s.profile.business)}"></label><label>Your name<input name="name" value="${esc(s.profile.name)}"></label>
@@ -39,4 +39,4 @@ else{c.innerHTML=`<h2>Calendar & booking</h2><form class="app-form" id="f"><div 
 <label>Provider calendars<textarea name="providerCalendars" rows="2" placeholder="One calendar per provider, e.g. Dr. Patel — primary calendar; Dr. Nguyen — shared clinic calendar">${esc(s.calendar.providerCalendars||"")}</textarea></label>
 <p class="fineprint">Each provider can connect their own Google Calendar in Agent settings; bookings check that provider's free/busy before confirming.</p></form><div class="card" data-calendar-card style="margin-top:14px"></div>${nav(1,"Finish — configure agent →")}`;
 bind(()=>{Object.assign(s.calendar,Object.fromEntries(new FormData($("#f"))));saveState(s)});if(window.BMC_CAL)BMC_CAL.renderCard(document.querySelector("[data-calendar-card]"));}}
-render();}</script><script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script></body></html>
+render();}</script><script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script></body></html>

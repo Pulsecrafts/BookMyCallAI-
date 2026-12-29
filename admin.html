@@ -59,7 +59,7 @@ details.session summary{cursor:pointer;font-size:13.5px;line-height:1.6}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 20px 34px}
 .hidden{display:none!important}
 @media(max-width:640px){.card .value{font-size:23px}main{padding:14px}.funnel-row{grid-template-columns:1fr auto}.funnel-bar{grid-column:1/-1}}
-</style></head>
+</style><link rel="stylesheet" href="ux.css"></head>
 <body>
 <header class="top">
   <div class="brand"><img src="logo.svg" alt=""><div><h1>BookMyCall AI — Owner Dashboard</h1><small>Visitors · behaviour · subscriptions · revenue</small></div></div>
@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 20px 34p
   <button data-tab="subs">Subscriptions</button>
   <button data-tab="payments">Payments</button>
   <button data-tab="leads">Leads</button>
-</nav>
+</nav><div style="max-width:1220px;margin:14px auto 0;padding:0 22px"><p style="color:#5b5785;margin:0"><strong>How to read this:</strong> Overview = headline numbers. Journey &amp; Funnel = how far visitors get before leaving. Visitors = each person’s page-by-page path. Subscriptions/Payments = real Stripe money. Leads = demo requests.</p></div>
 <div id="gate" class="gate hidden"></div>
 <main id="dash" class="hidden">
   <div id="notices"></div>
@@ -312,4 +312,4 @@ async function load(){
 }
 load();
 </script>
-</body></html>
+<script src="ux.js" defer></script></body></html>
