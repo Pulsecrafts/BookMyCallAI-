@@ -88,7 +88,9 @@ export function buildCheckoutParams({ plan, billing, email, business, origin, re
     payment_method_collection: "always",
     // USD only: no Adaptive Pricing / automatic currency conversion.
     adaptive_pricing: { enabled: false },
-    locale: "en-US",
+    // Opt out of Managed Payments (it forces Adaptive Pricing on).
+    managed_payments: { enabled: false },
+    locale: "en",
     line_items: [lineItem(p, billing)],
     subscription_data: {
       trial_period_days: TRIAL_DAYS,
