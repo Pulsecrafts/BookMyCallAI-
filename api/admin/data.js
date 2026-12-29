@@ -150,7 +150,8 @@ function topCounts(rows, field, limit = 10) {
     .sort((a, b) => b.count - a.count).slice(0, limit);
 }
 
-function visitorSummary(visits) {
+function visitorSummary(allEvents) {
+  const visits = allEvents.filter(v => !v.event || v.event === "pageview");
   const now = Date.now();
   const since = days => visits.filter(v => new Date(v.at).getTime() > now - days * 864e5);
   const uniques = rows => new Set(rows.map(v => v.visitorId)).size;
@@ -174,6 +175,121 @@ function visitorSummary(visits) {
     browsers: topCounts(visits, "browser"),
     utmSources: topCounts(visits.filter(v => v.utmSource), "utmSource"),
     recent: sorted.slice(0, 200)
+  };
+}
+
+
+const STEP_RANK = [
+  ["checkout_success_page", 6, "Reached checkout success"],
+  ["trial_started", 6, "Reached checkout success"],
+  ["checkout_started", 5, "Started checkout"],
+  ["signup_form_submitted", 4, "Submitted signup form"],
+  ["signup_started", 3, "Reached signup page"],
+  ["pricing_viewed", 2, "Viewed pricing"],
+  ["demo_viewed", 1, "Viewed demo"],
+  ["demo_interaction", 1, "Viewed demo"],
+  ["pageview", 0, "Visited only"]
+];
+function behaviourSummary(events, stripe) {
+  const sorted = [...events].sort((a, b) => (a.at || "").localeCompare(b.at || ""));
+  const sessions = new Map();
+  for (const e of sorted) {
+    const key = e.sessionId || `${e.visitorId || "anon"}:${(e.at || "").slice(0, 10)}`;
+    if (!sessions.has(key)) sessions.set(key, []);
+    sessions.get(key).push(e);
+  }
+  const sessionRows = [];
+  let totalPages = 0, totalDuration = 0, durationSessions = 0;
+  const funnelSessions = { visitors: 0, pricing: 0, signup: 0, checkout: 0 };
+  const deepest = new Map(), entry = new Map(), exit = new Map();
+  const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  for (const [key, evs] of sessions) {
+    const pageviews = evs.filter(e => !e.event || e.event === "pageview");
+    if (!pageviews.length) continue;
+    funnelSessions.visitors++;
+    const has = name => evs.some(e => e.event === name);
+    if (has("pricing_viewed")) funnelSessions.pricing++;
+    if (has("signup_started") || pageviews.some(p => /signup/.test(p.page || ""))) funnelSessions.signup++;
+    if (has("checkout_started")) funnelSessions.checkout++;
+    let rank = 0, stepLabel = "Visited only";
+    for (const e of evs) {
+      const hit = STEP_RANK.find(([name]) => name === (e.event || "pageview"));
+      if (hit && hit[1] > rank) { rank = hit[1]; stepLabel = hit[2]; }
+    }
+    bump(deepest, stepLabel);
+    bump(entry, pageviews[0].page || "/");
+    bump(exit, pageviews[pageviews.length - 1].page || "/");
+    totalPages += pageviews.length;
+    const exitDuration = evs.filter(e => e.event === "page_exit")
+      .reduce((sum, e) => sum + (e.durationSec || 0), 0);
+    const span = evs.length > 1
+      ? Math.round((new Date(evs[evs.length - 1].at) - new Date(evs[0].at)) / 1000) : 0;
+    const duration = Math.max(exitDuration, span);
+    if (duration > 0) { totalDuration += duration; durationSessions++; }
+    const first = evs[0], last = evs[evs.length - 1];
+    sessionRows.push({
+      sessionId: key,
+      visitorId: first.visitorId || null,
+      city: first.city || null, country: first.country || null,
+      device: first.device || null, browser: first.browser || null, os: first.os || null,
+      source: first.utmSource || (first.referrer
+        ? (() => { try { return new URL(first.referrer).hostname; } catch { return first.referrer; } })()
+        : "direct"),
+      pages: pageviews.length,
+      deepestStep: stepLabel, deepestRank: rank,
+      durationSec: duration,
+      entryPage: pageviews[0].page || "/",
+      exitPage: pageviews[pageviews.length - 1].page || "/",
+      firstSeen: first.at, lastSeen: last.at,
+      timeline: evs.slice(-100).map(e => ({
+        at: e.at, event: e.event || "pageview", page: e.page,
+        label: e.label || null, dest: e.dest || null,
+        plan: e.plan || null, billing: e.billing || null,
+        durationSec: e.durationSec ?? null, scrollDepth: e.scrollDepth ?? null
+      }))
+    });
+  }
+  sessionRows.sort((a, b) => (b.lastSeen || "").localeCompare(a.lastSeen || ""));
+  const subscribed = (stripe?.totals?.trialing || 0) + (stripe?.totals?.active || 0) +
+    (stripe?.totals?.pastDue || 0);
+  const pct = (n, d) => d ? Math.round(n / d * 1000) / 10 : 0;
+  const funnel = [
+    { step: "Visitors (sessions)", count: funnelSessions.visitors },
+    { step: "Viewed pricing", count: funnelSessions.pricing },
+    { step: "Started signup", count: funnelSessions.signup },
+    { step: "Checkout started", count: funnelSessions.checkout },
+    { step: "Subscribed (Stripe trial/active)", count: subscribed }
+  ].map((row, i, arr) => ({
+    ...row,
+    pctOfVisitors: pct(row.count, funnelSessions.visitors),
+    pctOfPrevious: i === 0 ? 100 : pct(row.count, arr[i - 1].count)
+  }));
+  const toRows = m => [...m.entries()].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count).slice(0, 10);
+  const countEvents = name => events.filter(e => e.event === name).length;
+  return {
+    trackingNote: "Behaviour tracking (sessions, clicks, funnel) starts from the 29 Dec 2026 dashboard upgrade deploy. Earlier visits are pageviews only.",
+    sessions: funnelSessions.visitors,
+    funnel,
+    conversionPct: pct(subscribed, funnelSessions.visitors),
+    deepestStep: toRows(deepest),
+    topEntryPages: toRows(entry),
+    topExitPages: toRows(exit),
+    avgPagesPerSession: funnelSessions.visitors
+      ? Math.round(totalPages / funnelSessions.visitors * 10) / 10 : 0,
+    avgSessionSec: durationSessions ? Math.round(totalDuration / durationSessions) : 0,
+    topCtas: topCounts(events.filter(e => e.event === "cta_click" && e.label), "label"),
+    demoUsage: {
+      viewed: countEvents("demo_viewed"), interactions: countEvents("demo_interaction"),
+      messages: countEvents("demo_message_sent"), tradeToggles: countEvents("demo_trade_toggle")
+    },
+    planInterest: topCounts(
+      events.filter(e => (e.event === "plan_selected" || e.event === "checkout_started") && e.plan),
+      "plan"),
+    eventCounts: toRows(new Map([...events.reduce((m, e) => {
+      const k = e.event || "pageview"; m.set(k, (m.get(k) || 0) + 1); return m;
+    }, new Map())])),
+    recentSessions: sessionRows.slice(0, 100)
   };
 }
 
@@ -206,6 +322,7 @@ export default async function handler(req, res) {
       },
       stripe,
       visitors: visitorSummary(visits),
+      behaviour: behaviourSummary(visits, stripe),
       leads: { total: sortedLeads.length, recent: sortedLeads.slice(0, 200) }
     });
   } catch (err) {

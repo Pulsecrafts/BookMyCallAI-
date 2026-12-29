@@ -1,6 +1,6 @@
 /* BookMyCall AI PWA service worker — app-shell cache only.
    Never cache API responses, auth, or call/patient data. */
-const CACHE = "bookmycall-shell-v8";
+const CACHE = "bookmycall-shell-v9";
 const SHELL = [
   "/", "/index.html", "/dashboard.html", "/agent.html", "/billing.html",
   "/settings.html", "/login.html", "/signup.html", "/onboarding.html",
