@@ -1,0 +1,38 @@
+# BookMyCall AI
+
+> AI receptionist for physician practices of every specialty, dental, and HVAC in the USA. Answers after-hours and overflow calls in English/Spanish, books appointments, triages emergencies, texts back missed calls, sends reminders and review requests. Founding pilot: voice line configured and test-approved during setup after signup. Plans $9-$349/mo USD, no setup fee, 14-day card-first trial, $0 due today. BookMyCall AI is a product of PulseCrafts LLC, its parent company. Contact: sales@pulsecrafts.com
+
+## Key pages
+- [Home](https://bookmycall.pulsecrafts.com/)
+- [Pricing](https://bookmycall.pulsecrafts.com/#pricing)
+- [Demo](https://bookmycall.pulsecrafts.com/#demo)
+- [Compliance & BAA](https://bookmycall.pulsecrafts.com/compliance.html)
+- [Insights](https://bookmycall.pulsecrafts.com/insights)
+
+## By specialty / use case
+- [AI receptionist for doctors](https://bookmycall.pulsecrafts.com/ai-receptionist-for-doctors)
+- [AI receptionist for dental](https://bookmycall.pulsecrafts.com/ai-receptionist-for-dental-practices)
+- [AI receptionist for HVAC](https://bookmycall.pulsecrafts.com/ai-receptionist-for-hvac)
+- [AI receptionist for primary care](https://bookmycall.pulsecrafts.com/ai-receptionist-for-primary-care)
+- [AI receptionist for pediatrics](https://bookmycall.pulsecrafts.com/ai-receptionist-for-pediatrics)
+- [AI receptionist for cardiology](https://bookmycall.pulsecrafts.com/ai-receptionist-for-cardiology)
+- [AI receptionist for dermatology](https://bookmycall.pulsecrafts.com/ai-receptionist-for-dermatology)
+- [AI receptionist for orthopedics](https://bookmycall.pulsecrafts.com/ai-receptionist-for-orthopedics)
+- [AI receptionist for urgent care](https://bookmycall.pulsecrafts.com/ai-receptionist-for-urgent-care)
+- [AI receptionist for psychiatry & therapy](https://bookmycall.pulsecrafts.com/ai-receptionist-for-psychiatry)
+- [AI receptionist for physiotherapy & chiropractic](https://bookmycall.pulsecrafts.com/ai-receptionist-for-physiotherapy-chiropractic)
+- [After-hours answering service](https://bookmycall.pulsecrafts.com/after-hours-answering-service)
+- [Missed-call text back](https://bookmycall.pulsecrafts.com/missed-call-text-back)
+- [AI appointment booking](https://bookmycall.pulsecrafts.com/ai-appointment-booking)
+- [AI vs answering service](https://bookmycall.pulsecrafts.com/ai-receptionist-vs-answering-service)
+- [Virtual receptionist pricing](https://bookmycall.pulsecrafts.com/virtual-receptionist-pricing)
+
+## Articles
+- [What Missed Calls Really Cost a Medical Practice](https://bookmycall.pulsecrafts.com/insights/missed-calls-cost-medical-practices)
+- [After-Hours Coverage for Clinics: Options Compared](https://bookmycall.pulsecrafts.com/insights/after-hours-coverage-clinics)
+- [Front Desk Burnout: Taking Phone Pressure Off Your Team](https://bookmycall.pulsecrafts.com/insights/front-desk-burnout)
+- [Answering Service vs AI Receptionist: A Buyer's Guide](https://bookmycall.pulsecrafts.com/insights/answering-service-vs-ai-receptionist)
+- [HIPAA Questions to Ask Any AI Receptionist Vendor](https://bookmycall.pulsecrafts.com/insights/hipaa-questions-ai-receptionist)
+- [HVAC Emergency Calls After Hours: Winning the 11pm Job](https://bookmycall.pulsecrafts.com/insights/hvac-emergency-calls-after-hours)
+- [Dental Recall: Filling Hygiene Chairs Without Phone Tag](https://bookmycall.pulsecrafts.com/insights/dental-recall-reactivation)
+- [Choosing an AI Receptionist: A Practical Checklist](https://bookmycall.pulsecrafts.com/insights/choosing-ai-receptionist-checklist)

@@ -4,3 +4,5 @@ voice/
 .env.example
 package.json
 api/calendar/
+marketing/
+tools/

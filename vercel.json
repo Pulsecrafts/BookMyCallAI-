@@ -3,6 +3,7 @@
  "cleanUrls": true,
  "headers": [
   {
+   "source": "/(.*)",
    "headers": [
     {
      "key": "X-Content-Type-Options",
@@ -12,8 +13,25 @@
      "key": "Referrer-Policy",
      "value": "strict-origin-when-cross-origin"
     }
-   ],
-   "source": "/(.*)"
+   ]
+  },
+  {
+   "source": "/(.*)\\.(css|js|svg|png|webmanifest)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400, stale-while-revalidate=604800"
+    }
+   ]
+  },
+  {
+   "source": "/(sitemap.xml|robots.txt|llms.txt|feed.xml)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=3600"
+    }
+   ]
   }
  ],
  "rewrites": [

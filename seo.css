@@ -1,0 +1,19 @@
+/* SEO landing/article pages */
+.breadcrumb{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 0;color:var(--muted);font-size:.92rem}
+.breadcrumb a{color:var(--violet);text-decoration:none;font-weight:600}
+.seo-hero{padding-top:clamp(1.6rem,4vw,3rem)}
+.seo-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.02em;color:var(--indigo);margin:.4rem 0 1rem;max-width:22ch}
+.seo-hero .lead{font-size:1.13rem;color:var(--muted);max-width:62ch}
+.seo-grid3{grid-template-columns:repeat(3,1fr)}
+.seo-list{max-width:760px;color:var(--muted);font-size:1.02rem;padding-left:1.2rem}
+.seo-list li{margin:.45rem 0}
+.seo-article{max-width:820px}
+.seo-article h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;color:var(--indigo);letter-spacing:-.02em}
+.seo-article h2{color:var(--indigo);margin-top:2rem}
+.seo-article p{color:var(--muted);font-size:1.05rem}
+.seo-article .lead{font-size:1.15rem}
+.seo-cta{text-align:center}
+.seo-cta .section-sub{margin-inline:auto}
+.seo-footer-links{max-width:900px;margin:1rem auto;line-height:2}
+.seo-footer-links a{color:var(--violet);text-decoration:none;font-weight:600}
+@media(max-width:900px){.seo-grid3{grid-template-columns:1fr}}

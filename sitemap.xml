@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://bookmycall.pulsecrafts.com/</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://bookmycall.pulsecrafts.com/privacy.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://bookmycall.pulsecrafts.com/terms.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://bookmycall.pulsecrafts.com/compliance.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://bookmycall.pulsecrafts.com/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/privacy.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/terms.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/compliance.html</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-doctors</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-dental-practices</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-hvac</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-primary-care</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-pediatrics</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-cardiology</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-dermatology</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-orthopedics</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-urgent-care</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-psychiatry</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-for-physiotherapy-chiropractic</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/after-hours-answering-service</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/missed-call-text-back</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-appointment-booking</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/ai-receptionist-vs-answering-service</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/virtual-receptionist-pricing</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/missed-calls-cost-medical-practices</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/after-hours-coverage-clinics</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/front-desk-burnout</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/answering-service-vs-ai-receptionist</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/hipaa-questions-ai-receptionist</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/hvac-emergency-calls-after-hours</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/dental-recall-reactivation</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://bookmycall.pulsecrafts.com/insights/choosing-ai-receptionist-checklist</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
