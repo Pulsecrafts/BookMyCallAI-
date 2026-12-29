@@ -14,12 +14,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 window.bmcTrack=function(event,props){ if(window.BMC_ANALYTICS_ID && window.gtag) gtag("event",event,props||{}); else console.debug("[analytics placeholder]",event,props||{}); };
 
 function seed(email){
- return {profile:{name:"",business:"",trade:"HVAC",phone:"",city:"",timezone:"America/Chicago"},
+ return {profile:{name:"",business:"",trade:"Primary Care / Family Medicine",specialty:"Primary Care / Family Medicine",providers:"",locations:"",insurance:"",phone:"",city:"",timezone:"America/Chicago"},
   hours:{mon:"8:00 AM – 6:00 PM",tue:"8:00 AM – 6:00 PM",wed:"8:00 AM – 6:00 PM",thu:"8:00 AM – 6:00 PM",fri:"8:00 AM – 6:00 PM",sat:"9:00 AM – 2:00 PM",sun:"Closed"},
-  services:[{name:"Diagnostic visit",price:"$89",duration:"60 min"},{name:"Tune-up",price:"$129",duration:"90 min"}],
+  services:[{name:"New-patient visit",price:"",duration:"40 min"},{name:"Follow-up visit",price:"",duration:"20 min"},{name:"Telehealth visit",price:"",duration:"20 min"},{name:"Procedure",price:"",duration:"60 min"}],
   faqs:[{q:"Do you offer free estimates?",a:"Estimates for replacements are free; diagnostics are $89, waived with repair."}],
-  calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min",workspaceId:null,bookingLink:null},
-  agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
+  calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"15 min",workspaceId:null,bookingLink:null,providerCalendars:""},
+  agent:{name:"Mia",specialty:"Primary Care / Family Medicine",providers:"",insurance:"",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
   plan:{name:"Core",price:149,setup:0,billing:"monthly",status:"Payment required — add card to start 14-day trial",callsUsed:0,callsIncluded:300,minutesUsed:0,minutesIncluded:300,renews:"Trial starts after card checkout",stripeCustomerId:null,stripeSubscriptionId:null,trialEnds:null},
   onboarded:false,
   calls:[
@@ -44,6 +44,7 @@ function state(){const u=currentUser(); if(!u) return null; let s=read(LS.state+
  if(s.plan && s.plan.callsIncluded==null){s.plan.callsIncluded=CALLS[s.plan.name]||300;s.plan.callsUsed=s.plan.minutesUsed||0;dirty=true}
  if(s.plan && s.plan.setup){s.plan.setup=0;dirty=true}
  for(const k of ["sms","reminders","reviews","integrations"]) if(s[k]==null){s[k]=d[k];dirty=true}
+ s.profile={...d.profile,...s.profile}; s.calendar={...d.calendar,...s.calendar};
  s.agent={...d.agent,...s.agent};
  if(dirty) write(LS.state+u.email,s);
  return s}

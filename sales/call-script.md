@@ -73,3 +73,13 @@ voicemail. I'll send a short email with a free demo you can call. Thanks."
 
 Business, owner name, current after-hours process, objection, demo agreed
 Y/N, follow-up date. Update the lead tracker the same day.
+
+
+## Physician practice variant
+Subject/hook: after-hours patient calls going to voicemail. Mia answers in
+English/Spanish, books new-patient and follow-up visits directly into the
+practice Google Calendar (per provider), routes refill requests to the
+provider for review, captures insurance for verification, and directs
+red-flag symptoms to 911 while alerting the practice. No diagnosis or
+medical advice, ever. BAA countersigned in founding setup before patient
+calls. Plans from $9/mo, no setup fee, 14-day trial.

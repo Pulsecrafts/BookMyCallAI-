@@ -31,8 +31,9 @@
    <form class="auth-form" id="f">
     <div class="grid-2">
      <label>Your name *<input name="name" required autocomplete="name" placeholder="Jordan Smith"></label>
-     <label>Business name *<input name="business" required autocomplete="organization" placeholder="Summit Air HVAC"></label>
+     <label>Practice / business name *<input name="business" required autocomplete="organization" placeholder="Summit Air HVAC"></label>
     </div>
+    <label>Practice / business type<select name="specialty"><option>Primary Care / Family Medicine</option><option>Internal Medicine</option><option>Pediatrics</option><option>Cardiology</option><option>Dermatology</option><option>Orthopedics</option><option>OB/GYN</option><option>Ophthalmology / Optometry</option><option>ENT</option><option>Gastroenterology</option><option>Neurology</option><option>Psychiatry / Therapy</option><option>Physiotherapy / Rehab</option><option>Chiropractic</option><option>Urgent Care</option><option>Dental</option><option>HVAC / Home Services</option><option>Other Practice</option></select></label>
     <label>Work email *<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
     <label>Password * <span class="fineprint">(8+ characters)</span><span class="pw-wrap"><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password"><button type="button" id="pwToggle" aria-pressed="false">Show</button></span></label>
     <fieldset class="plan-picker"><legend>Choose your plan *</legend>

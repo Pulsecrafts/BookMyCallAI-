@@ -137,3 +137,13 @@ Best regards,
 Subham
 BookMyCall AI
 bookmycall.ai
+
+
+## Physician practice variant
+Subject/hook: after-hours patient calls going to voicemail. Mia answers in
+English/Spanish, books new-patient and follow-up visits directly into the
+practice Google Calendar (per provider), routes refill requests to the
+provider for review, captures insurance for verification, and directs
+red-flag symptoms to 911 while alerting the practice. No diagnosis or
+medical advice, ever. BAA countersigned in founding setup before patient
+calls. Plans from $9/mo, no setup fee, 14-day trial.

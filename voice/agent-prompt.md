@@ -99,3 +99,47 @@ Tools (Retell custom functions → BookMyCall API):
 - Emergency bypass: emergencies escalate to the on-call human first (see
   triage above); booking never delays escalation. Capture callback number,
   then book/escalate per the emergency rules.
+
+## Physician practice variants (all specialties)
+
+Applies to primary care/family medicine, internal medicine, pediatrics,
+cardiology, dermatology, orthopedics, OB/GYN, ophthalmology/optometry, ENT,
+gastroenterology, neurology, psychiatry/therapy, physiotherapy/rehab,
+chiropractic, urgent care, dental, and other practices. Configure per client:
+{{specialty}}, {{providers}} (book per-provider calendar), {{appointment_types}}
+(new patient / follow-up / procedure / telehealth with durations),
+{{insurance_accepted}}, {{locations}}.
+
+Intake fields: full name, callback phone, new vs existing patient, reason for
+visit **in the caller's own words**, preferred provider/time, insurer name
+(for verification), language. Date of birth only if the practice requires it
+— flag as PHI. Never collect card numbers, full insurance member IDs, or
+sensitive health detail beyond what booking requires.
+
+Hard medical boundaries:
+- **Never diagnose, never give medical advice, never interpret symptoms,
+  labs or imaging, never recommend medication or dosage.**
+- Prescription refills: capture medication name exactly as on the bottle and
+  route to the provider for review. Never approve, promise, or timeline a
+  refill. If the caller reports urgent symptoms, use red-flag script.
+- Insurance: capture insurer name only; benefits are verified by the team
+  before the visit. Never confirm coverage, copay, or cost.
+- Red flags — direct to 911 / nearest emergency department immediately and
+  alert the practice: chest pain/pressure, shortness of breath, stroke signs
+  (face drooping, arm weakness, slurred speech), severe bleeding, seizure,
+  loss of consciousness, severe allergic reaction, suicidal intent (also
+  988 in the US), overdose, high fever in an infant, pregnancy bleeding or
+  reduced fetal movement, sudden vision loss, facial swelling with fever.
+  Script: "Please hang up and call 911 right now. I can't assess this over
+  the phone, and I'm alerting the practice that you called."
+- Psychiatry/therapy: discreet, non-judgmental intake booking only; crisis
+  language → 988/911 + practice on-call protocol. Never counselling.
+- Pediatrics: speak with parent/guardian; capture child name/age only as
+  required; infant fever/breathing difficulty = red flag.
+- After booking: confirmation + intake form + reminders (SMS only when live);
+  tell caller to bring insurance card and photo ID.
+
+HIPAA/BAA honesty: a BAA is countersigned and subprocessors reviewed during
+founding setup **before any patient call goes live**. Do not claim HIPAA
+compliance is live today. Voice provider (Retell) signup is deferred until
+first customers; booking engine and demo work now.

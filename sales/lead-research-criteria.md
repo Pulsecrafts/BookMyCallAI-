@@ -1,12 +1,18 @@
 # BookMyCall AI — Target Lead Research Criteria
 
-One trade at a time. Start with HVAC (emergency pain is clearest), add
-dental once the first demos are out. One metro at a time so references and
-reviews compound locally.
+Verticals: HVAC/home services AND physician practices of every specialty
+(primary care, internal medicine, pediatrics, cardiology, dermatology,
+orthopedics, OB/GYN, ophthalmology/optometry, ENT, gastroenterology,
+neurology, psychiatry/therapy, physiotherapy/rehab, chiropractic, urgent
+care), plus dental. One metro at a time so references compound locally.
+Healthcare pitch: after-hours/overflow answering, new-patient booking into
+the practice calendar, refill requests routed to provider (never approved
+by AI), insurance capture for verification, red-flag escalation to
+911/practice. BAA before patient calls — never claim HIPAA live today.
 
 ## Ideal customer profile
 
-- Independent HVAC company or dental practice, USA
+- Independent HVAC company, dental practice, or physician practice (any specialty, 1–10 providers), USA
 - 3–30 employees (big enough to miss calls, small enough that the owner
   still feels every lost job)
 - Owner-operator or office manager reachable by name

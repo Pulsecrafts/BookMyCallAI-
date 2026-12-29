@@ -100,6 +100,83 @@ const TRADES = {
   }
 };
 
+
+/* ---------- Physician specialties (all doctors, not only dental) ---------- */
+const SPECIALTIES = {
+  primary:   { label: "Primary Care / Family Medicine", biz: "Riverside Family Medicine", visit: "new-patient visit", reason: "annual physical", provider: "Dr. Patel" },
+  internal:  { label: "Internal Medicine", biz: "Northgate Internal Medicine", visit: "follow-up visit", reason: "blood-pressure follow-up", provider: "Dr. Nguyen" },
+  pediatrics:{ label: "Pediatrics", biz: "Sunnybrook Pediatrics", visit: "well-child visit", reason: "school physical", provider: "Dr. Garcia" },
+  cardiology:{ label: "Cardiology", biz: "HeartCare Cardiology", visit: "cardiology consultation", reason: "palpitations check", provider: "Dr. Cohen" },
+  dermatology:{ label: "Dermatology", biz: "ClearSkin Dermatology", visit: "skin check", reason: "changing mole check", provider: "Dr. Brooks" },
+  orthopedics:{ label: "Orthopedics", biz: "Summit Orthopedics", visit: "orthopedic consultation", reason: "knee pain evaluation", provider: "Dr. Reed" },
+  obgyn:     { label: "OB/GYN", biz: "Willow Women's Health", visit: "annual well-woman visit", reason: "annual exam", provider: "Dr. Alvarez" },
+  ophthalmology:{ label: "Ophthalmology / Optometry", biz: "VisionPlus Eye Care", visit: "comprehensive eye exam", reason: "vision change check", provider: "Dr. Kim" },
+  ent:       { label: "ENT", biz: "ClearAir ENT", visit: "ENT consultation", reason: "sinus pressure evaluation", provider: "Dr. Shah" },
+  gastro:    { label: "Gastroenterology", biz: "Digestive Health Associates", visit: "GI consultation", reason: "reflux evaluation", provider: "Dr. Morgan" },
+  neurology: { label: "Neurology", biz: "NeuroCare Neurology", visit: "neurology consultation", reason: "migraine evaluation", provider: "Dr. Novak" },
+  psychiatry:{ label: "Psychiatry / Therapy", biz: "Mindful Path Psychiatry", visit: "intake appointment", reason: "therapy intake", provider: "Dr. Ellis" },
+  physio:    { label: "Physiotherapy / Rehab", biz: "MoveWell Physiotherapy", visit: "initial evaluation", reason: "back-pain evaluation", provider: "Dr. Ford, DPT" },
+  chiropractic:{ label: "Chiropractic", biz: "Align Chiropractic", visit: "initial consultation", reason: "neck-pain evaluation", provider: "Dr. Lane, DC" },
+  urgentcare:{ label: "Urgent Care", biz: "CityCare Urgent Care", visit: "urgent-care visit", reason: "same-day sick visit", provider: "the provider on duty" },
+  otherpractice:{ label: "Other Practice", biz: "Your Practice", visit: "appointment", reason: "appointment", provider: "your provider" }
+};
+function physicianTrade(sp) {
+  const B = sp.biz;
+  return {
+    biz: B,
+    line: `Built for ${sp.label.toLowerCase()} practices: new-patient booking, follow-ups, refill requests routed safely, insurance questions, and red-flag escalation — Mia never diagnoses or gives medical advice.`,
+    heroCustomer: "Maria G. · Chicago, IL",
+    heroJob: `${sp.visit} — booked`,
+    tryAsking: [
+      "I'd like to book an appointment as a new patient",
+      "I need a prescription refill",
+      "Do you take my insurance?",
+      "I need to reschedule my appointment",
+      "I have chest pain and feel short of breath"
+    ],
+    scenarios: {
+      booking: [
+        ["caller", `Hi, I'd like to book a ${sp.visit}. I'm a new patient.`],
+        ["agent", `Welcome to ${B} — I can help with that. May I take your full name and callback number, and in your own words, what's the reason for the visit?`],
+        ["caller", `Maria Garcia, 312-555-0148. It's for a ${sp.reason}.`],
+        ["agent", `Thank you, Maria. ${sp.provider} has Thursday at 9:40 AM or Friday at 2:20 PM. Which works better? I'll also note your insurance so the team can verify benefits before your visit.`],
+        ["caller", "Thursday 9:40, please."],
+        ["agent", `You're booked for Thursday, 9:40 AM with ${sp.provider}. You'll get a confirmation and intake form by text. Please bring your insurance card and photo ID.`]
+      ],
+      emergency: [
+        ["caller", "I have chest pain and I feel short of breath."],
+        ["agent", "I'm very sorry — please hang up and call 911 right now, or go to the nearest emergency department. Chest pain with shortness of breath needs emergency care immediately, and I can't assess it over the phone."],
+        ["caller", "Okay, I'll call 911."],
+        ["agent", `Please do that now. I'm also alerting ${B} that you called, so the team can follow up. Take care.`]
+      ],
+      pricing: [
+        ["caller", "Do you take my insurance? And what will the visit cost?"],
+        ["agent", `We work with many major insurers. If you share your insurer's name, our team verifies your benefits before the visit so there are no surprises. I can't confirm coverage or copay amounts myself — the team confirms exact costs after verification. Would you like me to book a ${sp.visit} and start the insurance check?`],
+        ["caller", "Yes, please."],
+        ["agent", `I have Friday at 10:20 AM with ${sp.provider}. Shall I book it and note your insurance for verification?`]
+      ],
+      hours: [
+        ["caller", "What are your hours? Can I get a prescription refill?"],
+        ["agent", `We're open Monday to Friday, 8 AM–5 PM, with after-hours calls answered by me. For refills, I can take the medication name exactly as written on your bottle and route the request to ${sp.provider} for review — refills are never approved by me. The team confirms once the provider reviews it. May I take your name, date of birth if the practice requires it, and the medication name?`],
+        ["caller", "Yes — it's my blood pressure medication."],
+        ["agent", "Thank you. I've routed that refill request to the provider for review. If you're having urgent symptoms, please call 911 or seek urgent care. Anything else I can book for you?"]
+      ],
+      spanish: [["caller","Hola, quisiera hacer una cita. Soy paciente nuevo."],["agent",`Hola, soy Mia de ${B}. Claro que sí — ¿me confirma su nombre completo, teléfono y el motivo de la visita en sus propias palabras?`],["caller","María García, es para una revisión."],
+        ["agent",`Gracias, María. Tengo el jueves a las 9:40 AM o el viernes a las 2:20 PM con ${sp.provider}. ¿Qué horario le conviene? También anoto su seguro para verificar beneficios antes de la visita.`],
+        ["caller","El jueves, por favor."],["agent","Listo — quedó reservada para el jueves a las 9:40 AM. Recibirá confirmación y formulario de ingreso por mensaje de texto."]]
+    },
+    outcomes: {
+      booking: { outcome: "Appointment booked", urgency: "Normal", detail: `${sp.visit} with ${sp.provider}`, when: "Thursday, 9:40 AM", next: "Intake form + insurance verification + reminder" },
+      emergency: { outcome: "Emergency — 911 advised", urgency: "HIGH", detail: "Chest pain + shortness of breath (red flag)", when: "Immediate", next: "Caller directed to 911/ED · Practice alerted · No medical advice given" },
+      pricing: { outcome: "Insurance question handled", urgency: "Normal", detail: "Benefits verification offered, no coverage promised", when: "Friday, 10:20 AM (offered)", next: "Insurance check before visit" },
+      hours: { outcome: "Refill request routed", urgency: "Normal", detail: "Refill routed to provider for review — never auto-approved", when: "Provider review", next: "Team confirms after provider approval" },
+      spanish: { outcome: "Appointment booked (Spanish)", urgency: "Normal", detail: `${sp.visit} — caller served in Spanish`, when: "Thursday, 9:40 AM", next: "Confirmation + intake in Spanish" }
+    }
+  };
+}
+Object.entries(SPECIALTIES).forEach(([key, sp]) => { TRADES[key] = physicianTrade(sp); });
+TRADES.doctors = TRADES.primary;
+
 let currentTrade = "hvac";
 
 /* ---------- Demo simulator ---------- */
@@ -195,6 +272,15 @@ function greet() {
 function replyTo(text) {
   const t = text.toLowerCase();
   const hvac = currentTrade === "hvac";
+  const medical = !hvac && currentTrade !== "dental";
+  if (medical && /(chest pain|short of breath|can'?t breathe|stroke|face drooping|slurred|severe bleeding|suicid|overdose|seizure|unconscious)/.test(t))
+    return { msg: "Please hang up and call 911 right now, or go to the nearest emergency department. I can't assess emergencies over the phone, and I'm alerting the practice that you called.",
+      outcome: TRADES[currentTrade].outcomes.emergency };
+  if (medical && /(refill|prescription|medication)/.test(t))
+    return { msg: TRADES[currentTrade].scenarios.hours[1][1], outcome: TRADES[currentTrade].outcomes.hours };
+  if (medical && /(diagnos|what do i have|is it serious|should i take|medical advice)/.test(t))
+    return { msg: "I can't diagnose or give medical advice — that's for your provider. I can book you an appointment and note your symptoms in your own words for the team. Would you like me to find a time?",
+      outcome: { outcome: "Medical advice declined safely", urgency: "Normal", detail: "No diagnosis/advice given; booking offered", when: "To confirm", next: "Provider reviews caller's own words" } };
   if (/(hola|gracias|aire acondicionado|dolor|muela|cita|mañana|no enfría|no enfria)/.test(t))
     return { msg: TRADES[currentTrade].scenarios.spanish[1][1] + " " + TRADES[currentTrade].scenarios.spanish[3][1],
       outcome: TRADES[currentTrade].outcomes.spanish };
@@ -266,15 +352,27 @@ function setTrade(trade) {
   document.getElementById("heroCustomer").textContent = c.heroCustomer;
   document.getElementById("heroJob").textContent = c.heroJob;
   document.getElementById("phoneBiz").textContent = c.biz;
+  const label = trade === "hvac" ? "HVAC" : trade === "dental" ? "Dental"
+    : (SPECIALTIES[trade] ? SPECIALTIES[trade].label : "Doctors & Clinics");
   document.getElementById("demoTradeNote").textContent =
-    "Showing " + (trade === "hvac" ? "HVAC" : "dental") + " flow — switch trade above to see the other.";
+    "Showing " + label + " flow — pick any specialty to see its scenarios.";
+  const specSel = document.getElementById("specialtySelect");
+  if (specSel && SPECIALTIES[trade]) specSel.value = trade;
   const sel = document.querySelector('select[name="trade"]');
-  if (sel) sel.value = trade === "hvac" ? "HVAC" : "Dental";
+  if (sel) sel.value = trade === "hvac" ? "HVAC" : trade === "dental" ? "Dental" : label;
   renderTryList();
   resetDemo();
 }
 document.querySelectorAll(".trade-btn").forEach(b =>
   b.addEventListener("click", () => setTrade(b.dataset.trade)));
+const specialtySelect = document.getElementById("specialtySelect");
+if (specialtySelect) specialtySelect.addEventListener("change", () => setTrade(specialtySelect.value));
+document.querySelectorAll("[data-specialty]").forEach(b =>
+  b.addEventListener("click", () => {
+    setTrade(b.dataset.specialty);
+    const demo = document.getElementById("demo");
+    if (demo) demo.scrollIntoView({ behavior: "smooth" });
+  }));
 
 /* ---------- Dashboard mock (sample data) ---------- */
 const SAMPLE_CALLS = [
