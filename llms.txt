@@ -6,7 +6,7 @@
 - [Home](https://bookmycall.pulsecrafts.com/)
 - [Pricing](https://bookmycall.pulsecrafts.com/#pricing)
 - [Demo](https://bookmycall.pulsecrafts.com/#demo)
-- [Compliance & BAA](https://bookmycall.pulsecrafts.com/compliance.html)
+- [Compliance & BAA](https://bookmycall.pulsecrafts.com/compliance)
 - [Insights](https://bookmycall.pulsecrafts.com/insights)
 
 ## By specialty / use case

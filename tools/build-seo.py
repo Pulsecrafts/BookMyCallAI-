@@ -16,7 +16,7 @@ def esc(s): return html.escape(s, quote=True)
 NAV = """<header class="site-header">
   <a class="brand" href="/" aria-label="BookMyCall AI home"><img src="/logo.svg" alt="BookMyCall AI logo" class="brand-logo" width="44" height="44">
   <span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
-  <nav class="main-nav" aria-label="Main"><a href="/#demo">Live demo</a><a href="/#how">How it works</a><a href="/insights">Insights</a><a href="/#pricing">Pricing</a><a href="/compliance.html">Compliance</a><a href="/login.html">Log in</a></nav>
+  <nav class="main-nav" aria-label="Main"><a href="/#demo">Live demo</a><a href="/#how">How it works</a><a href="/insights">Insights</a><a href="/#pricing">Pricing</a><a href="/compliance">Compliance</a><a href="/login.html">Log in</a></nav>
   <a class="btn btn-primary header-cta" href="/signup.html">Start 14-day trial</a>
 </header>"""
 
@@ -37,7 +37,7 @@ def footer():
   <img src="/logo.svg" alt="BookMyCall AI logo" class="footer-logo" width="56" height="56" loading="lazy">
   <p><strong>BookMyCall AI</strong> — never miss a booking · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="{BASE}">bookmycall.pulsecrafts.com</a></p>
   <nav class="seo-footer-links" aria-label="Popular pages">{links}</nav>
-  <p class="fineprint">AI receptionist for physician practices, dental, and HVAC across the USA. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/compliance.html">Compliance &amp; BAA</a></p>
+  <p class="fineprint">AI receptionist for physician practices, dental, and HVAC across the USA. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/compliance">Compliance &amp; BAA</a></p>
   <p class="parent-disclosure">{DISCLOSURE}</p></footer>"""
 
 def head(title, desc, path, schemas, og_type="website"):
@@ -459,7 +459,7 @@ def render_hub():
 <script src="/track.js" defer></script><script src="/analytics.js" defer></script></body></html>"""
 
 def main():
-    urls = ["/", "/insights", "/privacy.html", "/terms.html", "/compliance.html"]
+    urls = ["/", "/insights", "/privacy", "/terms", "/compliance"]
     for p in LANDINGS:
         open(os.path.join(ROOT, p["slug"]+".html"), "w").write(render_landing(p))
         urls.append("/"+p["slug"])
@@ -499,7 +499,7 @@ Sitemap: {BASE}/sitemap.xml
       "and test-approved during setup after signup. Plans $9-$349/mo USD, no setup fee, 14-day card-first trial, $0 due today. "
       "BookMyCall AI is a product of PulseCrafts LLC, its parent company. Contact: sales@pulsecrafts.com","",
       "## Key pages", f"- [Home]({BASE}/)", f"- [Pricing]({BASE}/#pricing)", f"- [Demo]({BASE}/#demo)",
-      f"- [Compliance & BAA]({BASE}/compliance.html)", f"- [Insights]({BASE}/insights)","","## By specialty / use case"]
+      f"- [Compliance & BAA]({BASE}/compliance)", f"- [Insights]({BASE}/insights)","","## By specialty / use case"]
     lines += [f"- [{p['crumb']}]({BASE}/{p['slug']})" for p in LANDINGS]
     lines += ["","## Articles"] + [f"- [{a['title']}]({BASE}/insights/{a['slug']})" for a in ARTICLES]
     open(os.path.join(ROOT,"llms.txt"),"w").write("\n".join(lines)+"\n")
