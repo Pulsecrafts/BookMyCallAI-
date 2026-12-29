@@ -18,7 +18,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who operates BookMyCall AI?","acceptedAnswer":{"@type":"Answer","text":"BookMyCall AI is a product of PulseCrafts LLC, its parent company."}},{"@type":"Question","name":"When does my AI receptionist go live?","acceptedAnswer":{"@type":"Answer","text":"BookMyCall AI is onboarding founding-pilot customers. After signup we configure your agent, run a test call for your approval, then switch on call forwarding. Live calling is activated during setup, not instantly at checkout."}},{"@type":"Question","name":"How much does BookMyCall AI cost?","acceptedAnswer":{"@type":"Answer","text":"Starter is $9/month for 25 answered calls, Growth $49 for 100, Core $149 for 300, Pro $249 for 700 and Scale $349 for 1,100. There is no setup fee on any plan — done-for-you setup is included free — and $0 is due today on the 14-day card-first trial. Annual billing is 2 months free."}}]}</script>
-<link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="seo.css"></head>
+<link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="seo.css"><link rel="stylesheet" href="conversion.css"></head>
 <body class="has-mobile-cta">
 <a class="skip-link" href="#top">Skip to content</a>
 <div class="founding-banner" role="note"><strong>Founding pilot now onboarding</strong> — Doctors &amp; clinics of every specialty, dental, and HVAC. Your voice line is configured and test-approved during setup after signup, before forwarding goes live.</div>
@@ -36,7 +36,7 @@
     <a href="/compliance">Compliance</a>
     <a href="login.html">Log in</a>
   </nav>
-  <a class="btn btn-primary header-cta" href="signup.html">Start 14-day trial</a>
+  <a class="btn btn-primary header-cta" href="signup.html?plan=starter">Start $0 trial</a>
 </header>
 
 <main id="top">
@@ -45,7 +45,8 @@
     <div class="hero-copy">
       <p class="eyebrow">For doctors &amp; clinics of every specialty, dental, and HVAC in the USA</p>
       <h1>Every missed call is a <span class="grad-text">booked job lost.</span></h1>
-      <p class="lead">BookMyCall AI is built to answer after-hours and overflow calls in <strong>English and Spanish</strong>, book the appointment, triage emergencies, <strong>text back missed calls</strong>, and send reminders and Google review requests — configured for your business during founding-pilot setup, so you wake up to booked jobs, not voicemails. <strong>14-day trial, card first.</strong></p>
+      <p class="lead">Mia answers after-hours and overflow calls in <strong>English and Spanish</strong>, books the appointment, triages emergencies and <strong>texts back missed calls</strong> — configured for your practice or HVAC business in founding-pilot setup. Wake up to booked jobs, not voicemails.</p>
+      <p class="price-anchor"><span class="anchor-now">From $9/mo · no setup fee</span><span>vs <s>$50 for 25 calls</s> at Smith.ai*</span><span>$0 due today</span></p>
 
       <div class="trade-toggle" role="tablist" aria-label="Choose your trade">
         <button class="trade-btn is-active" data-trade="hvac" role="tab" aria-selected="true">❄️ HVAC</button>
@@ -55,9 +56,10 @@
       <p class="trade-line" id="tradeLine">Built for HVAC: no-cool / no-heat emergencies, tune-up bookings, service-area checks, and dispatch-ready job notes.</p>
 
       <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="#demo">Try the demo call</a>
-        <a class="btn btn-ghost btn-lg" href="#pricing">See pricing — from $9/mo · no setup fee</a>
+        <a class="btn btn-primary btn-lg" href="signup.html?plan=starter">Start free — $0 due today →</a>
+        <a class="btn btn-ghost btn-lg" href="#demo">▶ Watch Mia book (1 min)</a>
       </div>
+      <p class="cta-micro">14-day trial · card first · cancel anytime before it ends · founding setup + test call before go-live · *published pricing checked Dec 2026, see comparison below</p>
       <ul class="hero-points">
         <li>✓ Designed to answer fast, 24/7, after setup</li>
         <li>✓ Books into your calendar</li>
@@ -66,7 +68,7 @@
         <li>✓ Missed-call text-back + two-way SMS</li>
         <li>✓ Reminders + Google review engine</li>
       </ul>
-      <div class="trust-strip" aria-label="Highlights"><span>14-day free trial</span><span>No new phone number</span><span>Setup after signup</span><span>Test call before go-live</span><span>Cancel in-app</span></div>
+      <div class="trust-strip" aria-label="Highlights"><span>✓ No setup fee</span><span>✓ Cancel anytime</span><span>✓ English + Spanish</span><span>✓ BAA on request</span><span>✓ Keep your number</span><span>✓ Spam calls free</span></div>
     </div>
 
     <div class="hero-visual">
@@ -149,7 +151,7 @@
           <label>Average job value <output id="roiJobOut">$450</output><input type="range" id="roiJob" min="100" max="3000" step="50" value="450"></label>
           <label>Share that would have booked <output id="roiRateOut">30%</output><input type="range" id="roiRate" min="5" max="80" value="30"></label>
         </div>
-        <div class="roi-result"><span>Revenue at risk / month</span><strong id="roiResult">$5,400</strong><p id="roiCompare">Plans start at $9/mo with no setup fee — one recovered job can cover Core ($149/mo, 300 calls) many times over.</p><a class="btn btn-primary btn-lg" href="signup.html?plan=core">Start 14-day trial</a></div>
+        <div class="roi-result"><span>Revenue at risk / month</span><strong id="roiResult">$5,400</strong><p id="roiCompare">Plans start at $9/mo with no setup fee.</p><p id="roiRecommend" aria-live="polite"></p><a class="btn btn-primary btn-lg" id="roiCta" href="signup.html?plan=core">Start — $0 due today</a><p class="cta-micro" style="color:#d8d3ff">14-day trial · cancel anytime · no setup fee</p></div>
       </div>
     </div>
   </section>
@@ -310,39 +312,40 @@
       <button type="button" class="is-active" data-billing="monthly">Monthly</button>
       <button type="button" data-billing="annual">Annual — 2 months free</button>
     </div>
+    <div class="risk-banner"><span>🛡️ $0 due today</span><span>No setup fee</span><span>Cancel anytime — no retention call</span><span>Spam &amp; sub-15s calls never count</span><span>Export your data anytime</span></div>
     <div class="pricing-grid pricing-grid-5">
       <article class="price-card">
         <h3>Starter</h3>
         <p class="price">$9<span>/mo</span></p>
-        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $9/mo after trial" data-annual="No setup fee · $0 due today · $90/yr after trial (2 months free)">No setup fee · $0 due today · $9/mo after trial</p>
+        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $9/mo after trial" data-annual="No setup fee · $0 due today · $90/yr after trial (2 months free)">No setup fee · $0 due today · $9/mo after trial</p><p class="per-call">$0.36 per answered call · long calls cost the same</p>
         <ul><li><strong>25 answered calls/mo</strong> (then $0.60/call)</li><li>After-hours + overflow answering</li><li>English + Spanish, auto-detected</li><li>Emergency triage + escalation</li><li>Missed-call text-back</li><li>Dashboard, transcripts & recordings</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
         <a class="btn btn-ghost" href="signup.html?plan=starter" data-plan="Starter $9/mo — 25 calls">Add card &amp; start 14-day trial</a>
       </article>
       <article class="price-card">
         <h3>Growth</h3>
         <p class="price">$49<span>/mo</span></p>
-        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $49/mo after trial" data-annual="No setup fee · $0 due today · $490/yr after trial (2 months free)">No setup fee · $0 due today · $49/mo after trial</p>
+        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $49/mo after trial" data-annual="No setup fee · $0 due today · $490/yr after trial (2 months free)">No setup fee · $0 due today · $49/mo after trial</p><p class="per-call">$0.49 per answered call · long calls cost the same</p>
         <ul><li><strong>100 answered calls/mo</strong> (then $0.60/call)</li><li>Everything in Starter</li><li>Appointment reminders (24h + 2h)</li><li>Google review engine</li><li>Two-way SMS</li><li>Mobile app (PWA) + data export</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
         <a class="btn btn-ghost" href="signup.html?plan=growth" data-plan="Growth $49/mo — 100 calls">Add card &amp; start 14-day trial</a>
       </article>
       <article class="price-card price-featured">
         <p class="badge badge-green price-badge">Most popular</p><h3>Core</h3>
         <p class="price">$149<span>/mo</span></p>
-        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $149/mo after trial" data-annual="No setup fee · $0 due today · $1,490/yr after trial (2 months free)">No setup fee · $0 due today · $149/mo after trial</p>
+        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $149/mo after trial" data-annual="No setup fee · $0 due today · $1,490/yr after trial (2 months free)">No setup fee · $0 due today · $149/mo after trial</p><p class="per-call">$0.50 per answered call · long calls cost the same</p>
         <ul><li><strong>300 answered calls/mo</strong> (then $0.75/call)</li><li>After-hours + overflow, 24/7</li><li>English + Spanish, auto-detected</li><li>Emergency triage + on-call escalation</li><li>Missed-call text-back + two-way SMS</li><li>Reminders + Google review engine</li><li>Mobile app, transcripts & recordings</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
         <a class="btn btn-primary" href="signup.html?plan=core" data-plan="Core $149/mo — 300 calls">Add card &amp; start 14-day trial</a>
       </article>
       <article class="price-card">
         <h3>Pro</h3>
         <p class="price">$249<span>/mo</span></p>
-        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $249/mo after trial" data-annual="No setup fee · $0 due today · $2,490/yr after trial (2 months free)">No setup fee · $0 due today · $249/mo after trial</p>
+        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $249/mo after trial" data-annual="No setup fee · $0 due today · $2,490/yr after trial (2 months free)">No setup fee · $0 due today · $249/mo after trial</p><p class="per-call">$0.36 per answered call · long calls cost the same</p>
         <ul><li><strong>700 answered calls/mo</strong> (then $0.50/call)</li><li>Everything in Core</li><li>24/7 every-call answering</li><li>Multi-location / multi-line routing</li><li>Waterfall escalation</li><li>Custom voice & scripts</li><li>Weekly call insights report</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
         <a class="btn btn-ghost" href="signup.html?plan=pro" data-plan="Pro $249/mo — 700 calls">Add card &amp; start 14-day trial</a>
       </article>
       <article class="price-card">
         <h3>Scale</h3>
         <p class="price">$349<span>/mo</span></p>
-        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $349/mo after trial" data-annual="No setup fee · $0 due today · $3,490/yr after trial (2 months free)">No setup fee · $0 due today · $349/mo after trial</p>
+        <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $349/mo after trial" data-annual="No setup fee · $0 due today · $3,490/yr after trial (2 months free)">No setup fee · $0 due today · $349/mo after trial</p><p class="per-call">$0.32 per answered call · long calls cost the same</p>
         <ul><li><strong>1,100 answered calls/mo</strong> (then $0.45/call)</li><li>Everything in Pro</li><li>Highest call volume, lowest overage</li><li>Priority tuning & support</li><li>BAA priority for healthcare</li><li>Multi-location routing + insights</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
         <a class="btn btn-ghost" href="signup.html?plan=scale" data-plan="Scale $349/mo — 1,100 calls">Add card &amp; start 14-day trial</a>
       </article>
@@ -427,7 +430,7 @@
         </label>
         <input type="text" name="company_website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" required> I agree BookMyCall AI may contact me about a demo. *</label>
-        <p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p><button class="btn btn-primary btn-lg btn-block" type="submit">Request my free demo</button>
+        <p class="parent-disclosure">BookMyCall AI is a product of <a href="https://pulsecrafts.com">PulseCrafts LLC</a>, its parent company.</p><button class="btn btn-primary btn-lg btn-block" type="submit">Request my free demo</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -472,21 +475,39 @@
       <details><summary>How do trial, setup, and cancellation work?</summary><p>Card is required before the 14-day free trial starts (collected securely by Stripe). There is no setup fee on any plan — done-for-you setup (setup call, agent configuration, test call) is included free — and $0 is due today on monthly or annual billing. Annual billing is 2 months free. Cancel anytime before the trial ends — in the Stripe billing portal, no retention call — and the first plan charge never happens. Export all calls/data (CSV + JSON) anytime.</p></details>
       <details><summary>Which physician specialties do you support?</summary><p>Primary care, internal medicine, pediatrics, cardiology, dermatology, orthopedics, OB/GYN, ophthalmology/optometry, ENT, gastroenterology, neurology, psychiatry/therapy, physiotherapy/rehab, chiropractic, urgent care, dental, and other practices. Appointment types, durations, providers and intake questions are configured per specialty during setup.</p></details>
       <details><summary>Does Mia give medical advice or approve refills?</summary><p>Never. Mia captures the reason for visit in the caller's own words, routes prescription-refill requests to the provider for review, captures insurance for verification without promising coverage, and directs red-flag symptoms (such as chest pain or shortness of breath) to 911/emergency care while alerting your practice.</p></details>
+      <details><summary>Why do you need a card if the trial is free?</summary><p>Card-first keeps founding-pilot setup slots for serious practices — we configure your agent by hand. $0 is charged today and nothing is charged for 14 days; cancel in Stripe anytime before the trial ends and you pay nothing. No setup fee on any plan.</p></details>
+      <details><summary>What if Mia gets something wrong?</summary><p>You approve a test call before forwarding goes live, set the prices/rules she may quote, and see every recording + transcript in your dashboard. Emergencies and anything outside her rules escalate to your on-call person. She never diagnoses, gives medical advice, or approves refills.</p></details>
+      <details><summary>Am I locked into a contract?</summary><p>No. Month-to-month (or annual for 2 months free), cancel in-app anytime, export all calls/data as CSV + JSON before you go. Your phone number stays yours — forwarding simply switches off.</p></details>
       <details><summary>Who operates BookMyCall AI?</summary><p>BookMyCall AI is a product of PulseCrafts LLC, its parent company. Stripe payments for BookMyCall AI are processed for PulseCrafts LLC.</p></details>
       <details><summary>Is live calling active the moment I pay?</summary><p>No — and we say so before checkout. BookMyCall AI is onboarding founding-pilot customers: after signup we configure your agent and voice line, you approve a test call, then forwarding goes live. The demo simulator shows the intended call flow today.</p></details>
       <details><summary>Can I hear what it said?</summary><p>Yes — every call has a recording and transcript in your dashboard, plus an instant text/email summary.</p></details>
     </div>
   </section>
+<section class="section"><div class="final-cta">
+    <p class="night-eyebrow">Founding pilot now onboarding</p>
+    <h2>Your next missed call could be a booking.</h2>
+    <p>Start with $0 due today. We configure Mia for your specialty or trade, you approve the test call, then after-hours forwarding goes live. From $9/mo, no setup fee, cancel anytime.</p>
+    <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="signup.html?plan=starter">Start free — $0 due today →</a><a class="btn btn-ghost btn-lg" href="#demo">▶ Try the 1-minute demo</a></div>
+    <p class="cta-micro" style="color:#d8d3ff">Questions? <a href="mailto:sales@pulsecrafts.com" style="color:#fff">sales@pulsecrafts.com</a> — a human replies.</p>
+  </div></section>
 </main>
+<div class="exit-modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+ <div class="exit-card"><button class="exit-close" aria-label="Close">×</button>
+  <p class="night-eyebrow" style="color:#7c3aed">Before you go</p>
+  <h2 id="exitTitle">See Mia book a call first — free.</h2>
+  <p>1-minute interactive demo for your specialty, no signup. Or reserve a founding-pilot slot: <strong>$0 due today</strong>, no setup fee, cancel anytime before the 14-day trial ends.</p>
+  <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#demo">▶ Try the demo</a><a class="btn btn-ghost btn-lg" href="signup.html?plan=starter">Start $0 trial</a></div>
+  <p class="fineprint">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p>
+ </div>
+</div>
 
 <footer class="site-footer">
   <img src="logo.svg" alt="BookMyCall AI logo" class="footer-logo">
   <p><strong>BookMyCall AI</strong> — never miss a booking · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="https://bookmycall.pulsecrafts.com">bookmycall.pulsecrafts.com</a></p>
   <nav class="seo-footer-links" aria-label="Popular pages"><a href="/ai-receptionist-for-doctors">AI receptionist for doctors</a> · <a href="/ai-receptionist-for-dental-practices">AI receptionist for dental</a> · <a href="/ai-receptionist-for-hvac">AI receptionist for HVAC</a> · <a href="/after-hours-answering-service">After-hours answering service</a> · <a href="/missed-call-text-back">Missed-call text back</a> · <a href="/ai-appointment-booking">AI appointment booking</a> · <a href="/virtual-receptionist-pricing">Virtual receptionist pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI vs answering service</a> · <a href="/insights">Insights</a></nav>
   <p class="fineprint">AI receptionist for physician practices, dental, and HVAC. Demo conversations and dashboard data on this page are illustrative samples. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/compliance">Compliance &amp; BAA</a></p>
-<p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
+<p class="parent-disclosure">BookMyCall AI is a product of <a href="https://pulsecrafts.com">PulseCrafts LLC</a>, its parent company.</p></footer>
 
 <script src="analytics.js" defer></script>
-<script src="app.js"></script><script src="script.js"></script>
-<script src="calendar-ui.js"></script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script><div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="#demo">Try demo</a><a class="btn btn-primary" href="signup.html">Start $9 trial</a></div></body>
+<script src="app.js" defer></script><script src="script.js" defer></script><script src="calendar-ui.js" defer></script><script src="premium.js" defer></script><script src="pwa.js" defer></script><script src="track.js" defer></script><script src="ux.js" defer></script><script src="conversion.js" defer></script><div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="#demo">▶ Demo</a><a class="btn btn-primary" href="signup.html?plan=starter">Start $0 trial</a></div></body>
 </html>

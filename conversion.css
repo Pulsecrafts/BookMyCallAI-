@@ -1,0 +1,28 @@
+/* BookMyCall AI — conversion UX layer (30 Dec 2026) */
+.price-anchor{display:inline-flex;flex-wrap:wrap;gap:.4rem;align-items:center;background:#fff;border:1.5px solid #e7e4f6;border-radius:999px;padding:.5rem 1rem;font-weight:800;color:var(--indigo,#1e1b4b);box-shadow:0 10px 26px -16px rgba(30,27,75,.45);margin:.2rem 0 1rem}
+.price-anchor s{color:#b91c1c;text-decoration-thickness:2px}
+.price-anchor .anchor-now{color:#047857}
+.cta-micro{font-size:.9rem;color:var(--muted,#5b5680);margin:.55rem 0 0;font-weight:650}
+.risk-banner{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;justify-content:center;background:linear-gradient(135deg,#ecfdf5,#eef2ff);border:1.5px solid #a7f3d0;border-radius:18px;padding:1rem 1.2rem;margin:0 auto 1.6rem;max-width:980px;font-weight:800;color:#065f46;text-align:center}
+.per-call{font-weight:850;color:#047857;margin:.1rem 0 .4rem}
+.final-cta{background:linear-gradient(155deg,#171236,#3b1470 60%,#7c2d12);color:#fff;border-radius:32px;padding:clamp(2rem,5vw,3.4rem);text-align:center;margin:0 auto 3rem;max-width:1120px;box-shadow:0 40px 80px -36px rgba(0,0,0,.65)}
+.final-cta h2{color:#fff;margin:.2rem 0 .6rem}
+.final-cta p{color:#d8d3ff;max-width:680px;margin:0 auto 1.4rem}
+.final-cta .hero-ctas{justify-content:center}
+.final-cta .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.exit-modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:1rem;background:rgba(15,10,40,.62);backdrop-filter:blur(6px)}
+.exit-modal.open{display:grid}
+.exit-card{background:#fff;border-radius:26px;max-width:520px;width:100%;padding:2rem;position:relative;box-shadow:0 40px 90px -30px rgba(0,0,0,.7);text-align:center;animation:exitIn .25s ease}
+@keyframes exitIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.exit-card h2{margin:.3rem 0 .6rem}
+.exit-close{position:absolute;top:.7rem;right:.9rem;border:0;background:#f1efff;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.exit-card .hero-ctas{justify-content:center;margin-top:1.1rem}
+.resume-banner{background:#fffbeb;border:1.5px solid #fcd34d;color:#92400e;border-radius:14px;padding:.85rem 1rem;font-weight:700;margin:0 0 1rem}
+.signup-sticky-summary{display:none}
+@media(max-width:860px){
+ .signup-sticky-summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;position:sticky;bottom:0;z-index:60;background:rgba(23,18,54,.96);color:#fff;border-radius:16px 16px 0 0;padding:.8rem 1rem;margin:1rem -1rem -1rem;font-weight:800}
+ .signup-sticky-summary small{display:block;color:#c7c2ff;font-weight:650}
+ .price-anchor{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.exit-card{animation:none}}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}

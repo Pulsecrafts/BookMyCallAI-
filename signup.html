@@ -2,7 +2,7 @@
 <title>Start your 14-day trial — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI founding-pilot trial. Plans from $9/mo to $349/mo, no setup fee, $0 due today. Card first, cancel anytime. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Start your 14-day trial — BookMyCall AI"><meta property="og:description" content="AI receptionist for physician practices of every specialty, dental and HVAC. From $9/mo, no setup fee, 14-day card-first trial."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycall.pulsecrafts.com/signup"><meta property="og:image" content="https://bookmycall.pulsecrafts.com/logo.svg"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"></head><body class="signup-page">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="conversion.css"></head><body class="signup-page">
 <main class="signup-split">
  <section class="signup-brand" aria-label="Why BookMyCall AI">
   <a class="brand signup-logo" href="index.html"><img src="logo.svg" alt="BookMyCall AI logo" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
@@ -49,14 +49,14 @@
     <p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Payments are processed by Stripe for PulseCrafts LLC. Founding pilot: live voice/SMS are configured during setup after signup and a test call you approve.</p>
     <button class="btn btn-primary btn-lg btn-block" id="submitBtn" data-loading="Taking you to Stripe…">Continue to secure card checkout →</button>
     <p class="form-status" id="st" role="status"></p>
-    <p class="signup-trust">🔒 Stripe secure checkout · No long-term contract · Cancel in-app</p>
+    <p class="signup-trust">🔒 Stripe secure checkout · $0 due today · No setup fee · No long-term contract · Cancel in-app anytime · Export data anytime</p><div class="signup-sticky-summary" id="stickySummary" aria-live="polite"></div>
    </form>
    <p class="signup-login">Already have an account? <a href="login.html">Log in</a> · <a href="index.html#demo">Try the demo first</a></p>
    <p class="fineprint">Questions before you start? Email <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> — a human replies. Account is stored only in this browser until production auth is connected.</p>
   </div>
  </section>
 </main>
-<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
+<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of <a href="https://pulsecrafts.com">PulseCrafts LLC</a>, its parent company.</p></footer>
 <script src="app.js"></script><script>
 const{$,read,write,hash,state,saveState,startCheckout}=BMC;
 const PLANS={starter:{name:"Starter",price:9,calls:25},growth:{name:"Growth",price:49,calls:100},core:{name:"Core",price:149,calls:300},pro:{name:"Pro",price:249,calls:700},scale:{name:"Scale",price:349,calls:1100}};
@@ -93,4 +93,4 @@ $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disa
 const pw=document.querySelector("[name=password]"),tg=document.getElementById("pwToggle");
 tg.onclick=()=>{const show=pw.type==="password";pw.type=show?"text":"password";tg.textContent=show?"Hide":"Show";tg.setAttribute("aria-pressed",show);pw.focus()};
 document.querySelectorAll("#f input,#f select").forEach(el=>{el.addEventListener("blur",()=>el.classList.toggle("is-invalid",!el.checkValidity()));el.addEventListener("input",()=>el.classList.remove("is-invalid"))});
-</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script></body></html>
+</script><script src="premium.js"></script><script src="pwa.js"></script><script src="track.js" defer></script><script src="ux.js" defer></script><script src="conversion.js" defer></script></body></html>

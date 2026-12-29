@@ -228,6 +228,10 @@ function setOutcome(o) {
       dl.append(dt, dd);
     });
   outcomeCard.appendChild(dl);
+  const cta=document.createElement("p");
+  cta.innerHTML='<a class="btn btn-primary btn-block" href="signup.html?plan=starter">Get Mia for my business — $0 due today →</a><span class="fineprint">14-day trial · no setup fee · cancel anytime · test call before go-live</span>';
+  outcomeCard.appendChild(cta);
+  if(window.bmcTrack)bmcTrack("demo_completed",{});
 }
 
 let playing = false;
