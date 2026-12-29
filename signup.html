@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign up — BookMyCall AI</title><meta name="description" content="Create your BookMyCall AI account."><meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Sign up — BookMyCall AI"><meta property="og:description" content="Create your BookMyCall AI account."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycall.ai/"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="Sign up — BookMyCall AI"><meta property="og:description" content="Create your BookMyCall AI account."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycallai.vercel.app/"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body>
 <header class="site-header"><a class="brand" href="index.html"><img src="logo.svg" alt="" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a><nav class="main-nav"><a href="index.html#demo">Demo</a><a href="index.html#pricing">Pricing</a></nav></header>
@@ -15,9 +15,9 @@
 <label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly — $299 one-time setup charged today, plan $0 for 14 days</option><option value="annual">Annual — setup waived, $0 today, billed after trial</option></select></label>
 <p class="fineprint" id="dueToday" role="status"></p></fieldset>
 <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
-<button class="btn btn-primary btn-lg btn-block" id="submitBtn">Continue to card checkout</button><p class="form-status" id="st" role="status"></p></form>
+<p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Payments are processed by Stripe for PulseCrafts LLC. Founding pilot: live voice/SMS are configured during setup after signup and a test call you approve.</p><button class="btn btn-primary btn-lg btn-block" id="submitBtn">Continue to card checkout</button><p class="form-status" id="st" role="status"></p></form>
 <p>Already have an account? <a href="login.html">Log in</a></p></div></main>
-<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p></footer>
+<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
 <script src="app.js"></script><script>
 const{$,read,write,hash,state,saveState,startCheckout}=BMC;
 const PRICES={core:149,pro:249};
@@ -32,6 +32,7 @@ if(pre.get("checkout")==="cancelled"){$("#st").textContent="Checkout cancelled �
 $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disabled=true;btn.textContent="Redirecting to Stripe…";
  const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
  let users=read("bmc_users",[]);let user=users.find(u=>u.email===d.email);
+ if(user&&user.pass!==await hash(d.password)){btn.disabled=false;btn.textContent="Continue to card checkout";$("#st").innerHTML="An account with this email already exists in this browser — <a href='login.html'>log in</a> instead, or use a different email.";$("#st").className="form-status err";return}
  if(!user){user={name:d.name,business:d.business,email:d.email,pass:await hash(d.password),created:new Date().toISOString()};
   users.push(user);write("bmc_users",users);}
  localStorage.setItem("bmc_session",d.email);bmcTrack("signup",{plan:d.plan,billing:d.billing});

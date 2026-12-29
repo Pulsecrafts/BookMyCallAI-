@@ -7,4 +7,5 @@ Disallow: /billing.html
 Disallow: /settings.html
 Disallow: /login.html
 Disallow: /signup.html
-Sitemap: https://bookmycall.ai/sitemap.xml
+Disallow: /success.html
+Sitemap: https://bookmycallai.vercel.app/sitemap.xml

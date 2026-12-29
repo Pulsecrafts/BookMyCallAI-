@@ -72,7 +72,7 @@ function lineItem(plan, billing, env) {
       recurring: { interval: annual ? "year" : "month" },
       product_data: {
         name: `BookMyCall AI ${plan.name}`,
-        description: `${plan.calls} answered calls/${annual ? "year (billed annually)" : "month"}, then ${plan.overage}/call. EN/ES AI receptionist, emergency triage, text-back, reminders, review engine.`
+        description: `${plan.calls} answered calls/${annual ? "year (billed annually)" : "month"}, then ${plan.overage}/call. Founding-pilot EN/ES AI receptionist configured during setup after signup. BookMyCall AI is a product of PulseCrafts LLC, its parent company.`
       }
     }
   };
@@ -87,7 +87,7 @@ function setupLineItem(env) {
       unit_amount: SETUP_FEE * 100,
       product_data: {
         name: "BookMyCall AI setup (one-time)",
-        description: "Done-for-you agent configuration, call-forwarding setup and test call. Waived on annual billing."
+        description: "Done-for-you agent configuration, call-forwarding setup and test call. Waived on annual billing. BookMyCall AI is a product of PulseCrafts LLC, its parent company."
       }
     }
   };
@@ -113,13 +113,16 @@ export function buildCheckoutParams({ plan, billing, email, business, origin, re
     subscription_data: {
       trial_period_days: TRIAL_DAYS,
       trial_settings: { end_behavior: { missing_payment_method: "cancel" } },
-      description: `BookMyCall AI ${p.name} (${billing})`,
+      description: `BookMyCall AI ${p.name} (${billing}) — a product of PulseCrafts LLC, its parent company`,
       metadata
     },
     metadata,
     customer_email: email || undefined,
     client_reference_id: email || undefined,
     allow_promotion_codes: true,
+    custom_text: {
+      submit: { message: "BookMyCall AI is a product of PulseCrafts LLC, its parent company. Founding pilot: live voice/SMS are configured during setup after signup and a test call you approve." }
+    },
     billing_address_collection: "auto",
     success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}&plan=${p.key}&billing=${billing}`,
     cancel_url: `${origin}${RETURN_PAGES[returnTo] || RETURN_PAGES.billing}?checkout=cancelled`

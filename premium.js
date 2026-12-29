@@ -75,3 +75,6 @@
     });
   }
 })();
+
+/* ROI calculator */
+(function(){var c=document.getElementById('roiCalls'),j=document.getElementById('roiJob'),r=document.getElementById('roiRate');if(!c)return;function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}function upd(){document.getElementById('roiCallsOut').textContent=c.value;document.getElementById('roiJobOut').textContent=fmt(+j.value);document.getElementById('roiRateOut').textContent=r.value+'%';var v=c.value*j.value*r.value/100;document.getElementById('roiResult').textContent=fmt(v);document.getElementById('roiCompare').textContent=v>=149?'Core is $149/mo for 300 calls — recovering even a fraction covers it many times over.':'Core is $149/mo for 300 calls — one recovered job can cover it.'}[c,j,r].forEach(function(el){el.addEventListener('input',upd)});upd();})();

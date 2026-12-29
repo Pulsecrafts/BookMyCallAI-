@@ -1,0 +1,5 @@
+sales/
+voice/
+*.md
+.env.example
+package.json
