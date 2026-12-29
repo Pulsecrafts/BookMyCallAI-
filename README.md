@@ -41,14 +41,14 @@ python3 -m http.server 8080
 ```
 
 The lead form posts to `/api/lead`; on plain static hosting it falls back
-to a pre-filled email to hello@bookmycall.ai so no lead is lost.
+to a pre-filled email to sales@pulsecrafts.com so no lead is lost.
 
 ## Deploy (Vercel)
 
 1. Push this folder to a GitHub repo (e.g. `bookmycall-ai`).
 2. Vercel → Add New Project → import the repo. Framework preset: **Other**.
    No build command, output directory = repo root.
-3. Add the domain (e.g. `bookmycall.ai`) in Project →
+3. Add the domain (e.g. `bookmycall.ai`, not yet owned) in Project →
    Settings → Domains, then add the DNS record Vercel shows at the domain registrar.
    Do not touch existing MX/SPF/DKIM email records.
 4. Set environment variables (Project → Settings → Environment Variables):
@@ -63,7 +63,7 @@ to a pre-filled email to hello@bookmycall.ai so no lead is lost.
    | `BILLING_WEBHOOK_URL` | Optional. Forward Stripe event summaries to a CRM |
    | `LEAD_WEBHOOK_URL` | Optional. CRM / Sheets / Zapier webhook for demo leads |
    | `RESEND_API_KEY` | Optional. Email each lead via Resend |
-   | `LEAD_TO_EMAIL` | Where lead emails go (e.g. hello@bookmycall.ai) |
+   | `LEAD_TO_EMAIL` | Where lead emails go (e.g. sales@pulsecrafts.com) |
    | `LEAD_FROM_EMAIL` | Optional verified sender for Resend |
 
    With none set, leads are still in Vercel → Logs as structured JSON
@@ -150,7 +150,7 @@ tracker; honour opt-outs immediately.
 - `dashboard.html` — calls/bookings, filters/search, transcripts, CSV export (sample data until voice webhook live).
 - `agent.html`, `billing.html` (Stripe Checkout + portal), `success.html` (trial activation), `settings.html` (export/delete demo data).
 - `privacy.html`, `terms.html`, `robots.txt`, `sitemap.xml`, OG/JSON-LD on landing, analytics placeholder (`BMC_ANALYTICS_ID`, no tracking until set + consent).
-- Shared: `app.js` / `app.css`. Separate brand/site from PulseCrafts; deploy own repo/domain bookmycall.ai.
+- Shared: `app.js` / `app.css`. Separate brand/site from PulseCrafts; deploy own repo; domain bookmycall.ai not yet owned, live at bookmycallai.vercel.app, contact sales@pulsecrafts.com for now.
 
 ## Top-5 upgrade (2026-12-29)
 - Pricing: Starter $9/25, Growth $49/100, Core $149/300, Pro $249/700, Scale $349/1,100 calls; 14-day trial, no setup fee, annual 2 months free.

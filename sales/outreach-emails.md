@@ -1,7 +1,7 @@
 # BookMyCall AI — Sales Outreach Email Templates
 
 Rules: personalise the first line for every business. Never claim results we
-don't have. One call to action per email: hear the free demo. Send from the BookMyCall AI mailbox (hello@bookmycall.ai) once set up, Calibri 11, "Hi [Name]," greeting, blank line between
+don't have. One call to action per email: hear the free demo. Send from sales@pulsecrafts.com for now (hello@bookmycall.ai only once that domain/mailbox is owned), Calibri 11, "Hi [Name]," greeting, blank line between
 paragraphs, opt-out line included. Attach the BookMyCall AI one-pager only on the
 follow-up / when asked — first touch stays light with the demo link.
 
@@ -38,7 +38,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycall.ai
+bookmycallai.vercel.app
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -70,7 +70,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycall.ai
+bookmycallai.vercel.app
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -92,7 +92,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycall.ai
+bookmycallai.vercel.app
 
 If this isn't relevant, just reply "no thanks" and I won't follow up.
 
@@ -120,7 +120,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycall.ai
+bookmycallai.vercel.app
 
 ---
 
@@ -136,7 +136,7 @@ Best regards,
 
 Subham
 BookMyCall AI
-bookmycall.ai
+bookmycallai.vercel.app
 
 
 ## Physician practice variant

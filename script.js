@@ -506,7 +506,7 @@ document.getElementById("leadForm").addEventListener("submit", async e => {
       "\nLocation: " + (data.location || "") + "\nEmail: " + data.email + "\nPhone: " + (data.phone || "") +
       "\nCalls/month: " + data.callVolume + "\nPlan: " + data.plan + "\nMessage: " + (data.message || ""));
     status.className = "form-status ok";
-    status.innerHTML = 'Almost done — <a href="mailto:hello@bookmycall.ai?subject=' + subject + "&body=" + body + '">tap here to send your demo request by email</a>.';
+    status.innerHTML = 'Almost done — <a href="mailto:sales@pulsecrafts.com?subject=' + subject + "&body=" + body + '">tap here to send your demo request by email</a>.';
   }
 });
 

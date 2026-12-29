@@ -30,7 +30,7 @@ export default async function handler(req, res) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     return res.status(503).json({ ok: false, code: "stripe_not_configured",
-      error: "Payments are not configured yet. Email hello@bookmycall.ai to cancel." });
+      error: "Payments are not configured yet. Email sales@pulsecrafts.com to cancel." });
   }
   const customerId = String(req.body?.customerId || "");
   const email = String(req.body?.email || "").trim().toLowerCase();
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
       return res.status(403).json({ ok: false, error: "Customer/email mismatch." });
     }
     const origin = (process.env.SITE_URL || "").replace(/\/$/, "")
-      || `${req.headers["x-forwarded-proto"] || "https"}://${req.headers["x-forwarded-host"] || req.headers.host || "bookmycall.ai"}`;
+      || `${req.headers["x-forwarded-proto"] || "https"}://${req.headers["x-forwarded-host"] || req.headers.host || "bookmycallai.vercel.app"}`;
     const session = await stripe("billing_portal/sessions", key, {
       customer: customerId,
       return_url: `${origin}/billing.html`
@@ -52,6 +52,6 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error("portal failed", err.message);
     return res.status(502).json({ ok: false,
-      error: "Could not open the billing portal. Email hello@bookmycall.ai to cancel — no retention call." });
+      error: "Could not open the billing portal. Email sales@pulsecrafts.com to cancel — no retention call." });
   }
 }

@@ -131,7 +131,7 @@ function originOf(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
   const host = req.headers["x-forwarded-host"] || req.headers.host;
   const proto = req.headers["x-forwarded-proto"] || "https";
-  return host ? `${proto}://${host}` : "https://bookmycall.ai";
+  return host ? `${proto}://${host}` : "https://bookmycallai.vercel.app";
 }
 
 export default async function handler(req, res) {
@@ -192,7 +192,7 @@ export default async function handler(req, res) {
     console.error("checkout failed", err.code || "", err.message);
     return res.status(err.status && err.status < 500 ? 400 : 502).json({
       ok: false, code: err.code || "checkout_failed",
-      error: "Could not start card checkout. Please try again or email hello@bookmycall.ai."
+      error: "Could not start card checkout. Please try again or email sales@pulsecrafts.com."
     });
   }
 }
