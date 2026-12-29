@@ -14,26 +14,25 @@
 <script src="app.js"></script><script>
 const{$,esc,currentUser,state,saveState}=BMC;
 const q=new URLSearchParams(location.search);
-const PLANS={core:{name:"Core",price:149,calls:300},pro:{name:"Pro",price:249,calls:700}};
+const PLANS={starter:{name:"Starter",price:9,calls:25},growth:{name:"Growth",price:49,calls:100},core:{name:"Core",price:149,calls:300},pro:{name:"Pro",price:249,calls:700},scale:{name:"Scale",price:349,calls:1100}};
 function activate(info,verified){
   const plan=PLANS[info.plan]||PLANS.core, billing=info.billing==="annual"?"annual":"monthly";
   const trialEnd=info.trialEnd?new Date(info.trialEnd):new Date(Date.now()+14*864e5);
   const s=state();
   if(s){
     s.plan={...s.plan,name:plan.name,price:plan.price,callsIncluded:plan.calls,minutesIncluded:plan.calls,
-      billing,setup:billing==="annual"?0:299,
+      billing,setup:0,
       status:verified?"14-day trial — card on file":"14-day trial — card on file (verifying)",
       trialEnds:trialEnd.toISOString(),
       renews:"Trial ends "+trialEnd.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+
-        " — then $"+(billing==="annual"?(plan.price*12).toLocaleString()+"/yr":plan.price+"/mo")+" unless cancelled",
+        " — then $"+(billing==="annual"?(plan.price*10).toLocaleString()+"/yr":plan.price+"/mo")+" unless cancelled",
       stripeCustomerId:info.customerId||s.plan.stripeCustomerId||null,
       stripeSubscriptionId:info.subscriptionId||s.plan.stripeSubscriptionId||null};
     saveState(s);
   }
   $("#title").textContent="🎉 Trial started — card on file";
   $("#msg").innerHTML="<strong>"+esc(plan.name)+" ("+billing+")</strong> is in its 14-day free trial. "+
-    (billing==="annual"?"Setup was waived and nothing was charged today."
-      :"$299 one-time setup was charged today; the plan itself is $0 until the trial ends.")+
+    "No setup fee — nothing was charged today; the plan itself is $0 until the trial ends."+
     " First plan charge: <strong>"+trialEnd.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+"</strong> unless you cancel before then.";
   $("#detail").innerHTML=currentUser()?"":"<p class='fineprint'>Log in with the email you checked out with so this trial attaches to your workspace.</p>";
   $("#cta").hidden=false;

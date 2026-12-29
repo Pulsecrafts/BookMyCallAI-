@@ -20,7 +20,7 @@ function seed(email){
   faqs:[{q:"Do you offer free estimates?",a:"Estimates for replacements are free; diagnostics are $89, waived with repair."}],
   calendar:{provider:"Google Calendar",connected:false,bookingWindow:"Next 7 days",buffer:"30 min"},
   agent:{name:"Mia",voice:"Warm female (US)",language:"English + Spanish (auto-detect)",missedTextBack:true,twoWaySms:true,reminders:true,reviewEngine:true,integration:"Google Calendar (roadmap)",greeting:"Thanks for calling {business}, this is Mia. How can I help?",mode:"After-hours + overflow",escalation:"",emergencyRules:"No heat/cool with vulnerable person, gas smell, flooding, dental trauma → escalate immediately.",recordCalls:true,reviewRequests:true,reminder24h:true,reminder2h:true,reviewDelay:"2 hours after job",smsQuietHours:"9 PM – 8 AM"},
-  plan:{name:"Core",price:149,setup:299,billing:"monthly",status:"Payment required — add card to start 14-day trial",callsUsed:0,callsIncluded:300,minutesUsed:0,minutesIncluded:300,renews:"Trial starts after card checkout",stripeCustomerId:null,stripeSubscriptionId:null,trialEnds:null},
+  plan:{name:"Core",price:149,setup:0,billing:"monthly",status:"Payment required — add card to start 14-day trial",callsUsed:0,callsIncluded:300,minutesUsed:0,minutesIncluded:300,renews:"Trial starts after card checkout",stripeCustomerId:null,stripeSubscriptionId:null,trialEnds:null},
   onboarded:false,
   calls:[
    {id:1,time:"Today 11:42 PM",caller:"Sarah M.",phone:"(512) 555-0142",reason:"AC no-cool",outcome:"booked",duration:"2:41",urgency:"Normal",transcript:"Caller: Our AC stopped cooling.\nMia: I'm sorry — let's get a tech out. I can book tomorrow 8–10 AM.\nCaller: Tomorrow morning works."},
@@ -38,10 +38,11 @@ function seed(email){
 }
 function currentUser(){const e=localStorage.getItem(LS.session); if(!e) return null; return read(LS.users,[]).find(u=>u.email===e)||null}
 function state(){const u=currentUser(); if(!u) return null; let s=read(LS.state+u.email,null); if(!s){s=seed(u.email); s.profile.name=u.name; s.profile.business=u.business||""; write(LS.state+u.email,s); return s}
- /* migrate pre-Core/Pro workspaces + fill new feature defaults */
+ /* fill new feature defaults; normalise legacy setup fee to $0 */
  const d=seed(u.email); let dirty=false;
- if(["Starter","Growth"].includes(s.plan?.name)){s.plan={...d.plan,callsUsed:s.plan.minutesUsed||0,minutesUsed:s.plan.minutesUsed||0};dirty=true}
- if(s.plan && s.plan.callsIncluded==null){s.plan.callsIncluded=s.plan.name==="Pro"?700:300;s.plan.callsUsed=s.plan.minutesUsed||0;dirty=true}
+ const CALLS={Starter:25,Growth:100,Core:300,Pro:700,Scale:1100};
+ if(s.plan && s.plan.callsIncluded==null){s.plan.callsIncluded=CALLS[s.plan.name]||300;s.plan.callsUsed=s.plan.minutesUsed||0;dirty=true}
+ if(s.plan && s.plan.setup){s.plan.setup=0;dirty=true}
  for(const k of ["sms","reminders","reviews","integrations"]) if(s[k]==null){s[k]=d[k];dirty=true}
  s.agent={...d.agent,...s.agent};
  if(dirty) write(LS.state+u.email,s);

@@ -5,7 +5,7 @@ don't have. One call to action per email: hear the free demo. Send from the Book
 paragraphs, opt-out line included. Attach the BookMyCall AI one-pager only on the
 follow-up / when asked — first touch stays light with the demo link.
 
-Pricing used below: $299 one-time setup + $149–$249/mo. Do not discount
+Pricing used below: plans from $9/mo to $349/mo, no setup fee, 14-day trial. Do not discount
 without Subham's approval.
 
 ---
@@ -28,7 +28,7 @@ overflow calls in a natural voice, books the job into your calendar, and
 escalates real emergencies to your on-call tech. You get a text summary and
 full transcript after every call.
 
-It's $299 to set up, then $149–$249/month depending on call volume — one
+Plans start at $9/month with no setup fee — $49–$149/month for most practices depending on call volume — one
 saved job a month covers it.
 
 Want me to set up a free demo with [Business]'s services and hours? You can
@@ -60,7 +60,7 @@ BookMyCall AI answers those overflow and after-hours calls, books
 exams and cleanings, triages tooth-pain emergencies, and sends your team a
 summary and transcript after every call.
 
-$299 setup, then $149–$249/month. No new phone number, no change for your
+From $9/month, no setup fee. No new phone number, no change for your
 front desk.
 
 Shall I build a free demo using [Practice]'s hours and services so you can
@@ -106,7 +106,7 @@ Hi [Name],
 
 Thanks for trying the demo. As discussed, here's the plan for [Business]:
 
-- Setup: $299 one-time (voice, services, hours, pricing rules, calendar,
+- Setup: included free, no setup fee (voice, services, hours, pricing rules, calendar,
   emergency escalation, testing)
 - Monthly: $[149/199/249] for [after-hours / after-hours + overflow / 24/7]
   answering, up to [100/250/500] minutes

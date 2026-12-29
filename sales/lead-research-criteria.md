@@ -79,5 +79,5 @@ Score 7+ = call + email this week. 4–6 = email sequence. Under 4 = skip.
 - Day 1–2: cold email (template 1) to top 25
 - Day 3–4: call script to the same 25; voicemail + follow-up email
 - Day 5: bump email (template 3) to non-replies
-- Goal: 5 free demos built → 1–2 paying clients ($299 setup + monthly)
+- Goal: 5 free demos built → 1–2 paying clients (monthly, no setup fee)
 - Log every touch in the lead tracker; honour opt-outs immediately

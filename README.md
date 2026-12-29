@@ -4,9 +4,11 @@ AI receptionist MVP for US HVAC companies and dental practices: answers
 after-hours / overflow calls, books appointments, triages emergencies, and
 sends the owner a summary + transcript after every call.
 
-**Pricing:** Core **$149/mo (300 calls)** / Pro **$249/mo (700 calls)**, 14-day free trial,
-$299 one-time setup on monthly billing, **setup waived on annual**. Per answered call
-(spam/sub-15s excluded), overage $0.75 Core / $0.50 Pro. See landing pricing + comparison.
+**Pricing:** Starter **$9/mo (25 calls)** / Growth **$49 (100)** / Core **$149 (300)** /
+Pro **$249 (700)** / Scale **$349 (1,100)**, 14-day free trial card-first, **no setup
+fee on any plan** (done-for-you setup included free), $0 due today, annual = 2 months
+free (10× monthly). Per answered call (spam/sub-15s excluded), overage $0.60
+Starter/Growth, $0.75 Core, $0.50 Pro, $0.45 Scale. See landing pricing + comparison.
 
 This repo is the **marketing site + demo simulator + dashboard mock + sales
 kit**. The live voice agent runs on a voice provider (below) — this site
@@ -55,8 +57,7 @@ to a pre-filled email to hello@bookmycall.ai so no lead is lost.
    |---|---|
    | `STRIPE_SECRET_KEY` | **Required for payments.** Stripe secret key (test or live) |
    | `STRIPE_WEBHOOK_SECRET` | **Required in production.** Signing secret for `/api/webhook` |
-   | `STRIPE_PRICE_CORE_MONTHLY` / `_CORE_ANNUAL` / `_PRO_MONTHLY` / `_PRO_ANNUAL` | Optional pre-created Price IDs; otherwise `price_data` fallback ($149/$249, annual 12×) |
-   | `STRIPE_PRICE_SETUP` | Optional one-time $299 setup Price ID |
+   | — | Checkout prices built with `price_data` (5 tiers $9–$349, annual 10×, no setup fee); no Price IDs to configure |
    | `SITE_URL` | Optional canonical origin for checkout/portal return URLs |
    | `STRIPE_AUTOMATIC_TAX` | Optional `true`, only after Stripe Tax is configured |
    | `BILLING_WEBHOOK_URL` | Optional. Forward Stripe event summaries to a CRM |
@@ -117,7 +118,7 @@ cheapest reliable provider tier.
 
 ### Per-client onboarding checklist
 
-- [ ] Trial started / setup fee paid ($299 monthly, waived annual) + plan chosen
+- [ ] Trial started (card on file, $0 due today, no setup fee) + plan chosen
 - [ ] Services, hours, service area, approved prices collected
 - [ ] Emergency definition + on-call number confirmed
 - [ ] Calendar connected, booking windows/rules set
@@ -152,7 +153,7 @@ tracker; honour opt-outs immediately.
 - Shared: `app.js` / `app.css`. Separate brand/site from PulseCrafts; deploy own repo/domain bookmycall.ai.
 
 ## Top-5 upgrade (2026-12-29)
-- Pricing: Core $149/300 calls, Pro $249/700 calls, 14-day trial, setup waived annual.
+- Pricing: Starter $9/25, Growth $49/100, Core $149/300, Pro $249/700, Scale $349/1,100 calls; 14-day trial, no setup fee, annual 2 months free.
 - Landing comparison table vs Goodcall / Smith.ai / Rosie / Upfirst / Frontdesk with
   Dec 2026 published-pricing sources linked; competitor wins (e.g. Goodcall Growth
   at 500 unique customers) stated honestly.
@@ -167,8 +168,7 @@ tracker; honour opt-outs immediately.
   (app-shell cache only, never /api/), `pwa.js` install prompt (Android/desktop
   beforeinstallprompt + iOS Add-to-Home-Screen guidance).
 - In-app cancel + export in `billing.html`; dashboard SMS/reminders/reviews/
-  integrations panels; agent toggles for all automation above. Old Starter/Growth
-  workspaces migrate to Core in `app.js`.
+  integrations panels; agent toggles for all automation above. Legacy setup fees normalise to $0 in `app.js`.
 - Production still required before real customers: real auth/DB, voice +
   SMS provider (A2P 10DLC), calendar/integration OAuth, signed BAA subprocessors.
 
@@ -178,17 +178,18 @@ Flow: **choose plan (signup/billing) → Stripe Checkout (card required) →
 14-day trial → auto-charge unless cancelled**. Cancel anytime in the Stripe
 billing portal from `billing.html`; no card data ever touches this site.
 
-| Plan | Monthly | Annual | Setup |
+| Plan | Monthly | Annual (2 months free) | Setup |
 |---|---|---|---|
-| Core (300 calls) | $149/mo | $1,788/yr | $299 at checkout monthly · **waived annual** |
-| Pro (700 calls) | $249/mo | $2,988/yr | $299 at checkout monthly · **waived annual** |
+| Starter (25 calls) | $9/mo | $90/yr | **None** |
+| Growth (100 calls) | $49/mo | $490/yr | **None** |
+| Core (300 calls) | $149/mo | $1,490/yr | **None** |
+| Pro (700 calls) | $249/mo | $2,490/yr | **None** |
+| Scale (1,100 calls) | $349/mo | $3,490/yr | **None** |
 
 - `api/checkout.js` — `POST` creates a subscription Checkout Session with
   `trial_period_days: 14` and `payment_method_collection: "always"` (card on
-  file before trial). Monthly adds the $299 one-time setup line item, charged
-  today; the plan itself is $0 until trial end. Annual has no setup line and
-  $0 due today. Uses `STRIPE_PRICE_*` Price IDs when set, else `price_data`
-  fallback. `GET ?session_id=` verifies the session for `success.html`.
+  file before trial). No setup fee on any plan and $0 due today; the plan
+  itself is $0 until trial end. Prices are built with `price_data`. `GET ?session_id=` verifies the session for `success.html`.
   Without `STRIPE_SECRET_KEY` it returns `503 stripe_not_configured` and the
   UI blocks trial start — no free trial without a card.
 - `success.html` — verifies the session server-side, then activates the
@@ -210,9 +211,8 @@ billing portal from `billing.html`; no card data ever touches this site.
 
 1. Stripe Dashboard → create account, complete business/bank verification
    for live mode. Start in **test mode**.
-2. (Optional) Products → create Core/Pro monthly+annual prices and a $299
-   one-time setup price; put the Price IDs in `STRIPE_PRICE_*`. Skipping
-   this is fine — `price_data` fallback creates them at checkout.
+2. No Stripe Products/Prices to create — checkout builds all 5 tiers with
+   `price_data` (annual = 10× monthly, no setup line item).
 3. Vercel → set `STRIPE_SECRET_KEY` (+ `SITE_URL`).
 4. Stripe → Developers → Webhooks → add `https://<domain>/api/webhook` with
    events: `checkout.session.completed`, `customer.subscription.created`,

@@ -1,7 +1,7 @@
 # BookMyCall AI — Competitor Research (29 Dec 2026)
 
 BookMyCall AI is a product of PulseCrafts LLC, its parent company.
-Pricing kept: Core $149/mo 300 calls, Pro $249/mo 700 calls, 14-day card-first trial, $299 setup monthly / waived annual.
+Pricing (updated 29 Dec 2026 per Subham): Starter $9/mo 25 calls, Growth $49/100, Core $149/300, Pro $249/700, Scale $349/1,100; NO setup fee any plan, $0 due today, 14-day card-first trial, annual 2 months free (10× monthly). Entry $9 beats Upfirst $24.95/Rosie $49/Goodcall $79/Frontdesk $99/Smith $50/Dialzara $29; per-call $0.36/$0.49/$0.50/$0.36/$0.32 vs Upfirst $0.83→$0.53, Smith $2.00→$1.67, Rosie ~$0.39→$0.30 (minutes at 2-min avg call), Goodcall cheaper at 500+ unique customers.
 Honesty limit: live voice/SMS/integrations are NOT live today — founding pilot, setup after signup, test call before go-live.
 
 ## Verified live 29 Dec 2026 (official pricing pages)
@@ -19,7 +19,7 @@ Prior deep report: ~/workspace/research_notes/top5-booking-ai-usa-20261228-2043/
 |---|---|---|---|
 | Hero/CTA/design | Vertical HVAC+dental hero, trade toggle, premium indigo/violet/coral, founding banner | Clear trial CTA | No video/live-call demo like Frontdesk/Rosie |
 | Demo | Interactive simulator: booking/emergency/pricing/hours/Spanish + outcome card, no signup | — | Not a real voice call (Goodcall/Rosie test agent) |
-| Pricing transparency | Per-call (not minute), spam/<15s excluded, setup/trial/card terms stated pre-checkout, parent disclosure in Stripe | $149 at 300 calls beats Smith/Dialzara/Frontdesk-overage, near Rosie/Upfirst | Entry price: Upfirst $24.95, Dialzara $29, Rosie $49; Goodcall $129/500 customers; our $299 setup + card-first vs Upfirst no-card |
+| Pricing transparency | Per-call (not minute), spam/<15s excluded, setup/trial/card terms stated pre-checkout, parent disclosure in Stripe | $149 at 300 calls beats Smith/Dialzara/Frontdesk-overage, near Rosie/Upfirst | Entry price: Upfirst $24.95, Dialzara $29, Rosie $49; Goodcall $129/500 customers; card-first trial vs Upfirst no-card (setup fee removed 29 Dec) |
 | Features (promised bundle) | Emergency triage + text-back + reminders + review engine bundle; EN/ES | Booking, summaries/transcripts, dashboard/CSV | Live voice/SMS, native integrations, human backup (Smith), 35+ languages (Upfirst), native apps (Rosie; we have PWA) |
 | Trust/social proof | Honest founding-pilot + roadmap labelling, no invented proof, compliance/BAA page | Cancel/export, Stripe portal | No customers/testimonials/ratings yet vs all rivals |
 | Onboarding | Done-for-you timeline, test-call approval, BAA-before-patient-call | Keep your number/forwarding | Rivals live in minutes–days self-serve; ours after signup setup |
@@ -27,4 +27,4 @@ Prior deep report: ~/workspace/research_notes/top5-booking-ai-usa-20261228-2043/
 | Compliance | BAA-on-request before go-live, recording/AI disclosure, STOP/HELP, neutral reviews | — | No signed BAA subprocessors/SOC2 until voice provider contracted |
 
 ## Recommendation (needs Subham approval, NOT changed)
-Consider crediting $299 setup after first booked jobs / waiving for first founding cohort, and a no-card demo-call path, to counter Upfirst/Rosie entry offers. Do not raise Pro until voice cost per call is proven (700×3min at ~$0.12/min ≈ $252 cost vs $249 price).
+Setup fee removed entirely 29 Dec ($9–$349 tiers). Consider a no-card demo-call path to counter Upfirst. Margin watch: at Retell ~$0.12/min + $2 number, Starter $9/25 nets ~$1 at 2-min avg and loses ~$2 at 3-min; Pro/Scale lose at 3-min avg — use cheaper LLM stack (~$0.098/min), enforce overage + fair-use (Terms), keep prompts short. Do not raise Pro until voice cost per call is proven (700×3min at ~$0.12/min ≈ $252 cost vs $249 price).

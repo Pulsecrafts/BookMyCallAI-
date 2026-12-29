@@ -32,7 +32,7 @@ cell, or nothing.
 
 "Here's what I'd like to do: build you a free demo with your services and
 hours. You call it, throw your toughest questions at it, and decide. If you
-like it, it's $299 to set up and $149 to $249 a month depending on volume.
+like it, plans start at $9 a month with no setup fee, depending on volume.
 If not, you've lost two minutes."
 
 ## Objection handling
@@ -45,7 +45,7 @@ If not, you've lost two minutes."
   "Fair concern — that's exactly why the demo exists. Call it yourself; if
   it doesn't sound like your front desk on a good day, don't buy it."
 - **"How much?"** (before demo)
-  "$299 setup, then $149–$249 a month by call volume. One saved job covers
+  "From $9 a month, no setup fee, by call volume. One saved job covers
   it. But hear the demo first — price only matters if it works."
 - **"Send me information."**
   "Happy to. I'll email the one-pager — and so you can actually hear it,

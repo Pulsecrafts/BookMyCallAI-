@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start your 14-day trial — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI founding-pilot trial. Core $149/mo for 300 calls, Pro $249/mo for 700 calls. Card first, cancel anytime. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Start your 14-day trial — BookMyCall AI"><meta property="og:description" content="AI receptionist for HVAC &amp; dental. Core $149/mo, Pro $249/mo, 14-day card-first trial."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycallai.vercel.app/signup"><meta property="og:image" content="https://bookmycallai.vercel.app/logo.svg"><meta name="twitter:card" content="summary">
+<title>Start your 14-day trial — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI founding-pilot trial. Plans from $9/mo to $349/mo, no setup fee, $0 due today. Card first, cancel anytime. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Start your 14-day trial — BookMyCall AI"><meta property="og:description" content="AI receptionist for HVAC &amp; dental. From $9/mo, no setup fee, 14-day card-first trial."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycallai.vercel.app/signup"><meta property="og:image" content="https://bookmycallai.vercel.app/logo.svg"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body class="signup-page">
 <main class="signup-split">
@@ -13,6 +13,7 @@
    <li><strong>English + Spanish</strong> answering, booking &amp; emergency triage</li>
    <li><strong>Text-back, reminders &amp; reviews</strong> activated during setup</li>
    <li><strong>Keep your number</strong> — after-hours / overflow forwarding</li>
+   <li><strong>No setup fee</strong> — done-for-you setup included free, $0 due today</li>
    <li><strong>Cancel anytime</strong> in Stripe, export your data (CSV + JSON)</li>
   </ul>
   <div class="signup-summary" aria-live="polite">
@@ -35,11 +36,12 @@
     <label>Work email *<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
     <label>Password * <span class="fineprint">(8+ characters)</span><span class="pw-wrap"><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password"><button type="button" id="pwToggle" aria-pressed="false">Show</button></span></label>
     <fieldset class="plan-picker"><legend>Choose your plan *</legend>
-     <div class="plan-options">
+     <div class="plan-options"><label class="plan-option"><input type="radio" name="plan" value="starter"><strong>Starter</strong><span class="plan-price">$9<small>/mo</small></span><span>25 answered calls/mo</span><small>Then $0.60/call · spam &amp; sub-15s free</small></label>
+      <label class="plan-option"><input type="radio" name="plan" value="growth"><strong>Growth</strong><span class="plan-price">$49<small>/mo</small></span><span>100 answered calls/mo</span><small>Then $0.60/call · spam &amp; sub-15s free</small></label>
       <label class="plan-option is-selected"><input type="radio" name="plan" value="core" checked><span class="plan-badge">Most popular</span><strong>Core</strong><span class="plan-price">$149<small>/mo</small></span><span>300 answered calls/mo</span><small>Then $0.75/call · spam &amp; sub-15s free</small></label>
-      <label class="plan-option"><input type="radio" name="plan" value="pro"><strong>Pro</strong><span class="plan-price">$249<small>/mo</small></span><span>700 answered calls/mo</span><small>Then $0.50/call · multi-location</small></label>
-     </div>
-     <label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly — $299 one-time setup charged today, plan $0 for 14 days</option><option value="annual">Annual — setup waived, $0 today, billed after trial</option></select></label>
+      <label class="plan-option"><input type="radio" name="plan" value="pro"><strong>Pro</strong><span class="plan-price">$249<small>/mo</small></span><span>700 answered calls/mo</span><small>Then $0.50/call · spam &amp; sub-15s free · multi-location</small></label>
+      <label class="plan-option"><input type="radio" name="plan" value="scale"><strong>Scale</strong><span class="plan-price">$349<small>/mo</small></span><span>1,100 answered calls/mo</span><small>Then $0.45/call · spam &amp; sub-15s free · multi-location</small></label></div>
+     <label>Billing<select name="billing" id="billingSel"><option value="monthly">Monthly — no setup fee, $0 today, plan $0 for 14 days</option><option value="annual">Annual — 2 months free, no setup fee, $0 today, billed after trial</option></select></label>
      <p class="due-today" id="dueToday" role="status"></p>
     </fieldset>
     <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
@@ -56,18 +58,17 @@
 <footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:hello@bookmycall.ai">hello@bookmycall.ai</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p></footer>
 <script src="app.js"></script><script>
 const{$,read,write,hash,state,saveState,startCheckout}=BMC;
-const PRICES={core:149,pro:249};
-function due(){const plan=document.querySelector("[name=plan]:checked").value,b=$("#billingSel").value;
- const nm=plan==="pro"?"Pro":"Core",calls=plan==="pro"?700:300;
- $("#sumPlan").textContent=nm+" — $"+PRICES[plan]+"/mo · "+calls+" calls/mo";
- $("#sumBilling").textContent=b==="monthly"?"Monthly billing":"Annual billing — setup waived";
+const PLANS={starter:{name:"Starter",price:9,calls:25},growth:{name:"Growth",price:49,calls:100},core:{name:"Core",price:149,calls:300},pro:{name:"Pro",price:249,calls:700},scale:{name:"Scale",price:349,calls:1100}};
+function due(){const plan=document.querySelector("[name=plan]:checked").value,b=$("#billingSel").value,P=PLANS[plan];
+ $("#sumPlan").textContent=P.name+" — $"+P.price+"/mo · "+P.calls.toLocaleString()+" calls/mo";
+ $("#sumBilling").textContent=b==="monthly"?"Monthly billing · no setup fee":"Annual billing — 2 months free · no setup fee";
  document.querySelectorAll(".plan-option").forEach(el=>el.classList.toggle("is-selected",el.querySelector("input").checked));
  $("#dueToday").textContent=b==="monthly"
-  ?"Due today: $299 one-time setup. Then $0 for 14 days, then $"+PRICES[plan]+"/mo unless you cancel."
-  :"Due today: $0 (setup waived on annual). Then $0 for 14 days, then $"+(PRICES[plan]*12).toLocaleString()+"/yr unless you cancel.";}
+  ?"Due today: $0. No setup fee. Then $0 for 14 days, then $"+P.price+"/mo unless you cancel."
+  :"Due today: $0. No setup fee. Then $0 for 14 days, then $"+(P.price*10).toLocaleString()+"/yr (2 months free) unless you cancel.";}
 document.querySelectorAll("[name=plan]").forEach(r=>r.onchange=due);$("#billingSel").onchange=due;due();
 const pre=new URLSearchParams(location.search);
-if(PRICES[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()}
+if(PLANS[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()}
 if(pre.get("checkout")==="cancelled"){$("#st").textContent="Checkout cancelled — no card collected, no trial started. Pick a plan and continue when ready.";$("#st").className="form-status err"}
 $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disabled=true;btn.textContent="Redirecting to Stripe…";
  const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
@@ -77,9 +78,9 @@ $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disa
   users.push(user);write("bmc_users",users);}
  localStorage.setItem("bmc_session",d.email);bmcTrack("signup",{plan:d.plan,billing:d.billing});
  const s=state();if(s){s.profile.name=d.name;s.profile.business=d.business;
-  s.plan={...s.plan,name:d.plan==="pro"?"Pro":"Core",price:PRICES[d.plan],
-   callsIncluded:d.plan==="pro"?700:300,minutesIncluded:d.plan==="pro"?700:300,
-   billing:d.billing,setup:d.billing==="annual"?0:299,
+  s.plan={...s.plan,name:PLANS[d.plan].name,price:PLANS[d.plan].price,
+   callsIncluded:PLANS[d.plan].calls,minutesIncluded:PLANS[d.plan].calls,
+   billing:d.billing,setup:0,
    status:"Payment required — add card to start 14-day trial",renews:"Trial starts after card checkout"};
   saveState(s);}
  try{await startCheckout({plan:d.plan,billing:d.billing,email:d.email,business:d.business,returnTo:"signup"})}

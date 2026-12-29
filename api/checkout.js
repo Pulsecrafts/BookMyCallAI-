@@ -1,42 +1,35 @@
 // BookMyCall AI — Stripe Checkout (card required BEFORE the 14-day trial).
 //
-// POST /api/checkout  { plan:"core"|"pro", billing:"monthly"|"annual",
+// POST /api/checkout  { plan:"starter"|"growth"|"core"|"pro"|"scale", billing:"monthly"|"annual",
 //                       email, business, returnTo:"billing"|"signup" }
 //   -> { ok:true, url }   redirect the browser to Stripe-hosted Checkout.
 // GET  /api/checkout?session_id=cs_...  -> verified session summary for
 //   success.html (plan, customer, subscription, trial end). No card data.
 //
-// Pricing: Core $149/mo (300 calls) · Pro $249/mo (700 calls).
-// Annual = 12x monthly, setup waived. Monthly adds a $299 one-time setup
-// line item, charged at Checkout today; the subscription itself is $0 for
-// the 14-day trial, then auto-charges unless cancelled before trial end.
+// Pricing (no setup fee on any plan, $0 due today): Starter $9/mo (25 calls)
+// Growth $49 (100) · Core $149 (300) · Pro $249 (700) · Scale $349 (1,100).
+// Annual = 10x monthly (2 months free). Subscription is $0 for the 14-day
+// trial, then auto-charges unless cancelled before trial end.
 // payment_method_collection:"always" forces a card on file before trial.
 //
 // Env (Vercel project settings — NEVER commit keys):
 //   STRIPE_SECRET_KEY            required (sk_test_… / sk_live_…)
-//   STRIPE_PRICE_CORE_MONTHLY    optional Price ID; price_data fallback
-//   STRIPE_PRICE_CORE_ANNUAL     optional
-//   STRIPE_PRICE_PRO_MONTHLY     optional
-//   STRIPE_PRICE_PRO_ANNUAL      optional
-//   STRIPE_PRICE_SETUP           optional one-time $299 Price ID
+//   (prices are built with price_data below — no Price IDs to configure)
 //   SITE_URL                     optional canonical origin override
 //   STRIPE_AUTOMATIC_TAX=true    optional, only if Stripe Tax is set up
 //
 // Uses the Stripe REST API directly (form-encoded) — no SDK dependency.
 
 export const PLANS = {
+  starter: { key: "starter", name: "Starter", monthly: 9, calls: 25, overage: "$0.60" },
+  growth: { key: "growth", name: "Growth", monthly: 49, calls: 100, overage: "$0.60" },
   core: { key: "core", name: "Core", monthly: 149, calls: 300, overage: "$0.75" },
-  pro: { key: "pro", name: "Pro", monthly: 249, calls: 700, overage: "$0.50" }
+  pro: { key: "pro", name: "Pro", monthly: 249, calls: 700, overage: "$0.50" },
+  scale: { key: "scale", name: "Scale", monthly: 349, calls: 1100, overage: "$0.45" }
 };
-export const SETUP_FEE = 299; // USD, monthly billing only (waived annual)
+export const SETUP_FEE = 0; // no setup fee on any plan
 export const TRIAL_DAYS = 14;
 
-const PRICE_ENV = {
-  "core:monthly": "STRIPE_PRICE_CORE_MONTHLY",
-  "core:annual": "STRIPE_PRICE_CORE_ANNUAL",
-  "pro:monthly": "STRIPE_PRICE_PRO_MONTHLY",
-  "pro:annual": "STRIPE_PRICE_PRO_ANNUAL"
-};
 const RETURN_PAGES = { billing: "/billing.html", signup: "/signup.html", index: "/index.html" };
 
 export function normalizePlan(plan, billing) {
@@ -60,38 +53,22 @@ export function formEncode(obj, prefix = "", out = []) {
   return out;
 }
 
-function lineItem(plan, billing, env) {
-  const priceId = env[PRICE_ENV[`${plan.key}:${billing}`]];
-  if (priceId) return { price: priceId, quantity: 1 };
+function lineItem(plan, billing) {
   const annual = billing === "annual";
   return {
     quantity: 1,
     price_data: {
       currency: "usd",
-      unit_amount: (annual ? plan.monthly * 12 : plan.monthly) * 100,
+      unit_amount: (annual ? plan.monthly * 10 : plan.monthly) * 100, // annual: 2 months free
       recurring: { interval: annual ? "year" : "month" },
       product_data: {
         name: `BookMyCall AI ${plan.name}`,
-        description: `${plan.calls} answered calls/${annual ? "year (billed annually)" : "month"}, then ${plan.overage}/call. Founding-pilot EN/ES AI receptionist configured during setup after signup. BookMyCall AI is a product of PulseCrafts LLC, its parent company.`
+        description: `${plan.calls} answered calls/month, then ${plan.overage}/call. No setup fee — done-for-you setup included free. ${annual ? "Billed annually (2 months free). " : ""}Founding-pilot EN/ES AI receptionist configured during setup after signup. BookMyCall AI is a product of PulseCrafts LLC, its parent company.`
       }
     }
   };
 }
 
-function setupLineItem(env) {
-  if (env.STRIPE_PRICE_SETUP) return { price: env.STRIPE_PRICE_SETUP, quantity: 1 };
-  return {
-    quantity: 1,
-    price_data: {
-      currency: "usd",
-      unit_amount: SETUP_FEE * 100,
-      product_data: {
-        name: "BookMyCall AI setup (one-time)",
-        description: "Done-for-you agent configuration, call-forwarding setup and test call. Waived on annual billing. BookMyCall AI is a product of PulseCrafts LLC, its parent company."
-      }
-    }
-  };
-}
 
 export function buildCheckoutParams({ plan, billing, email, business, origin, returnTo }, env = process.env) {
   const p = PLANS[plan];
@@ -101,7 +78,7 @@ export function buildCheckoutParams({ plan, billing, email, business, origin, re
     plan_name: p.name,
     billing,
     calls_included: String(p.calls),
-    setup_fee: billing === "monthly" ? String(SETUP_FEE) : "0",
+    setup_fee: "0",
     business: String(business || "").slice(0, 160)
   };
   const params = {
@@ -109,7 +86,7 @@ export function buildCheckoutParams({ plan, billing, email, business, origin, re
     // Card on file is mandatory before the trial starts.
     payment_method_types: ["card"],
     payment_method_collection: "always",
-    line_items: [lineItem(p, billing, env), ...(billing === "monthly" ? [setupLineItem(env)] : [])],
+    line_items: [lineItem(p, billing)],
     subscription_data: {
       trial_period_days: TRIAL_DAYS,
       trial_settings: { end_behavior: { missing_payment_method: "cancel" } },
@@ -187,7 +164,7 @@ export default async function handler(req, res) {
         planName: s.metadata?.plan_name || null,
         billing: s.metadata?.billing || null,
         email: s.customer_details?.email || s.customer_email || null,
-        amountTotal: s.amount_total,            // cents charged today (setup on monthly, 0 annual)
+        amountTotal: s.amount_total,            // cents charged today ($0 — no setup fee, trial first)
         currency: s.currency
       });
     }
@@ -196,7 +173,7 @@ export default async function handler(req, res) {
     }
     const b = req.body || {};
     const norm = normalizePlan(b.plan, b.billing);
-    if (!norm) return res.status(400).json({ ok: false, error: "Choose plan core/pro and billing monthly/annual." });
+    if (!norm) return res.status(400).json({ ok: false, error: "Choose plan starter/growth/core/pro/scale and billing monthly/annual." });
     const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       return res.status(400).json({ ok: false, error: "Valid email required." });

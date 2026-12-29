@@ -418,16 +418,14 @@ greet();
 renderDashboard();
 renderBookings();
 
-/* Pricing billing-period toggle (setup waived on annual) */
+/* Pricing billing-period toggle (no setup fee; annual = 2 months free) */
 document.querySelectorAll("[data-billing]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-billing]").forEach(b =>
       b.classList.toggle("is-active", b === btn));
     const annual = btn.dataset.billing === "annual";
-    document.querySelectorAll("[data-setup]").forEach((el, i) => {
-      el.textContent = annual
-        ? "Setup waived on annual · $" + (i === 0 ? "1,788" : "2,988") + "/yr billed annually"
-        : "+ $299 one-time setup · or $0 setup on annual ($" + (i === 0 ? "1,788" : "2,988") + "/yr)";
+    document.querySelectorAll("[data-setup]").forEach(el => {
+      el.textContent = annual ? el.dataset.annual : el.dataset.monthly;
     });
     if (window.bmcTrack) bmcTrack("pricing_billing_toggle", { period: btn.dataset.billing });
   });
