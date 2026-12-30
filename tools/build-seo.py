@@ -7,9 +7,8 @@ BASE = "https://bookmycall.pulsecrafts.com"
 DATE = "2026-12-30"
 PRICING = "Plans from $9/mo USD (25 answered calls) to $349/mo USD (1,100 calls), no setup fee, $0 due today on a 14-day card-first trial."
 DISCLOSURE = "BookMyCall AI is a product of PulseCrafts LLC, its parent company."
-HONEST = ("BookMyCall AI is onboarding founding-pilot customers: after signup we configure your "
-          "receptionist, you approve a test call, then call forwarding goes live. Live calling is "
-          "activated during setup, not instantly at checkout.")
+HONEST = ("After signup we configure your receptionist, you approve a test call, then call "
+          "forwarding goes live. Live calling is activated during setup, not instantly at checkout.")
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -30,6 +29,12 @@ FOOTER_LINKS = [
  ("Virtual receptionist pricing","/virtual-receptionist-pricing"),
  ("AI vs answering service","/ai-receptionist-vs-answering-service"),
  ("Insights","/insights"),
+ ("Medical answering service","/medical-answering-service"),
+ ("Dental answering service","/dental-answering-service"),
+ ("HVAC answering service","/hvac-answering-service"),
+ ("24/7 answering service","/24-7-answering-service"),
+ ("Spanish answering service","/spanish-answering-service"),
+ ("AI receptionist for small business","/ai-receptionist-for-small-business"),
 ]
 def footer():
     links = " · ".join(f'<a href="{u}">{esc(t)}</a>' for t,u in FOOTER_LINKS)
@@ -81,6 +86,10 @@ def landing_schema(p):
       {"@context":"https://schema.org","@type":"Service","name":p["h1"],"serviceType":"AI receptionist / virtual answering service",
        "provider":{"@type":"Organization","name":"PulseCrafts LLC","url":BASE+"/"},
        "areaServed":{"@type":"Country","name":"United States"},"offers":OFFERS},
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"BookMyCall AI",
+       "applicationCategory":"BusinessApplication","operatingSystem":"Web","url":BASE+"/",
+       "inLanguage":["en-US","es"],"offers":OFFERS,
+       "parentOrganization":{"@type":"Organization","name":"PulseCrafts LLC"}},
       breadcrumb([("Home","/"),(p["crumb"],"/"+p["slug"])]),
       faq_schema(p["faqs"]),
     ]
@@ -303,6 +312,161 @@ L(slug="virtual-receptionist-pricing", crumb="Virtual receptionist pricing",
        ("Can I cancel anytime?","Yes — cancel in the Stripe billing portal, including during the trial, and the first plan charge never happens.")],
  related=["ai-receptionist-vs-answering-service","after-hours-answering-service","ai-receptionist-for-hvac"])
 
+# --- Expansion 2026-12-30: high-intent + remaining specialties ---
+specialty("ai-receptionist-for-internal-medicine","internal medicine","Internal Medicine",
+ "Internal medicine practices juggle chronic-care follow-ups, new-patient consults, refills and forms. BookMyCall AI answers after-hours and overflow calls, books the right visit length, routes refills to the provider, and escalates red-flag symptoms immediately.",
+ [("Chronic-care scheduling","Diabetes, hypertension and follow-up visits booked on first call, in English or Spanish."),
+  ("Refill volume","Refill requests captured with pharmacy details and routed, never approved by AI."),
+  ("New-patient intake","Reason for visit, referring provider and insurance captured before the visit.")],
+ ["New/established patient, provider, visit type and duration","Reason for visit in caller's words; red-flag screening per your rules","Insurance captured for verification; refills routed to provider"],
+ ["Evening follow-up booking","Refill request routed with pharmacy","Spanish new-patient intake"])
+
+specialty("ai-receptionist-for-obgyn","OB/GYN","OB/GYN Practices",
+ "OB/GYN callers include pregnant patients with urgent concerns and patients booking routine care. BookMyCall AI answers discreetly in English and Spanish, applies your obstetric escalation rules, books prenatal and gynecology visits, and alerts your team when your protocol requires it.",
+ [("Pregnancy concern calls","Structured capture and escalation per your written protocol, day or night."),
+  ("Prenatal scheduling","Recurring prenatal visits booked with correct timing and provider."),
+  ("Privacy and discretion","Calm, private intake without phone tag or voicemail.")],
+ ["Prenatal vs gynecology visit type, provider, reason in caller's words","Urgent symptoms handled per your protocol with practice alert","Insurance captured for verification"],
+ ["After-hours pregnancy concern escalated per protocol","Prenatal series booked","Annual exam scheduled"])
+
+specialty("ai-receptionist-for-ophthalmology","ophthalmology & optometry","Ophthalmology & Optometry",
+ "Eye-care practices field urgent vision-change calls alongside routine exams and optical enquiries. BookMyCall AI captures symptoms in the caller's words, directs emergencies per your rules, and books exams, follow-ups and procedure consults after hours.",
+ [("Urgent vision symptoms","Sudden vision loss, flashes or eye injury captured and escalated per your protocol."),
+  ("Exam scheduling","Comprehensive, contact-lens and follow-up visit types booked correctly."),
+  ("Optical enquiries","Hours, services and approved fees answered without staff time.")],
+ ["Reason for visit, provider, exam type, insurance/vision plan capture","Red-flag eye symptoms directed per your rules","Procedure interest captured, pricing confirmed in office"],
+ ["Weekend vision-change call escalated","Annual exam booked after hours","Contact-lens follow-up scheduled"])
+
+specialty("ai-receptionist-for-ent","ENT","ENT Practices",
+ "ENT practices handle sinus, ear, throat, allergy and hearing concerns with high call volume. BookMyCall AI answers overflow and after-hours calls, books visit types correctly, and escalates airway or bleeding concerns per your rules.",
+ [("High routine volume","Sinus, ear pain and allergy visits booked without tying up staff."),
+  ("Urgent concerns","Breathing difficulty or uncontrolled bleeding directed to emergency care with practice alert."),
+  ("Hearing and allergy intake","Reason, referral and insurance captured on first call.")],
+ ["Reason for visit, provider, referral source, insurance capture","Visit types: new, follow-up, allergy, hearing, procedure consult","Red-flag protocol per your rules"],
+ ["Evening ear-pain visit booked","Allergy consult scheduled","Urgent concern escalated"])
+
+specialty("ai-receptionist-for-gastroenterology","gastroenterology","Gastroenterology",
+ "Gastroenterology scheduling involves referrals, procedures and preparation questions. BookMyCall AI captures referral and reason for visit, books consults and follow-ups, routes procedure-prep questions to your team, and escalates red-flag symptoms per your protocol.",
+ [("Referral intake","Referring provider, reason and records status captured first call."),
+  ("Procedure scheduling support","Consult and follow-up booking with correct durations; prep questions routed, not improvised."),
+  ("Symptom concern calls","Severe pain or bleeding directed per your emergency protocol.")],
+ ["Referral source, reason in caller's words, provider preference","Visit types: consult, follow-up, procedure-related, telehealth","Insurance captured for verification"],
+ ["New referral consult booked","Prep question routed to clinical team","Follow-up rescheduled by text"])
+
+specialty("ai-receptionist-for-neurology","neurology","Neurology",
+ "Neurology callers may report symptoms that need urgent direction. BookMyCall AI captures the concern in the caller's words, directs stroke signs and other red flags to 911 immediately, alerts your practice, and books routine consults and follow-ups after hours.",
+ [("Red-flag safety","Face/arm/speech stroke signs and other emergencies directed to 911 with practice alert."),
+  ("Referral-heavy intake","Referring provider, reason and imaging status captured."),
+  ("Follow-up scheduling","Chronic-condition follow-ups booked in English or Spanish.")],
+ ["Referral, reason in caller's words, provider, visit type","Emergency protocol per your rules","Insurance captured for verification"],
+ ["Stroke-sign call directed to 911, practice alerted","Referral consult booked","Follow-up scheduled"])
+
+def service_page(slug, crumb, title, desc, h1, eyebrow, intro, pains, intake, scenarios, safety, faqs, related):
+    L(slug=slug, crumb=crumb, title=title, desc=desc, h1=h1, eyebrow=eyebrow, intro=intro,
+      pains=pains, intake=intake, scenarios=scenarios, safety=safety, faqs=faqs, related=related)
+
+service_page("medical-answering-service","Medical answering service",
+ "Medical Answering Service with AI Booking | BookMyCall AI",
+ "Medical answering service for physician practices: after-hours and overflow answering, appointment booking, refill routing, emergency escalation, English/Spanish. From $9/mo USD, no setup fee.",
+ "Medical answering service that books, not just messages",
+ "For physician practices across the USA",
+ "A medical answering service should do more than take messages. BookMyCall AI answers after-hours and overflow calls in English and Spanish, books appointments into your calendar, routes refill requests to the provider, directs red-flag symptoms to 911 while alerting your practice, and sends transcripts and summaries to your dashboard.",
+ [("Message-taking delays care and loses patients","Callback queues mean worried patients wait and new patients book elsewhere. Booking on the first call closes the loop."),
+  ("Per-minute billing","Long calls cost more with traditional services. BookMyCall AI is flat per answered call, spam and sub-15-second calls excluded."),
+  ("Consistent safety rules","Your escalation protocol applied identically at 3pm and 3am, every call recorded for review.")],
+ ["Specialty, provider, visit type/duration, reason in caller's words","Insurance captured for verification, never promised","Refills routed to provider; red flags to 911 + practice alert"],
+ ["Evening new-patient booking","Weekend refill routing","Spanish caller booked in Spanish"],
+ "Mia never diagnoses or gives medical advice. A BAA is countersigned before patient calls go live; HIPAA compliance is not claimed as live today.",
+ MED_FAQS, ["ai-receptionist-for-doctors","after-hours-answering-service","virtual-receptionist-pricing"])
+
+service_page("dental-answering-service","Dental answering service",
+ "Dental Answering Service with AI Booking | BookMyCall AI",
+ "Dental answering service: after-hours emergency triage, hygiene and exam booking, missed-call text-back, reminders. English/Spanish, from $9/mo USD, no setup fee.",
+ "Dental answering service for nights, weekends and overflow",
+ "For dental practices across the USA",
+ "Dental pain does not keep office hours. BookMyCall AI answers after-hours and overflow calls in English and Spanish, screens pain, swelling and trauma per your rules, books emergency and hygiene appointments, texts back missed calls, and sends reminders that reduce no-shows.",
+ [("Emergency calls lost to voicemail","A patient in pain calls the next dentist. Structured triage and booking keeps them with you."),
+  ("Recall patients drift","Evening booking and text-back convert recall responses into filled hygiene chairs."),
+  ("No-shows","Confirmation plus reminders with easy rescheduling protect the schedule.")],
+ ["New/existing patient, pain/swelling/trauma screening per your rules","Hygiene, exam, emergency and consult visit types","Insurance captured for verification; only approved fees quoted"],
+ ["Sunday toothache booked Monday emergency slot","Recall patient books hygiene by text","New-patient exam after hours"],
+ "Mia follows your emergency rules and never diagnoses. A BAA is countersigned before patient calls go live.",
+ MED_FAQS, ["ai-receptionist-for-dental-practices","missed-call-text-back","ai-appointment-booking"])
+
+service_page("hvac-answering-service","HVAC answering service",
+ "HVAC Answering Service 24/7 with AI Booking | BookMyCall AI",
+ "HVAC answering service that books jobs: no-cool/no-heat emergency escalation, service-area checks, dispatch-ready notes, missed-call text-back. From $9/mo USD, no setup fee.",
+ "HVAC answering service that books the job",
+ "For HVAC contractors across the USA",
+ "When heating or cooling fails, homeowners call until someone answers. BookMyCall AI answers after-hours and overflow calls in English and Spanish, screens for vulnerable occupants, checks your service area, books a dispatch-ready window, and escalates true emergencies to your on-call tech.",
+ [("First answer wins the job","Instant answering beats voicemail and slow callback services."),
+  ("Peak-season overflow","Heat waves and cold snaps: every caller captured with job notes."),
+  ("Unqualified calls","Service-area and job-type screening protects your dispatch board.")],
+ ["Address, service area, equipment, problem, vulnerable occupants","Approved diagnostic fee only if you authorise it","Emergency escalation to on-call tech with full notes"],
+ ["11pm no-cool booked 8-10am","No-heat elderly occupant escalated tonight","Tune-up booked Monday overflow"],
+ "Mia quotes only prices you approve and escalates using your written rules. Every call is recorded and transcribed.",
+ HVAC_FAQS, ["ai-receptionist-for-hvac","after-hours-answering-service","missed-call-text-back"])
+
+service_page("24-7-answering-service","24/7 answering service",
+ "24/7 Answering Service with Booking & Text-Back | BookMyCall AI",
+ "24/7 answering service for doctors, dental and HVAC: instant English/Spanish answering, appointment booking, emergency escalation, missed-call text-back. From $9/mo USD.",
+ "24/7 answering service, without a night shift",
+ "Nights, weekends, holidays and overflow",
+ "BookMyCall AI answers around the clock in English and Spanish, books appointments and jobs, escalates emergencies using your rules, texts back missed calls, and sends confirmations and reminders. Your existing number forwards after-hours or on overflow — your choice.",
+ [("Coverage gaps cost bookings","Evenings and weekends are when competitors win your callers."),
+  ("Staffing a rota is expensive","Flat per-call pricing replaces night-shift and per-minute costs."),
+  ("Consistency","Same intake, same escalation rules, every hour.")],
+ ["Your hours, services, providers/techs and escalation rules","Calendar booking with double-booking prevention","Transcripts, recordings and summaries in dashboard"],
+ ["Holiday clinic coverage","Weekend HVAC emergencies","Overflow during Monday rush"],
+ "Emergency rules are yours. Medical red flags go to 911 with a practice alert; HVAC emergencies escalate to on-call tech.",
+ [("Do I need a new number?","No. Your existing number forwards after-hours or on overflow."),("When does it go live?",HONEST),("How much does it cost?",PRICING),("Can I cancel anytime?","Yes, in the Stripe billing portal, including during the trial.")],
+ ["after-hours-answering-service","ai-receptionist-vs-answering-service","virtual-receptionist-pricing"])
+
+service_page("spanish-answering-service","Spanish answering service",
+ "Spanish Answering Service — Bilingual AI Receptionist | BookMyCall AI",
+ "Bilingual Spanish answering service: English/Spanish AI receptionist for doctors, dental and HVAC, with booking, emergency triage and text-back. From $9/mo USD, no setup fee.",
+ "Spanish answering service, bilingual on every call",
+ "English and Spanish, auto-detected",
+ "Spanish-speaking patients and homeowners should not wait for an interpreter or a bilingual staff member. BookMyCall AI detects language, answers in English or Spanish, books appointments and jobs, sends texts and reminders in the caller's language, and applies the same emergency rules.",
+ [("Language delays lose callers","Instant Spanish answering keeps patients and jobs you would otherwise lose."),
+  ("No bilingual hiring required","Coverage nights and weekends without staffing constraints."),
+  ("Same safety rules","Emergency escalation and intake identical in both languages.")],
+ ["Language auto-detection, booking and reminders in caller language","Specialty/trade intake and escalation rules","Transcripts and summaries for your team"],
+ ["Spanish new-patient booking","Spanish HVAC emergency call","Spanish text-back conversation"],
+ "Mia identifies as your AI receptionist and never gives medical advice. A BAA is countersigned before patient calls go live.",
+ MED_FAQS, ["ai-receptionist-for-doctors","ai-receptionist-for-hvac","24-7-answering-service"])
+
+service_page("ai-receptionist-for-small-business","AI receptionist for small business",
+ "AI Receptionist for Small Business | BookMyCall AI",
+ "AI receptionist for small businesses that book appointments: doctors, dental and HVAC. Answering, booking, text-back, reminders, English/Spanish. From $9/mo USD, no setup fee.",
+ "AI receptionist for small business",
+ "Built for appointment-based small businesses",
+ "Small teams cannot answer every call and serve the customer in front of them. BookMyCall AI is configured for physician practices, dental offices and HVAC companies: answering after-hours and overflow calls in English and Spanish, booking appointments, escalating emergencies, texting back missed calls, and sending reminders and review requests.",
+ [("Missed calls are lost revenue","Callers rarely leave voicemail; they book a competitor."),
+  ("Owner burnout","Stop being the after-hours answering service yourself."),
+  ("Predictable cost","Flat per answered call from $9/mo, no setup fee, cancel anytime.")],
+ ["Services, hours, providers/techs, service area and escalation rules","Calendar booking, confirmations and reminders","Dashboard with recordings, transcripts and summaries"],
+ ["Solo practice weekend coverage","Small HVAC team peak-season overflow","Dental office lunch-hour answering"],
+ "Setup includes configuration and a test call you approve before forwarding goes live.",
+ [("Which businesses fit best?","Physician practices of every specialty, dental offices and HVAC contractors across the USA."),("When does it go live?",HONEST),("How much does it cost?",PRICING),("Do I keep my number?","Yes, your existing number forwards after-hours or on overflow.")],
+ ["virtual-receptionist-pricing","ai-appointment-booking","missed-call-text-back"])
+
+service_page("appointment-reminder-service","Appointment reminder service",
+ "Appointment Reminder Service by Text & Phone | BookMyCall AI",
+ "Appointment reminders that reduce no-shows: confirmation, 24-hour and 2-hour reminders, easy rescheduling by text or phone for clinics, dental and HVAC. From $9/mo USD.",
+ "Appointment reminder service with easy rescheduling",
+ "Confirm, remind, reschedule — automatically",
+ "Reminders only work if rescheduling is easy. BookMyCall AI confirms bookings, sends 24-hour and 2-hour reminders, and lets patients and customers reschedule or cancel by text or phone, so freed slots can be refilled instead of wasted.",
+ [("No-shows waste capacity","Timely reminders plus one-step rescheduling cut empty slots."),
+  ("Staff phone time","Routine confirmations handled without front-desk calls."),
+  ("Language access","Reminders in English or Spanish, matching the caller.")],
+ ["Confirmation at booking, 24h and 2h reminders","Two-way text reschedule/cancel","Dashboard visibility of responses"],
+ ["Hygiene patient reschedules by text","HVAC window confirmed by SMS","Clinic follow-up confirmed in Spanish"],
+ "Message templates and timing are approved by you during setup, with opt-out handling included.",
+ [("When are reminders sent?","Confirmation at booking, then 24 hours and 2 hours before, adjustable in setup."),("When does it go live?",HONEST),("How much does it cost?",PRICING)],
+ ["ai-appointment-booking","missed-call-text-back","ai-receptionist-for-dental-practices"])
+
+
 ARTICLES = []
 def A(**kw): ARTICLES.append(kw)
 
@@ -376,6 +540,39 @@ A(slug="choosing-ai-receptionist-checklist", title="Choosing an AI Receptionist:
  ("Healthcare readiness","BAA before patient calls, subprocessors, retention and deletion. Treat 'HIPAA compliant' claims without a BAA as a red flag."),
  ("Test like a customer","Call the demo as a Spanish-speaking new patient, an angry caller, and an emergency. Judge the worst case, not the best.")],
  related=["virtual-receptionist-pricing","ai-receptionist-vs-answering-service"])
+
+A(slug="ai-receptionist-cost-small-practice", title="How Much Does an AI Receptionist Cost a Small Practice?",
+ desc="AI receptionist pricing for small medical, dental and HVAC businesses: per-call vs per-minute maths, what counts as a billable call, setup fees and trial terms to check.",
+ intro="Headline prices mislead unless you model your own call volume. Here is the maths that matters for a small practice or contractor.",
+ sections=[("Start with your missed-call count","Count after-hours and overflow calls for two weeks. That is the volume an AI receptionist would actually answer, not your total phone volume."),
+ ("Per-call vs per-minute","Per-minute services charge more for long, anxious calls. Per-call pricing is flat: BookMyCall AI is $9/mo for 25 answered calls to $349/mo for 1,100, spam and sub-15-second calls excluded, no setup fee."),
+ ("Compare cost per booked appointment","A cheap message-taking service that books nothing can cost more than a slightly pricier service that books, texts back missed calls and sends reminders."),
+ ("Check trial and cancellation","Look for $0 due today, clear first-charge date, and self-serve cancellation. BookMyCall AI offers a 14-day card-first trial with cancel in the Stripe portal.")],
+ related=["virtual-receptionist-pricing","ai-receptionist-vs-answering-service"])
+
+A(slug="spanish-speaking-patients-phone-access", title="Phone Access for Spanish-Speaking Patients and Customers",
+ desc="Why bilingual English/Spanish phone answering matters for clinics, dental and HVAC businesses, and how to provide it without bilingual night staffing.",
+ intro="If a Spanish-speaking caller cannot book, they do not wait — they call the next practice or contractor. Phone language access is both equity and revenue.",
+ sections=[("The access gap","Interpreter lines and callback promises add friction at the exact moment of need, especially after hours."),
+ ("Bilingual answering by design","An AI receptionist can detect language, book in Spanish, and send confirmations and reminders in Spanish, applying identical emergency rules."),
+ ("What to test","Call any vendor demo in Spanish as a new patient and as an emergency. Judge intake accuracy and escalation, not just accent.")],
+ related=["spanish-answering-service","ai-receptionist-for-doctors"])
+
+A(slug="reduce-no-shows-reminders-rescheduling", title="Reducing No-Shows: Reminders Plus Easy Rescheduling",
+ desc="Appointment no-shows fall when reminders make rescheduling effortless. Timing, channels and wording that protect clinic, dental and HVAC schedules.",
+ intro="A reminder that only informs still leaves the patient to phone during office hours to move the appointment. Many simply do not show.",
+ sections=[("Timing that works","Confirm at booking, remind 24 hours before for planning, and 2 hours before for day-of changes."),
+ ("One-step rescheduling","Two-way text reschedule/cancel converts silent no-shows into refillable slots."),
+ ("Language and channel","Text in the patient's language, with phone option for those who prefer voice.")],
+ related=["appointment-reminder-service","ai-appointment-booking"])
+
+A(slug="overflow-calls-front-desk", title="Overflow Calls: The Hidden Leak in Busy Practices",
+ desc="Overflow calls during check-in rush and Monday mornings quietly lose patients and jobs. How overflow forwarding works without replacing your front desk.",
+ intro="You do not need to replace your front desk to stop losing calls. Overflow answering forwards only when your team cannot pick up.",
+ sections=[("When overflow happens","Check-in rush, lunch, Monday morning and peak season create predictable spikes your staffing cannot absorb."),
+ ("Forwarding, not replacement","Your number forwards on busy/no-answer to the AI receptionist, which books, routes and escalates using your rules."),
+ ("Measure the leak","Compare abandoned-call reports before and after. Recovered bookings are the metric that matters.")],
+ related=["24-7-answering-service","missed-call-text-back"])
 
 def cta_block():
     return f"""<section class="section seo-cta"><h2>Try it on your next missed call</h2>
@@ -502,6 +699,7 @@ Sitemap: {BASE}/sitemap.xml
       f"- [Compliance & BAA]({BASE}/compliance)", f"- [Insights]({BASE}/insights)","","## By specialty / use case"]
     lines += [f"- [{p['crumb']}]({BASE}/{p['slug']})" for p in LANDINGS]
     lines += ["","## Articles"] + [f"- [{a['title']}]({BASE}/insights/{a['slug']})" for a in ARTICLES]
+    lines += ["","## Parent company","- [PulseCrafts Global](https://pulsecrafts.com)"]
     open(os.path.join(ROOT,"llms.txt"),"w").write("\n".join(lines)+"\n")
     # RSS
     items = "".join(f"<item><title>{esc(a['title'])}</title><link>{BASE}/insights/{a['slug']}</link>"
