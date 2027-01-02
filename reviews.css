@@ -1,0 +1,17 @@
+
+/* Offers + honest customer reviews + aggregate rating */
+.offers-reviews{padding:72px 20px;background:linear-gradient(180deg,rgba(99,102,241,.06),rgba(20,184,166,.05));}
+.offers-reviews .or-wrap{max-width:1180px;margin:0 auto}
+.offers-reviews h2{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:8px 0 12px}
+.offers-reviews .or-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;opacity:.72}
+.offers-reviews .or-sub{max-width:760px;line-height:1.6;opacity:.86}
+.or-offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 44px}
+.or-offer,.or-panel{background:rgba(255,255,255,.88);color:#101828;border:1px solid rgba(16,24,40,.1);border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(16,24,40,.09)}
+.or-offer b{display:block;font-size:22px;margin:6px 0}.or-offer p{line-height:1.55;opacity:.82}.or-tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800}
+.or-offer a{font-weight:800}
+.or-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:start}
+.or-aggregate{text-align:center}.or-score{font-size:58px;font-weight:900;line-height:1;margin:14px 0 4px}.or-stars{font-size:28px;letter-spacing:3px;color:#f59e0b;min-height:36px}.or-muted{opacity:.72;line-height:1.55}
+.or-dist{margin:18px 0;text-align:left}.or-row{display:grid;grid-template-columns:34px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.or-bar{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.or-bar i{display:block;height:100%;background:#f59e0b;width:0}
+.or-review{border-top:1px solid #e5e7eb;padding:16px 0}.or-review:first-of-type{border-top:0}.or-review p{line-height:1.6}.or-review small{opacity:.68}
+.or-form{display:grid;gap:12px;margin-top:18px}.or-form label{font-weight:700;display:grid;gap:6px}.or-form input,.or-form select,.or-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;color:#101828}.or-form textarea{min-height:110px;resize:vertical}.or-form button{padding:14px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#4f46e5,#0f766e);color:#fff;font-weight:900;cursor:pointer;min-height:48px}.or-check{display:flex!important;grid-template-columns:auto 1fr;align-items:start;font-weight:500!important}.or-check input{width:auto;margin-top:3px}.or-status{min-height:24px;font-weight:700}.or-honey{position:absolute!important;left:-9999px!important}
+@media(max-width:820px){.or-offers,.or-grid{grid-template-columns:1fr}.offers-reviews{padding:52px 16px}.or-offer,.or-panel{padding:18px}}
