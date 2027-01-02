@@ -1,12 +1,12 @@
 /* BookMyCall AI PWA service worker — app-shell cache only.
    Never cache API responses, auth, or call/patient data. */
-const CACHE = "bookmycall-shell-v14";
+const CACHE = "bookmycall-shell-v16-app-download";
 const SHELL = [
   "/", "/index.html", "/dashboard.html", "/agent.html", "/billing.html",
   "/settings.html", "/login.html", "/signup.html", "/onboarding.html",
-  "/compliance.html", "/privacy.html", "/terms.html", "/success.html",
-  "/styles.css", "/app.css", "/app.js", "/script.js", "/pwa.js", "/premium.js",
-  "/ux.css", "/ux.js", "/conversion.css", "/conversion.js", "/logo.svg", "/manifest.webmanifest", "/track.js", "/calendar-ui.js"
+  "/download.html","/compliance.html", "/privacy.html", "/terms.html", "/success.html",
+  "/styles.css","/mobile.css", "/app.css", "/app.js", "/script.js", "/pwa.js", "/premium.js",
+  "/ux.css", "/ux.js", "/conversion.css", "/conversion.js", "/logo.svg","/icon-192.png","/icon-512.png","/manifest.webmanifest", "/track.js", "/calendar-ui.js"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

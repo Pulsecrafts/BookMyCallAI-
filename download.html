@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download BookMyCall AI Mobile App — Android APK &amp; iPhone</title>
+<meta name="description" content="Download the BookMyCall AI mobile app: Android APK direct download, plus installable web app for iPhone and Android. Calls, bookings, texts, reminders and reviews on your home screen.">
+<link rel="canonical" href="https://bookmycall.pulsecrafts.com/download">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Download BookMyCall AI Mobile App"><meta property="og:description" content="Android APK + installable web app for iPhone & Android. Never miss a booking."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycall.pulsecrafts.com/download"><meta property="og:image" content="https://bookmycall.pulsecrafts.com/icon-512.png">
+<meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="/mobile.css"><link rel="stylesheet" href="p0.css">
+<style>.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px 0}.dl-card{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;background:rgba(255,255,255,.04)}.dl-card h2{margin:.2em 0}.dl-card ol,.dl-card ul{padding-left:1.2em;line-height:1.7}.dl-meta{opacity:.85;font-size:.92em;word-break:break-all}.dl-hero{text-align:center;padding:44px 16px 8px}.dl-hero img{width:96px;height:96px;border-radius:22px}</style>
+</head><body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="BookMyCall AI home"><img src="logo.svg" alt="BookMyCall AI logo" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/#demo">Live demo</a><a href="/#pricing">Pricing</a><a href="/download">Download app</a><a href="login.html">Log in</a></nav>
+  <a class="btn btn-primary header-cta" href="signup.html?plan=starter">Start 14-day trial</a>
+</header>
+<main>
+<section class="dl-hero">
+  <img src="icon-512.png" alt="BookMyCall AI app icon">
+  <h1>BookMyCall AI <span class="grad-text">mobile app</span></h1>
+  <p class="lead">Calls, bookings, missed-call texts, reminders and reviews — on your home screen, opening straight to your dashboard.</p>
+  <p><strong>14-day free trial starts after card checkout</strong> via Stripe · $0 due today · no setup fee · cancel anytime.</p>
+</section>
+<section class="dl-grid" aria-label="Download options">
+  <article class="dl-card">
+    <h2>🤖 Android APK</h2>
+    <p>Direct download for Android phones. Same BookMyCall AI app, full-screen.</p>
+    <p><a class="btn btn-primary btn-lg btn-block" href="/downloads/BookMyCallAI.apk" download>⬇ Download Android APK</a></p>
+    <p class="dl-meta" id="apkMeta">Version 1.0.0 · 17 KB · Android 6.0+ · SHA-256 4cd30bf7dd68ec4aaa176566841573b952f768ea2aa7214767f8a9eebbaa1da6</p>
+    <ol>
+      <li>Tap download, then open <strong>BookMyCallAI.apk</strong>.</li>
+      <li>If Android asks, allow <em>Install unknown apps</em> for your browser — this direct APK is not on Google Play yet.</li>
+      <li>Tap Install, open BookMyCall AI, and log in or start your trial.</li>
+    </ol>
+  </article>
+  <article class="dl-card">
+    <h2>📱 Install web app</h2>
+    <p>Recommended for iPhone, and works on Android too — no app store, auto-updates, tiny size.</p>
+    <p><button class="btn btn-primary btn-lg btn-block" id="installBtn" type="button">Install BookMyCall AI app</button></p>
+    <p class="dl-meta" id="installStatus" role="status"></p>
+    <ul>
+      <li><strong>iPhone (Safari):</strong> tap Share → <em>Add to Home Screen</em> → Add.</li>
+      <li><strong>Android (Chrome):</strong> tap Install above, or menu ⋮ → <em>Install app</em>.</li>
+      <li>Opens full-screen like a native app and works offline for the app shell.</li>
+    </ul>
+  </article>
+  <article class="dl-card">
+    <h2>✨ In the app</h2>
+    <ul>
+      <li>Dashboard: calls, bookings &amp; revenue captured</li>
+      <li>Mia agent settings, hours &amp; emergency rules</li>
+      <li>Calendar, reminders &amp; review requests</li>
+      <li>Billing &amp; plan via secure Stripe portal</li>
+      <li>English + Spanish, human handoff anytime</li>
+    </ul>
+    <p><a class="btn btn-ghost btn-lg btn-block" href="signup.html?plan=starter">Start 14-day free trial — $0 today →</a></p>
+    <p class="dl-meta">Trial starts only after card checkout. Real phone voice number is activated during setup after a test call you approve.</p>
+  </article>
+</section>
+</main>
+<footer class="site-footer"><img src="logo.svg" alt="" class="footer-logo"><p><strong>BookMyCall AI</strong> · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="compliance.html">Compliance &amp; BAA</a></p><p class="parent-disclosure">BookMyCall AI is a product of <a href="https://pulsecrafts.com">PulseCrafts LLC</a>, its parent company.</p></footer>
+<div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="/downloads/BookMyCallAI.apk" download>⬇ Android APK</a><a class="btn btn-primary" href="signup.html?plan=starter">14-day trial · $0 today</a></div>
+<script src="pwa.js"></script><script src="track.js" defer></script>
+<script>
+document.getElementById("installBtn").addEventListener("click", async () => {
+  const st = document.getElementById("installStatus");
+  const r = window.bmcPromptInstall ? await window.bmcPromptInstall() : "unavailable";
+  st.textContent = r === "accepted" ? "✅ Installing — check your home screen."
+    : r === "installed" ? "✅ Already installed — open BookMyCall AI from your home screen."
+    : /iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? "On iPhone: tap Share in Safari, then “Add to Home Screen”."
+      : "Install prompt not available in this browser yet — use Chrome menu ⋮ → Install app, or download the Android APK.";
+});
+</script>
+</body></html>

@@ -231,7 +231,7 @@ function setOutcome(o) {
     });
   outcomeCard.appendChild(dl);
   const cta=document.createElement("p");
-  cta.innerHTML='<a class="btn btn-primary btn-block" href="signup.html?mode=free&plan=starter">Start 25-call free trial — no card →</a><span class="fineprint">No card to start · no setup fee · card only at setup/go-live · test call before go-live</span>';
+  cta.innerHTML='<a class="btn btn-primary btn-block" href="signup.html?plan=starter">Start 14-day free trial — $0 today →</a><span class="fineprint">Card checkout via Stripe to start trial · $0 today · no setup fee · cancel anytime · test call before go-live</span>';
   outcomeCard.appendChild(cta);
   if(window.bmcTrack)bmcTrack("demo_completed",{});
 }

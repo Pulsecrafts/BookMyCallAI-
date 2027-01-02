@@ -7,7 +7,7 @@
   }
   const standalone = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
-  if (standalone || sessionStorage.getItem("bmc_install_dismissed")) return;
+  const dismissed = sessionStorage.getItem("bmc_install_dismissed");
 
   let deferred = null;
   function showInstall(label, onClick) {
@@ -28,7 +28,7 @@
   }
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault(); deferred = e;
-    showInstall("Install app", async () => {
+    if (!standalone && !dismissed) showInstall("Install app", async () => {
       if (!deferred) return;
       deferred.prompt();
       const choice = await deferred.userChoice.catch(() => null);
@@ -37,13 +37,22 @@
       const bar = document.getElementById("bmcInstall"); if (bar) bar.remove();
     });
   });
+  window.bmcPromptInstall = async () => {
+    if (standalone) return "installed";
+    if (!deferred) return "unavailable";
+    deferred.prompt();
+    const choice = await deferred.userChoice.catch(() => null);
+    if (window.bmcTrack) bmcTrack("pwa_install", { outcome: choice && choice.outcome, source: "download_page" });
+    deferred = null;
+    return choice && choice.outcome === "accepted" ? "accepted" : "dismissed";
+  };
   window.addEventListener("appinstalled", () => {
     if (window.bmcTrack) bmcTrack("pwa_installed");
     const bar = document.getElementById("bmcInstall"); if (bar) bar.remove();
   });
   // iOS Safari has no beforeinstallprompt — show Add to Home Screen guidance.
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (isIOS) {
+  if (isIOS && !standalone && !dismissed) {
     window.addEventListener("load", () => setTimeout(() =>
       showInstall("How to install", () =>
         alert("In Safari: tap Share, then “Add to Home Screen”. BookMyCall AI will open like an app — no App Store needed.")), 1200));

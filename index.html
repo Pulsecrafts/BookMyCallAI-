@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BookMyCall AI — AI Receptionist for Doctors, Clinics &amp; HVAC</title>
-<meta name="description" content="AI receptionist for physician practices of every specialty, dental, and HVAC: English/Spanish answering, booking, emergency triage, text-back, reminders and reviews, configured during setup after signup. Plans from $9/mo USD (25 calls) to $349/mo USD (1,100 calls), no setup fee. No-card free demo and 25-call trial, $0 due today. A product of PulseCrafts LLC.">
+<meta name="description" content="AI receptionist for physician practices of every specialty, dental, and HVAC: English/Spanish answering, booking, emergency triage, text-back, reminders and reviews, configured during setup after signup. Plans from $9/mo USD (25 calls) to $349/mo USD (1,100 calls), no setup fee. 14-day free trial after card checkout via Stripe, $0 due today. Downloadable Android app and installable web app. A product of PulseCrafts LLC.">
 <link rel="canonical" href="https://bookmycall.pulsecrafts.com/">
 <link rel="alternate" hreflang="en-US" href="https://bookmycall.pulsecrafts.com/"><link rel="alternate" hreflang="x-default" href="https://bookmycall.pulsecrafts.com/">
 <meta name="robots" content="index,follow">
@@ -33,6 +33,7 @@
     <a href="/insights">Insights</a>
     <a href="#pricing">Pricing</a>
     <a href="/compliance">Compliance</a>
+    <a href="/download">Download app</a>
     <a href="login.html">Log in</a>
   </nav>
   <a class="btn btn-primary header-cta" href="#demo" data-call-mia>📞 Call Mia now</a>
@@ -56,9 +57,10 @@
 
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg btn-call" href="#demo" data-call-mia>📞 Call Mia now — free demo</a>
-        <a class="btn btn-ghost btn-lg" href="signup.html?mode=free&amp;plan=starter">Start 25-call free trial — no card →</a>
+        <a class="btn btn-ghost btn-lg" href="signup.html?plan=starter">Start 14-day free trial — $0 today →</a>
       </div>
-      <p class="cta-micro"><strong>No card to try.</strong> Demo runs in your browser now; your real phone voice number is activated during setup after a test call you approve. *Published pricing checked Dec 2026, see comparison below</p>
+      <p class="cta-micro"><a href="/download"><strong>📱 Download the BookMyCall AI mobile app</strong></a> — Android APK + installable web app for iPhone &amp; Android.</p>
+      <p class="cta-micro"><strong>Free browser demo, no signup.</strong> Trial starts after card checkout ($0 today). Demo runs in your browser now; your real phone voice number is activated during setup after a test call you approve. *Published pricing checked Dec 2026, see comparison below</p>
       <div class="p0-disclosure"><span>🤖 <b>AI disclosure:</b> Mia introduces herself as an AI receptionist on every call.</span><span>🙋 <b>Human handoff:</b> caller can say “human” anytime — Mia transfers or creates a callback with full context.</span></div>
       <ul class="hero-points">
         <li>✓ Designed to answer fast, 24/7, after setup</li>
@@ -182,17 +184,17 @@
     <h2>Founding-pilot setup timeline</h2>
     <p class="section-sub">Honest sequencing: checkout reserves your pilot slot and trial. Live calling, SMS and calendar sync are activated during setup — never promised as instant at payment.</p>
     <div class="steps">
-      <article class="step"><span class="step-num">Day 0</span><h3>Free demo — no card</h3><p>Call Mia in your browser and start a 25-call free trial with no card. Card is only needed when you choose a plan at setup/go-live; $0 is due today and there is no setup fee.</p></article>
+      <article class="step"><span class="step-num">Day 0</span><h3>Free demo, then card-first trial</h3><p>Call Mia in your browser free. Your 14-day trial starts after secure Stripe card checkout; $0 is due today, no charge during trial, and there is no setup fee.</p></article>
       <article class="step"><span class="step-num">Day 1</span><h3>Setup call</h3><p>We collect services, approved prices, hours, service area, emergency rules and on-call contacts. Healthcare practices: BAA discussion before any patient call.</p></article>
       <article class="step"><span class="step-num">Days 2–3</span><h3>Configure &amp; test</h3><p>Your Mia agent, number/forwarding, summaries and booking flow are configured. You approve a test call before customers reach it.</p></article>
       <article class="step"><span class="step-num">Go-live</span><h3>Forwarding on</h3><p>After-hours/overflow forwarding switches on. Cancel in the Stripe portal anytime; export calls/data (CSV + JSON) before you go.</p></article>
     </div>
-    <div class="transparency-card"><h3>What is live today vs. activated in setup</h3><p><strong>Today:</strong> browser voice demo, no-card 25-call trial signup, Stripe checkout when you choose a plan, billing portal, onboarding and dashboard workspace. <strong>During founding setup:</strong> voice number/forwarding, live answering, SMS text-back/reminders/reviews and calendar workflow. <strong>Roadmap:</strong> native Housecall Pro, Jobber, Open Dental and Outlook integrations — labelled roadmap everywhere until shipped.</p></div>
+    <div class="transparency-card"><h3>What is live today vs. activated in setup</h3><p><strong>Today:</strong> browser voice demo, Stripe card checkout to start your 14-day trial, billing portal, onboarding and dashboard workspace. <strong>During founding setup:</strong> voice number/forwarding, live answering, SMS text-back/reminders/reviews and calendar workflow. <strong>Roadmap:</strong> native Housecall Pro, Jobber, Open Dental and Outlook integrations — labelled roadmap everywhere until shipped.</p></div>
   </section>
 
   <!-- DEMO SIMULATOR -->
   <section class="section section-alt" id="demo">
-    <h2>📞 Call Mia now — free demo, no card</h2>
+    <h2>📞 Call Mia now — free browser demo</h2>
     <div class="call-mia-bar"><p><strong>Hear Mia book, triage and hand off to a human.</strong><small>Browser voice demo — real phone voice number is activated during setup, not promised instant. Mia discloses she is AI at the start of every call.</small></p><button type="button" class="btn btn-lg btn-call" data-call-mia>📞 Call Mia now</button><button type="button" class="btn btn-lg btn-human" id="micBtn">🎙️ Talk to Mia</button><button type="button" class="btn btn-lg btn-human" id="humanBtn">🙋 Talk to a human</button></div>
     <p class="fineprint" id="voiceStatus" role="status" aria-live="polite">Tap “Call Mia now” for voice, tap a scenario, or type as the caller. Say “human” anytime to test warm handoff.</p>
     <p class="section-sub"><strong>Step 1:</strong> pick your specialty. <strong>Step 2:</strong> tap a scenario below, or type like a patient/customer would — e.g. “I need an appointment tomorrow”. <strong>Step 3:</strong> try the booking form under the chat. This simulator shows how Mia handles real calls. <span id="demoTradeNote">Showing HVAC flow — pick any specialty below.</span></p>
@@ -322,7 +324,7 @@
   <!-- PRICING -->
   <section class="section section-alt" id="pricing">
     <h2>Pricing — by the call, not the minute (USD)</h2>
-    <p class="section-sub">All prices in <strong>US dollars (USD)</strong>. Start at <strong>$9/month USD</strong>. <strong>No setup fee on any plan</strong> — done-for-you setup (setup call, agent configuration, test call) is included free, and <strong>$0 is due today</strong>. <strong>25-call free trial — no card</strong> to start; card only when you choose a plan at setup/go-live, cancel anytime. Annual billing = <strong>2 months free</strong>. Spam and sub-15-second calls never count.</p>
+    <p class="section-sub">All prices in <strong>US dollars (USD)</strong>. Start at <strong>$9/month USD</strong>. <strong>No setup fee on any plan</strong> — done-for-you setup (setup call, agent configuration, test call) is included free, and <strong>$0 is due today</strong>. <strong>14-day free trial starts after card checkout</strong> via Stripe; $0 today, cancel anytime before trial ends. Annual billing = <strong>2 months free</strong>. Spam and sub-15-second calls never count.</p>
     <div class="billing-toggle" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="monthly">Monthly</button>
       <button type="button" data-billing="annual">Annual — 2 months free</button>
@@ -334,35 +336,35 @@
         <p class="price">$9<span>/mo</span></p>
         <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $9/mo after trial" data-annual="No setup fee · $0 due today · $90/yr after trial (2 months free)">No setup fee · $0 due today · $9/mo after trial</p><p class="per-call">$0.36 per answered call · long calls cost the same</p>
         <ul><li><strong>25 answered calls/mo</strong> (then $0.60/call)</li><li>After-hours + overflow answering</li><li>English + Spanish, auto-detected</li><li>Emergency triage + escalation</li><li>Missed-call text-back</li><li>Dashboard, transcripts & recordings</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
-        <a class="btn btn-ghost" href="signup.html?mode=free&amp;plan=starter" data-plan="Starter $9/mo — 25 calls">Start free — no card</a>
+        <a class="btn btn-ghost" href="signup.html?plan=starter" data-plan="Starter $9/mo — 25 calls">Start 14-day trial — $0 today</a>
       </article>
       <article class="price-card">
         <h3>Growth</h3>
         <p class="price">$49<span>/mo</span></p>
         <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $49/mo after trial" data-annual="No setup fee · $0 due today · $490/yr after trial (2 months free)">No setup fee · $0 due today · $49/mo after trial</p><p class="per-call">$0.49 per answered call · long calls cost the same</p>
         <ul><li><strong>100 answered calls/mo</strong> (then $0.60/call)</li><li>Everything in Starter</li><li>Appointment reminders (24h + 2h)</li><li>Google review engine</li><li>Two-way SMS</li><li>Mobile app (PWA) + data export</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
-        <a class="btn btn-ghost" href="signup.html?mode=free&amp;plan=growth" data-plan="Growth $49/mo — 100 calls">Start free — no card</a>
+        <a class="btn btn-ghost" href="signup.html?plan=growth" data-plan="Growth $49/mo — 100 calls">Start 14-day trial — $0 today</a>
       </article>
       <article class="price-card price-featured">
         <p class="badge badge-green price-badge">Most popular</p><h3>Core</h3>
         <p class="price">$149<span>/mo</span></p>
         <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $149/mo after trial" data-annual="No setup fee · $0 due today · $1,490/yr after trial (2 months free)">No setup fee · $0 due today · $149/mo after trial</p><p class="per-call">$0.50 per answered call · long calls cost the same</p>
         <ul><li><strong>300 answered calls/mo</strong> (then $0.75/call)</li><li>After-hours + overflow, 24/7</li><li>English + Spanish, auto-detected</li><li>Emergency triage + on-call escalation</li><li>Missed-call text-back + two-way SMS</li><li>Reminders + Google review engine</li><li>Mobile app, transcripts & recordings</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
-        <a class="btn btn-primary" href="signup.html?mode=free&amp;plan=core" data-plan="Core $149/mo — 300 calls">Start free — no card</a>
+        <a class="btn btn-primary" href="signup.html?plan=core" data-plan="Core $149/mo — 300 calls">Start 14-day trial — $0 today</a>
       </article>
       <article class="price-card">
         <h3>Pro</h3>
         <p class="price">$249<span>/mo</span></p>
         <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $249/mo after trial" data-annual="No setup fee · $0 due today · $2,490/yr after trial (2 months free)">No setup fee · $0 due today · $249/mo after trial</p><p class="per-call">$0.36 per answered call · long calls cost the same</p>
         <ul><li><strong>700 answered calls/mo</strong> (then $0.50/call)</li><li>Everything in Core</li><li>24/7 every-call answering</li><li>Multi-location / multi-line routing</li><li>Waterfall escalation</li><li>Custom voice & scripts</li><li>Weekly call insights report</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
-        <a class="btn btn-ghost" href="signup.html?mode=free&amp;plan=pro" data-plan="Pro $249/mo — 700 calls">Start free — no card</a>
+        <a class="btn btn-ghost" href="signup.html?plan=pro" data-plan="Pro $249/mo — 700 calls">Start 14-day trial — $0 today</a>
       </article>
       <article class="price-card">
         <h3>Scale</h3>
         <p class="price">$349<span>/mo</span></p>
         <p class="setup" data-setup data-monthly="No setup fee · $0 due today · $349/mo after trial" data-annual="No setup fee · $0 due today · $3,490/yr after trial (2 months free)">No setup fee · $0 due today · $349/mo after trial</p><p class="per-call">$0.32 per answered call · long calls cost the same</p>
         <ul><li><strong>1,100 answered calls/mo</strong> (then $0.45/call)</li><li>Everything in Pro</li><li>Highest call volume, lowest overage</li><li>Priority tuning & support</li><li>BAA priority for healthcare</li><li>Multi-location routing + insights</li><li>Done-for-you setup included free</li><li>In-app cancel + full data export</li></ul>
-        <a class="btn btn-ghost" href="signup.html?mode=free&amp;plan=scale" data-plan="Scale $349/mo — 1,100 calls">Start free — no card</a>
+        <a class="btn btn-ghost" href="signup.html?plan=scale" data-plan="Scale $349/mo — 1,100 calls">Start 14-day trial — $0 today</a>
       </article>
     </div>
     <p class="parent-disclosure center">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Payments are processed by Stripe for PulseCrafts LLC.</p><p class="fineprint center">Founding pilot: live voice/SMS are activated during setup after signup and a test call you approve. No long-term contract. Cancel in-app anytime; export all your data before you go. Spam and sub-15-second calls don't count toward your allowance. Final quote confirmed after your free demo — prices quoted to your customers are always set by you, never invented by the AI.</p>
@@ -388,7 +390,7 @@
         <h2>Get a free demo for your practice</h2>
         <p>Tell us about your business and we'll set up a demo receptionist with your services and hours — then you call it and hear it yourself before paying anything.</p>
         <ul class="hero-points">
-          <li>✓ 25-call free trial — no card to start; card only at setup/go-live if you continue</li>
+          <li>✓ 14-day free trial after card checkout — $0 today, cancel anytime</li>
           <li>✓ Founding-pilot setup in days after signup, test call before go-live</li>
           <li>✓ Keep your existing phone number</li>
         </ul>
@@ -461,7 +463,7 @@
       <tr><td>Published pricing</td><td class="us"><strong>Starter $9/mo · 25 calls</strong><br>Growth $49 · 100 · Core $149 · 300<br>Pro $249 · 700 · Scale $349 · 1,100</td><td>$79 / $129 / $299 mo for 100 / 500 / 2,000 unique customers</td><td>$50 / 25 calls · $150 / 75 · $500 / 300</td><td>$49 / 250 min · $149 / 1,000 min · $299 / 2,000 min</td><td>$24.95 / 30 calls · $159.95 / 300 · $299 / 600</td><td>$99/mo ($79 annual) · 200 voice min</td></tr>
       <tr><td>Cost at ~300 calls/mo</td><td class="us"><strong>$149</strong></td><td>$129 (Growth, 500 unique customers — cheaper at this volume)</td><td>$500</td><td>~$149–$299 (by minutes)</td><td>$159.95 ($128 annual)</td><td>$99 + overage credits past 200 min</td></tr>
       <tr><td>Billing unit</td><td class="us">Per answered call — long calls cost the same</td><td>Per unique customer</td><td>Per call</td><td>Per minute</td><td>Per call</td><td>Minutes + credits</td></tr>
-      <tr><td>Free trial</td><td class="us"><span class="yes">25 calls free, no card; founding setup after signup</span></td><td>Demo agent</td><td>30-day money-back (per reviews)</td><td>7 days</td><td><span class="yes">14 days</span></td><td>7 days</td></tr>
+      <tr><td>Free trial</td><td class="us"><span class="yes">14 days free after card checkout; founding setup after signup</span></td><td>Demo agent</td><td>30-day money-back (per reviews)</td><td>7 days</td><td><span class="yes">14 days</span></td><td>7 days</td></tr>
       <tr><td>Setup fee</td><td class="us"><strong>None — $0</strong> (done-for-you setup included free)</td><td>None published</td><td>Onboarding on higher tiers</td><td>None published</td><td>None published</td><td>None published</td></tr>
       <tr><td>English + Spanish</td><td class="us"><span class="yes">✓ Included, auto-detect</span></td><td>Check plan</td><td>Check plan</td><td><span class="yes">✓</span></td><td>Check plan</td><td>Check plan</td></tr>
       <tr><td>Emergency triage + on-call escalation</td><td class="us"><span class="yes">✓ Specialty rules (doctors/dental/HVAC)</span></td><td>Transfers</td><td>Live escalation</td><td>Warm/live transfers (Scale+)</td><td>Transfers</td><td>Transfers</td></tr>
@@ -483,7 +485,7 @@
  <div class="or-wrap">
   <p class="or-eyebrow">Current offers</p><h2 id="offersReviewsTitle">Offers, customer reviews &amp; aggregate rating</h2>
   <p class="or-sub">Real current offers only. Reviews below are published only after moderation, and the aggregate rating is calculated from approved customer reviews — never invented.</p>
-  <div class="or-offers" aria-label="Current offers"><article class="or-offer" data-offer><span class="or-tag">No-card trial</span><b>25 calls free · $0 due today</b><p>Start with a 25-call free trial, no card. Card only when you choose a plan at setup/go-live.</p><a href="/signup?mode=free&amp;plan=starter">Start free — no card →</a></article><article class="or-offer" data-offer><span class="or-tag">No setup fee</span><b>Done-for-you setup included</b><p>No setup fee on any plan, from $9/mo USD.</p><a href="/signup">Start $0 trial →</a></article><article class="or-offer" data-offer><span class="or-tag">Annual offer</span><b>2 months free</b><p>Pay annually and get 12 months for the price of 10.</p><a href="/signup">Start $0 trial →</a></article></div>
+  <div class="or-offers" aria-label="Current offers"><article class="or-offer" data-offer><span class="or-tag">14-day trial</span><b>$0 due today</b><p>Trial starts after secure Stripe card checkout. No charge during trial; cancel anytime.</p><a href="/signup?plan=starter">Start 14-day trial →</a></article><article class="or-offer" data-offer><span class="or-tag">No setup fee</span><b>Done-for-you setup included</b><p>No setup fee on any plan, from $9/mo USD.</p><a href="/signup">Start $0 trial →</a></article><article class="or-offer" data-offer><span class="or-tag">Annual offer</span><b>2 months free</b><p>Pay annually and get 12 months for the price of 10.</p><a href="/signup">Start $0 trial →</a></article></div>
   <div class="or-grid">
    <div class="or-panel or-aggregate" aria-label="Aggregate rating">
     <p class="or-eyebrow">Aggregate rating</p><div class="or-score"><span data-agg-score>—</span><small style="font-size:22px">/5</small></div>
@@ -520,7 +522,7 @@
       <details><summary>What about missed calls, reminders, and reviews?</summary><p>Missed calls get an instant text-back and two-way SMS continues the conversation. Booked customers get confirmation plus 24-hour and 2-hour reminders, and after a completed job a neutral Google review request is sent automatically.</p></details>
       <details><summary>Do you sign a BAA for physician and dental practices?</summary><p>Yes — a BAA is available on request and countersigned before any patient call goes live. We do not claim HIPAA compliance is live today; founding setup includes the BAA and subprocessor review. See <a href="/compliance">Compliance &amp; BAA</a> for recording consent, SMS opt-out, and data handling.</p></details>
       <details><summary>Which integrations are live today?</summary><p>Google Calendar: connect it in onboarding or Agent settings and Mia checks availability and books directly into your calendar with caller details (double-booking prevented). A Cal.com/Calendly booking link also works today. Housecall Pro, Jobber, Open Dental and Outlook Calendar are roadmap and labelled as such.</p></details>
-      <details><summary>How do trial, setup, and cancellation work?</summary><p>No card is required for the 25-call free trial. A card (collected securely by Stripe) is only needed when you choose a plan at setup/go-live. There is no setup fee on any plan — done-for-you setup (setup call, agent configuration, test call) is included free — and $0 is due today on monthly or annual billing. Annual billing is 2 months free. Cancel anytime before the trial ends — in the Stripe billing portal, no retention call — and the first plan charge never happens. Export all calls/data (CSV + JSON) anytime.</p></details>
+      <details><summary>How do trial, setup, and cancellation work?</summary><p>Your 14-day free trial starts after card checkout, collected securely by Stripe. $0 is due today and there is no charge during the trial. There is no setup fee on any plan — done-for-you setup (setup call, agent configuration, test call) is included free — and $0 is due today on monthly or annual billing. Annual billing is 2 months free. Cancel anytime before the trial ends — in the Stripe billing portal, no retention call — and the first plan charge never happens. Export all calls/data (CSV + JSON) anytime.</p></details>
       <details><summary>Which physician specialties do you support?</summary><p>Primary care, internal medicine, pediatrics, cardiology, dermatology, orthopedics, OB/GYN, ophthalmology/optometry, ENT, gastroenterology, neurology, psychiatry/therapy, physiotherapy/rehab, chiropractic, urgent care, dental, and other practices. Appointment types, durations, providers and intake questions are configured per specialty during setup.</p></details>
       <details><summary>Does Mia give medical advice or approve refills?</summary><p>Never. Mia captures the reason for visit in the caller's own words, routes prescription-refill requests to the provider for review, captures insurance for verification without promising coverage, and directs red-flag symptoms (such as chest pain or shortness of breath) to 911/emergency care while alerting your practice.</p></details>
       <details><summary>Why do you need a card if the trial is free?</summary><p>Card-first keeps founding-pilot setup slots for serious practices — we configure your agent by hand. $0 is charged today and nothing is charged for 14 days; cancel in Stripe anytime before the trial ends and you pay nothing. No setup fee on any plan.</p></details>
@@ -543,8 +545,8 @@
  <div class="exit-card"><button class="exit-close" aria-label="Close">×</button>
   <p class="night-eyebrow" style="color:#7c3aed">Before you go</p>
   <h2 id="exitTitle">See Mia book a call first — free.</h2>
-  <p>1-minute interactive demo for your specialty, no signup. Or start today: <strong>$0 due today</strong>, no setup fee, 25-call free trial, no card.</p>
-  <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#demo">▶ Try the demo</a><a class="btn btn-ghost btn-lg" href="signup.html?mode=free&amp;plan=starter">Start free — no card</a></div>
+  <p>1-minute interactive demo for your specialty, no signup. Or start today: <strong>$0 due today</strong>, no setup fee, 14-day free trial after card checkout, $0 due today.</p>
+  <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#demo">▶ Try the demo</a><a class="btn btn-ghost btn-lg" href="signup.html?plan=starter">Start 14-day trial — $0 today</a></div>
   <p class="fineprint">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p>
  </div>
 </div>
@@ -553,10 +555,10 @@
 <footer class="site-footer">
   <img src="logo.svg" alt="BookMyCall AI logo" class="footer-logo">
   <p><strong>BookMyCall AI</strong> — never miss a booking · <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> · <a href="https://bookmycall.pulsecrafts.com">bookmycall.pulsecrafts.com</a></p>
-  <nav class="seo-footer-links" aria-label="Popular pages"><a href="/ai-receptionist-for-doctors">AI receptionist for doctors</a> · <a href="/ai-receptionist-for-dental-practices">AI receptionist for dental</a> · <a href="/ai-receptionist-for-hvac">AI receptionist for HVAC</a> · <a href="/medical-answering-service">Medical answering service</a> · <a href="/dental-answering-service">Dental answering service</a> · <a href="/hvac-answering-service">HVAC answering service</a> · <a href="/24-7-answering-service">24/7 answering service</a> · <a href="/spanish-answering-service">Spanish answering service</a> · <a href="/after-hours-answering-service">After-hours answering service</a> · <a href="/missed-call-text-back">Missed-call text back</a> · <a href="/ai-appointment-booking">AI appointment booking</a> · <a href="/appointment-reminder-service">Appointment reminders</a> · <a href="/virtual-receptionist-pricing">Virtual receptionist pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI vs answering service</a> · <a href="/ai-receptionist-for-small-business">AI receptionist for small business</a> · <a href="/insights">Insights</a></nav>
+  <nav class="seo-footer-links" aria-label="Popular pages"><a href="/ai-receptionist-for-doctors">AI receptionist for doctors</a> · <a href="/ai-receptionist-for-dental-practices">AI receptionist for dental</a> · <a href="/ai-receptionist-for-hvac">AI receptionist for HVAC</a> · <a href="/medical-answering-service">Medical answering service</a> · <a href="/dental-answering-service">Dental answering service</a> · <a href="/hvac-answering-service">HVAC answering service</a> · <a href="/24-7-answering-service">24/7 answering service</a> · <a href="/spanish-answering-service">Spanish answering service</a> · <a href="/after-hours-answering-service">After-hours answering service</a> · <a href="/missed-call-text-back">Missed-call text back</a> · <a href="/ai-appointment-booking">AI appointment booking</a> · <a href="/appointment-reminder-service">Appointment reminders</a> · <a href="/virtual-receptionist-pricing">Virtual receptionist pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI vs answering service</a> · <a href="/ai-receptionist-for-small-business">AI receptionist for small business</a> · <a href="/insights">Insights</a> · <a href="/download">Download mobile app</a></nav>
   <p class="fineprint">AI receptionist for physician practices, dental, and HVAC. Demo conversations and dashboard data on this page are illustrative samples. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/compliance">Compliance &amp; BAA</a></p>
 <p class="parent-disclosure">BookMyCall AI is a product of <a href="https://pulsecrafts.com">PulseCrafts LLC</a>, its parent company.</p></footer>
 
 <script src="analytics.js" defer></script>
-<script src="app.js" defer></script><script src="script.js" defer></script><script src="calendar-ui.js" defer></script><script src="premium.js" defer></script><script src="pwa.js" defer></script><script src="track.js" defer></script><script src="ux.js" defer></script><script src="conversion.js" defer></script><div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="#demo" data-call-mia>📞 Call Mia</a><a class="btn btn-primary" href="signup.html?mode=free&amp;plan=starter">Free — no card</a></div><script src="level2.js" defer></script><script src="p0.js" defer></script></body>
+<script src="app.js" defer></script><script src="script.js" defer></script><script src="calendar-ui.js" defer></script><script src="premium.js" defer></script><script src="pwa.js" defer></script><script src="track.js" defer></script><script src="ux.js" defer></script><script src="conversion.js" defer></script><div class="mobile-cta" aria-label="Quick actions"><a class="btn btn-ghost" href="#demo" data-call-mia>📞 Call Mia</a><a class="btn btn-primary" href="signup.html?plan=starter">14-day trial · $0 today</a></div><script src="level2.js" defer></script><script src="p0.js" defer></script></body>
 </html>
