@@ -59,7 +59,7 @@ details.session summary{cursor:pointer;font-size:13.5px;line-height:1.6}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 20px 34px}
 .hidden{display:none!important}
 @media(max-width:640px){.card .value{font-size:23px}main{padding:14px}.funnel-row{grid-template-columns:1fr auto}.funnel-bar{grid-column:1/-1}}
-</style><link rel="stylesheet" href="ux.css"></head>
+</style><link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="/mobile.css"></head>
 <body>
 <header class="top">
   <div class="brand"><img src="logo.svg" alt=""><div><h1>BookMyCall AI — Owner Dashboard</h1><small>Visitors · behaviour · subscriptions · revenue</small></div></div>
@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 20px 34p
 </nav><div style="max-width:1220px;margin:14px auto 0;padding:0 22px"><p style="color:#5b5785;margin:0"><strong>How to read this:</strong> Overview = headline numbers. Journey &amp; Funnel = how far visitors get before leaving. Visitors = each person’s page-by-page path. Subscriptions/Payments = real Stripe money. Leads = demo requests.</p></div>
 <div id="gate" class="gate hidden"></div>
 <main id="dash" class="hidden">
-  <div id="notices"></div>
+  <div id="notices"></div><section class="panel" id="attention" style="border-left:5px solid var(--coral)"><h2>⚠️ Needs attention</h2><div id="attentionBody" class="hint">Loading…</div></section>
 
   <div data-pane="overview">
     <div class="cards" id="overviewCards"></div>
@@ -200,6 +200,8 @@ function render(){
    card("Checkouts",s.checkoutSessions?s.checkoutSessions.created:"—",
      s.checkoutSessions?`${s.checkoutSessions.complete} completed · ${s.checkoutSessions.open} open · ${s.checkoutSessions.expired} expired`:"")
   ].join("");
+  const att=[];if(t.pastDue)att.push(`<b>${t.pastDue} past-due</b> subscription(s) — check Stripe`);if((s.trialEndingSoon||[]).length)att.push(`<b>${s.trialEndingSoon.length} trial(s) ending in 7 days</b>`);if((d.bookings||{}).pending)att.push(`<b>${d.bookings.pending} booking(s) pending calendar</b>`);if(s.checkoutSessions&&s.checkoutSessions.open)att.push(`<b>${s.checkoutSessions.open} open checkout(s)</b> not completed`);if(d.leads.total)att.push(`<b>${d.leads.total} lead(s)</b> to follow up`);if(!d.store.durable)att.push(`Visitor store is <b>not durable</b> — counts can reset on redeploy`);
+  $("attentionBody").innerHTML=att.length?att.map(x=>"• "+x).join("<br>"):"✅ Nothing urgent. No past-due, expiring trials or pending bookings.";
   $("glanceHint").textContent="Stripe numbers are real and live. Test checkout sessions are not counted as customers. Behaviour tracking starts from the 29 Dec 2026 dashboard upgrade.";
   $("glance").innerHTML=bars("Deepest step reached",b.deepestStep||[])+bars("Top pages",v.topPages||[])+
    bars("Top clicked buttons",b.topCtas||[])+bars("Plan interest",b.planInterest||[]);
@@ -312,4 +314,4 @@ async function load(){
 }
 load();
 </script>
-<script src="ux.js" defer></script></body></html>
+<script src="ux.js" defer></script><script>window.ADMIN_REVIEWS={offers:["14-day trial $0 today", "No setup fee", "Annual: 2 months free"]}</script><script src="/admin-reviews.js" defer></script></body></html>
