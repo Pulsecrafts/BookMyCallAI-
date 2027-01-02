@@ -1,0 +1,17 @@
+/* P0: Call Mia now, AI disclosure, human handoff, no-card trial, proof */
+.p0-disclosure{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;font-size:.92rem}
+.p0-disclosure b{color:#312e81}
+.call-mia-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,#1e1b4b,#4c1d95);color:#fff}
+.call-mia-bar p{margin:0;flex:1;min-width:220px}
+.call-mia-bar small{display:block;opacity:.85;margin-top:4px}
+.btn-call{background:#22c55e!important;color:#052e16!important;font-weight:800;border:0;cursor:pointer}
+.btn-human{background:#fff!important;color:#312e81!important;font-weight:700;border:0;cursor:pointer}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.proof-card{border:1px solid #e0e7ff;border-radius:18px;padding:18px;background:#fff}
+.proof-card h3{margin:.2rem 0}.proof-card details{margin-top:10px}.proof-card summary{cursor:pointer;font-weight:700}
+.proof-tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.honest-proof{margin-top:16px;padding:14px;border:1px dashed #a5b4fc;border-radius:14px;background:#f8fafc}
+.trial-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.trial-choice label{border:2px solid #e0e7ff;border-radius:14px;padding:12px;cursor:pointer}
+.trial-choice label:has(input:checked){border-color:#4f46e5;background:#eef2ff}
+@media(max-width:640px){.trial-choice{grid-template-columns:1fr}.call-mia-bar .btn{width:100%}}

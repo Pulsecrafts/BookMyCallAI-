@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start your 14-day trial — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI founding-pilot trial. Plans from $9/mo to $349/mo, no setup fee, $0 due today. Card first, cancel anytime. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
+<title>Start free — 25 calls, no card — BookMyCall AI</title><meta name="description" content="Start your BookMyCall AI 25-call free trial, no card. Plans from $9/mo to $349/mo, no setup fee, $0 due today. A product of PulseCrafts LLC."><meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Start your 14-day trial — BookMyCall AI"><meta property="og:description" content="AI receptionist for physician practices of every specialty, dental and HVAC. From $9/mo, no setup fee, 14-day card-first trial."><meta property="og:type" content="website"><meta property="og:url" content="https://bookmycall.pulsecrafts.com/signup"><meta property="og:image" content="https://bookmycall.pulsecrafts.com/logo.svg"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1e1b4b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.svg">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="conversion.css"><link rel="stylesheet" href="level2.css"></head><body class="signup-page">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="ux.css"><link rel="stylesheet" href="conversion.css"><link rel="stylesheet" href="level2.css"><link rel="stylesheet" href="/mobile.css"><link rel="stylesheet" href="p0.css"></head><body class="signup-page">
 <main class="signup-split">
  <section class="signup-brand" aria-label="Why BookMyCall AI">
   <a class="brand signup-logo" href="index.html"><img src="logo.svg" alt="BookMyCall AI logo" class="brand-logo"><span><strong>BookMyCall <span class="brand-accent">AI</span></strong><small>Never miss a booking</small></span></a>
   <p class="signup-eyebrow">Doctors, clinics &amp; HVAC</p>
-  <h1>Your night shift starts with a <span class="grad-text">14-day trial.</span></h1>
+  <h1>Your night shift starts <span class="grad-text">free — no card.</span></h1>
   <p class="signup-lead">Mia is configured for your services, prices, hours and emergency rules — then you approve a test call before forwarding goes live.</p>
   <ul class="signup-points">
    <li><strong>English + Spanish</strong> answering, booking &amp; emergency triage</li>
@@ -19,15 +19,19 @@
   <div class="signup-summary" aria-live="polite">
    <span>Your plan</span><strong id="sumPlan">Core — $149/mo · 300 calls/mo</strong>
    <span id="sumBilling">Monthly billing</span>
-   <small>14 days free after card checkout · plan $0 during trial</small>
+   <small id="sumTrial">25 calls free · no card · card only at setup/go-live</small>
   </div>
   <p class="signup-parent">BookMyCall AI is a product of PulseCrafts LLC, its parent company.</p>
  </section>
  <section class="signup-form-wrap" aria-label="Create your account">
   <div class="signup-card">
-   <p class="signup-step">Step 1 of 2 · Account &amp; plan · about 2 minutes</p><ol class="ux-steps" aria-label="Signup progress"><li class="on">1. Account &amp; plan</li><li>2. Card (Stripe)</li><li>Then: setup call</li></ol>
+   <p class="signup-step">Free start · Account &amp; plan · about 2 minutes</p><ol class="ux-steps" aria-label="Signup progress"><li class="on">1. Account &amp; plan</li><li>2. Free demo / setup call</li><li>Card only at go-live</li></ol>
    <h2>Create your account</h2>
-   <p class="section-sub"><strong>Card required before your 14-day free trial starts.</strong> No plan charge during the trial; cancel anytime before it ends. Card is collected securely by Stripe, never by us.</p>
+   <p class="section-sub" id="trialSub"><strong>25-call free trial — no card required.</strong> Try Mia first; a card is only needed when you choose a plan at setup/go-live.</p>
+   <div class="trial-choice" role="radiogroup" aria-label="Trial type">
+    <label><input type="radio" name="trialMode" value="free" checked> <strong>Free — no card</strong><br><small>25-call trial · demo + setup call · $0 today</small></label>
+    <label><input type="radio" name="trialMode" value="card"> <strong>Plan trial — card first</strong><br><small>14 days free via Stripe · $0 today · cancel anytime</small></label>
+   </div>
    <form class="auth-form" id="f">
     <div class="grid-2">
      <label>Your name *<input name="name" required autocomplete="name" placeholder="Jordan Smith"></label>
@@ -47,9 +51,9 @@
     </fieldset>
     <label class="check"><input type="checkbox" required> I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
     <p class="parent-disclosure">BookMyCall AI is a product of PulseCrafts LLC, its parent company. Payments are processed by Stripe for PulseCrafts LLC. Founding pilot: live voice/SMS are configured during setup after signup and a test call you approve.</p>
-    <button class="btn btn-primary btn-lg btn-block" id="submitBtn" data-loading="Taking you to Stripe…">Continue to secure card checkout →</button>
+    <button class="btn btn-primary btn-lg btn-block" id="submitBtn">Start free — no card →</button>
     <p class="form-status" id="st" role="status"></p>
-    <p class="signup-trust">🔒 Stripe secure checkout · $0 due today · No setup fee · No long-term contract · Cancel in-app anytime · Export data anytime</p><div class="signup-sticky-summary" id="stickySummary" aria-live="polite"></div>
+    <p class="signup-trust">✓ No card for free trial · $0 due today · No setup fee · Stripe only when you choose a plan · Cancel anytime</p><div class="signup-sticky-summary" id="stickySummary" aria-live="polite"></div>
    </form>
    <p class="signup-login">Already have an account? <a href="login.html">Log in</a> · <a href="index.html#demo">Try the demo first</a></p>
    <p class="fineprint">Questions before you start? Email <a href="mailto:sales@pulsecrafts.com">sales@pulsecrafts.com</a> — a human replies. Account is stored only in this browser until production auth is connected.</p>
@@ -67,11 +71,18 @@ function due(){const plan=document.querySelector("[name=plan]:checked").value,b=
  $("#dueToday").textContent=b==="monthly"
   ?"Due today: $0 USD. No setup fee. Then $0 for 14 days, then $"+P.price+"/mo USD unless you cancel."
   :"Due today: $0 USD. No setup fee. Then $0 for 14 days, then $"+(P.price*10).toLocaleString()+"/yr USD (2 months free) unless you cancel.";}
-document.querySelectorAll("[name=plan]").forEach(r=>r.onchange=due);$("#billingSel").onchange=due;due();
+document.querySelectorAll("[name=plan]").forEach(r=>r.onchange=()=>{due();if(window.syncMode)syncMode()});$("#billingSel").onchange=()=>{due();if(window.syncMode)syncMode()};due();
 const pre=new URLSearchParams(location.search);
-if(PLANS[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()}
+function trialMode(){return document.querySelector("[name=trialMode]:checked").value}
+function syncMode(){const free=trialMode()==="free";
+ $("#submitBtn").textContent=free?"Start free — no card →":"Continue to secure card checkout →";
+ $("#trialSub").innerHTML=free?"<strong>25-call free trial — no card required.</strong> Try Mia first; a card is only needed when you choose a plan at setup/go-live.":"<strong>14-day plan trial — card first via Stripe.</strong> $0 due today, no charge during trial, cancel anytime before it ends.";
+ $("#sumTrial").textContent=free?"25 calls free · no card · card only at setup/go-live":"14 days free after card checkout · $0 during trial";
+ $("#dueToday").textContent=free?"Due today: $0 USD. No card collected. 25-call free trial; choose a plan only at setup/go-live.":$("#dueToday").textContent;}
+document.querySelectorAll("[name=trialMode]").forEach(r=>r.onchange=()=>{due();syncMode()});
+if(PLANS[pre.get("plan")]){document.querySelector("[name=plan][value="+pre.get("plan")+"]").checked=true;due()} if(pre.get("mode")==="card"){document.querySelector("[name=trialMode][value=card]").checked=true} syncMode();
 if(pre.get("checkout")==="cancelled"){$("#st").textContent="Checkout cancelled — no card collected, no trial started. Pick a plan and continue when ready.";$("#st").className="form-status err"}
-$("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disabled=true;btn.textContent="Redirecting to Stripe…";
+$("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disabled=true;btn.textContent=trialMode()==="free"?"Starting your free trial…":"Redirecting to Stripe…";
  const d=Object.fromEntries(new FormData(e.target));d.email=d.email.trim().toLowerCase();
  let users=read("bmc_users",[]);let user=users.find(u=>u.email===d.email);
  if(user&&user.pass!==await hash(d.password)){btn.disabled=false;btn.textContent="Continue to card checkout";$("#st").innerHTML="An account with this email already exists in this browser — <a href='login.html'>log in</a> instead, or use a different email.";$("#st").className="form-status err";return}
@@ -84,6 +95,10 @@ $("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#submitBtn");btn.disa
    billing:d.billing,setup:0,
    status:"Payment required — add card to start 14-day trial",renews:"Trial starts after card checkout"};
   saveState(s);}
+ if(trialMode()==="free"){const s2=state();if(s2){s2.plan={...s2.plan,name:"Free trial",price:0,callsIncluded:25,minutesIncluded:25,billing:"free",setup:0,status:"25-call free trial — no card collected",renews:"Choose a plan at setup/go-live"};saveState(s2);}
+  bmcTrack("free_trial_no_card",{plan:d.plan});
+  $("#st").innerHTML="✅ Free 25-call trial started — no card collected. Taking you to setup…";$("#st").className="form-status ok";
+  setTimeout(()=>location.href="onboarding.html?free=1",700);return}
  try{await startCheckout({plan:d.plan,billing:d.billing,email:d.email,business:d.business,returnTo:"signup"})}
  catch(err){btn.disabled=false;btn.textContent="Continue to card checkout";
   $("#st").innerHTML="Account created, but card checkout could not start: "+err.message+

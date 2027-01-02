@@ -12,7 +12,8 @@ const TRADES = {
       "How much is a tune-up?",
       "Are you open on Sunday?",
       "There's a burning smell from my furnace",
-      "I need to reschedule my appointment"
+      "I need to reschedule my appointment",
+      "I want to talk to a human"
     ],
     scenarios: {
       booking: [
@@ -204,6 +205,7 @@ function addMsg(who, text) {
     div.appendChild(label);
   }
   div.appendChild(document.createTextNode(text));
+  if(who!=="system"&&window.miaSpeak)window.miaSpeak(text,who);
   chatEl.appendChild(div);
   chatEl.scrollTop = chatEl.scrollHeight;
   return div;
@@ -229,7 +231,7 @@ function setOutcome(o) {
     });
   outcomeCard.appendChild(dl);
   const cta=document.createElement("p");
-  cta.innerHTML='<a class="btn btn-primary btn-block" href="signup.html?plan=starter">Get Mia for my business — $0 due today →</a><span class="fineprint">14-day trial · no setup fee · cancel anytime · test call before go-live</span>';
+  cta.innerHTML='<a class="btn btn-primary btn-block" href="signup.html?mode=free&plan=starter">Start 25-call free trial — no card →</a><span class="fineprint">No card to start · no setup fee · card only at setup/go-live · test call before go-live</span>';
   outcomeCard.appendChild(cta);
   if(window.bmcTrack)bmcTrack("demo_completed",{});
 }
@@ -245,7 +247,9 @@ async function playScenario(name) {
   callStatus.textContent = "● Call in progress — " + TRADES[currentTrade].biz;
   startTimer();
   addMsg("system", "📞 Incoming call answered by Mia (after-hours)");
-  const lines = TRADES[currentTrade].scenarios[name];
+  const disclosure=["agent","Hi, thanks for calling "+TRADES[currentTrade].biz+". This is Mia, your AI receptionist — I can book, triage, or hand you to a human anytime. Just say \u201chuman\u201d."];
+  const humanLines=[["caller","I want to talk to a human please."],["agent","Of course — I'll hand you to a human now with your name, number and the reason for your call, so you don't have to repeat yourself. Is this urgent, or shall I book a callback during office hours?"],["caller","Callback is fine, it's about my bill."],["agent","Done — I've created a callback task for the team flagged as a billing question, with this transcript attached. A human will call you back during office hours."]];
+  const lines = name==="human" ? [disclosure,...humanLines] : [disclosure,...TRADES[currentTrade].scenarios[name]];
   for (const [who, text] of lines) {
     if (who === "agent") { showTyping(); await wait(900); hideTyping(); }
     else await wait(650);
@@ -255,7 +259,7 @@ async function playScenario(name) {
   addMsg("system", "✅ Summary texted to owner · Transcript saved to dashboard");
   callStatus.textContent = "Call ended — summary sent to you";
   stopTimer();
-  setOutcome(TRADES[currentTrade].outcomes[name]);
+  setOutcome(name==="human"?{outcome:"Warm human handoff",urgency:"Normal",detail:"Caller asked for a human — context + transcript passed",when:"Office-hours callback",next:"Callback task created · No repeat needed"}:TRADES[currentTrade].outcomes[name]);
   playing = false;
 }
 
@@ -269,7 +273,7 @@ function resetDemo() {
   greet();
 }
 function greet() {
-  addMsg("agent", "Hi, thanks for calling " + TRADES[currentTrade].biz + ". This is Mia, your AI receptionist. How can I help — booking, an emergency, pricing, or our hours?");
+  addMsg("agent", "Hi, thanks for calling " + TRADES[currentTrade].biz + ". This is Mia, your AI receptionist. How can I help — booking, an emergency, pricing, hours, or say \u201chuman\u201d anytime for a person?");
 }
 
 /* Free-text rule-based replies */
@@ -304,8 +308,8 @@ function replyTo(text) {
     return { msg: TRADES[currentTrade].scenarios.booking[1][1] + " " + TRADES[currentTrade].scenarios.booking[3][1],
       outcome: TRADES[currentTrade].outcomes.booking };
   if (/(human|person|manager|owner|complaint)/.test(t))
-    return { msg: "Of course — I'll pass your message and number to the team right away and they'll call you back during office hours. Is there anything urgent I should flag for them?",
-      outcome: { outcome: "Message taken", urgency: "Normal", detail: "Caller asked for a human callback", when: "Next office hours", next: "Callback task created for office" } };
+    return { msg: "Of course — I'm Mia, the AI receptionist, and I'll hand you to a human now with your details and this conversation, so you don't repeat yourself. Is this urgent for an immediate transfer to the on-call person, or shall I book an office-hours callback?",
+      outcome: { outcome: "Warm human handoff", urgency: "Normal", detail: "Caller asked for a human — context + transcript passed", when: "Immediate transfer or callback", next: "Human takes over with full context" } };
   return { msg: "I can help with booking an appointment, an emergency, pricing, or our hours. Which of those do you need?",
     outcome: { outcome: "General enquiry", urgency: "Normal", detail: "Caller exploring options", when: "—", next: "Guided to booking / emergency / pricing" } };
 }
