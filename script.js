@@ -2,56 +2,6 @@
 
 /* ---------- Trade content ---------- */
 const TRADES = {
-  hvac: {
-    biz: "Summit Air HVAC",
-    line: "Built for HVAC: no-cool / no-heat emergencies, tune-up bookings, service-area checks, and dispatch-ready job notes.",
-    heroCustomer: "Sarah M. · Austin, TX",
-    heroJob: "AC no-cool diagnostic",
-    tryAsking: [
-      "My AC is blowing warm air",
-      "How much is a tune-up?",
-      "Are you open on Sunday?",
-      "There's a burning smell from my furnace",
-      "I need to reschedule my appointment",
-      "I want to talk to a human"
-    ],
-    scenarios: {
-      booking: [
-        ["caller", "Hi, my AC is blowing warm air. Can someone come out?"],
-        ["agent", "Hi, this is Mia with Summit Air HVAC — I can help with that. Is the system running but not cooling, or not turning on at all?"],
-        ["caller", "It's running, just warm air."],
-        ["agent", "Got it. I have tomorrow between 8–10 AM or 1–3 PM for a diagnostic visit. Which works better?"],
-        ["caller", "Tomorrow 8 to 10 works."],
-        ["agent", "Perfect — you're booked for tomorrow, 8–10 AM. Can I get your name and the service address? You'll get a confirmation text shortly, and the tech will call when they're on the way."]
-      ],
-      emergency: [
-        ["caller", "Our heat went out and it's freezing. My dad is 82 and lives with us."],
-        ["agent", "I'm sorry — with your dad at home, I'm treating this as urgent. I'm alerting our on-call technician right now with your number. Can you confirm the address and whether anyone is feeling unwell from the cold?"],
-        ["caller", "We're okay for now, just cold. Address is on file."],
-        ["agent", "Thank you. The on-call tech has been paged and will call you within 15 minutes. If anyone feels unwell, please call 911 first. Stay warm — help is on the way."]
-      ],
-      pricing: [
-        ["caller", "How much do you charge to fix an AC?"],
-        ["agent", "Great question. Our diagnostic visit is a flat fee that we confirm before booking, and it goes toward the repair if you proceed. Exact repair pricing depends on the part needed, so the tech quotes it on site before any work starts — no surprises. Want me to book a diagnostic?"],
-        ["caller", "Okay, that sounds fair."],
-        ["agent", "I can do tomorrow 10 AM–12 PM. Shall I hold that slot for you?"]
-      ],
-      hours: [
-        ["caller", "Are you open on weekends?"],
-        ["agent", "Our office hours are Monday to Friday, 7 AM–7 PM, and Saturday 8 AM–2 PM. For emergencies we have an on-call technician 24/7. Would you like to book a visit, or is this urgent?"],
-        ["caller", "Just booking a tune-up."],
-        ["agent", "I have Saturday at 9 AM available for a tune-up. Want me to reserve it?"]
-      ],
-      spanish: [["caller","Hola, mi aire acondicionado no enfría. ¿Pueden venir hoy?"],["agent","Hola, soy Mia de Summit Air HVAC. Claro que sí — ¿el sistema enciende pero no enfría, o no enciende?"],["caller","Enciende, pero sale aire caliente."],["agent","Perfecto. Tengo mañana de 8 a 10 AM o de 1 a 3 PM para la visita de diagnóstico. ¿Qué horario le conviene?"],["caller","Mañana a las 8, por favor."],["agent","Listo — quedó reservado para mañana de 8 a 10 AM. Recibirá un mensaje de confirmación y un recordatorio. ¿Me confirma su nombre y dirección?"]]
-    },
-    outcomes: {
-      booking: { outcome: "Appointment booked", urgency: "Normal", detail: "AC no-cool diagnostic", when: "Tomorrow, 8–10 AM", next: "Confirmation text sent · Job notes to dispatch" },
-      emergency: { outcome: "Emergency escalated", urgency: "HIGH", detail: "No heat, elderly resident at home", when: "Immediate", next: "On-call tech paged · Callback within 15 min" },
-      pricing: { outcome: "Price question answered", urgency: "Normal", detail: "Diagnostic fee explained, repair quoted on site", when: "Tomorrow, 10 AM–12 PM (offered)", next: "Awaiting caller confirmation" },
-      hours: { outcome: "Hours answered + booking offered", urgency: "Normal", detail: "Weekend hours + 24/7 emergency cover explained", when: "Saturday, 9 AM (offered)", next: "Awaiting caller confirmation" },
-      spanish: { outcome: "Appointment booked (Spanish)", urgency: "Normal", detail: "AC no-cool — caller served in Spanish", when: "Tomorrow, 8–10 AM", next: "Confirmation + reminder texts in Spanish" }
-    }
-  },
   dental: {
     biz: "BrightSmile Dental",
     line: "Built for dental: new-patient bookings, tooth-pain triage, insurance questions, and recall reminders that fill your chairs.",
@@ -178,7 +128,7 @@ function physicianTrade(sp) {
 Object.entries(SPECIALTIES).forEach(([key, sp]) => { TRADES[key] = physicianTrade(sp); });
 TRADES.doctors = TRADES.primary;
 
-let currentTrade = "hvac";
+let currentTrade = "primary";
 
 /* ---------- Demo simulator ---------- */
 const chatEl = document.getElementById("chat");
@@ -279,8 +229,7 @@ function greet() {
 /* Free-text rule-based replies */
 function replyTo(text) {
   const t = text.toLowerCase();
-  const hvac = currentTrade === "hvac";
-  const medical = !hvac && currentTrade !== "dental";
+  const medical = currentTrade !== "dental";
   if (medical && /(chest pain|short of breath|can'?t breathe|stroke|face drooping|slurred|severe bleeding|suicid|overdose|seizure|unconscious)/.test(t))
     return { msg: "Please hang up and call 911 right now, or go to the nearest emergency department. I can't assess emergencies over the phone, and I'm alerting the practice that you called.",
       outcome: TRADES[currentTrade].outcomes.emergency };
@@ -289,13 +238,11 @@ function replyTo(text) {
   if (medical && /(diagnos|what do i have|is it serious|should i take|medical advice)/.test(t))
     return { msg: "I can't diagnose or give medical advice — that's for your provider. I can book you an appointment and note your symptoms in your own words for the team. Would you like me to find a time?",
       outcome: { outcome: "Medical advice declined safely", urgency: "Normal", detail: "No diagnosis/advice given; booking offered", when: "To confirm", next: "Provider reviews caller's own words" } };
-  if (/(hola|gracias|aire acondicionado|dolor|muela|cita|mañana|no enfría|no enfria)/.test(t))
+  if (/(hola|gracias|dolor|muela|cita|mañana)/.test(t))
     return { msg: TRADES[currentTrade].scenarios.spanish[1][1] + " " + TRADES[currentTrade].scenarios.spanish[3][1],
       outcome: TRADES[currentTrade].outcomes.spanish };
-  if (/(emergency|urgent|burning smell|gas|flood|no heat|freezing|chipped|knocked out|swelling|bleeding|severe pain)/.test(t))
-    return { msg: hvac
-        ? "That sounds urgent — I'm alerting the on-call technician now with your number. Please confirm your address, and if you smell gas, leave the house and call 911 first."
-        : "That sounds urgent — I'm flagging this for the doctor and holding our next emergency slot. Is there swelling or bleeding that won't stop?",
+  if (/(emergency|urgent|chipped|knocked out|swelling|bleeding|severe pain)/.test(t))
+    return { msg: "That sounds urgent — I'm flagging this for the doctor and holding our next emergency slot. Is there swelling or bleeding that won't stop?",
       outcome: TRADES[currentTrade].outcomes.emergency };
   if (/(price|cost|how much|charge|fee|insurance)/.test(t))
     return { msg: TRADES[currentTrade].scenarios.pricing[1][1], outcome: TRADES[currentTrade].outcomes.pricing };
@@ -304,7 +251,7 @@ function replyTo(text) {
   if (/(reschedule|cancel|change my)/.test(t))
     return { msg: "No problem — I can move that for you. Can I take your name and the current appointment time? I have openings later this week I can offer instead.",
       outcome: { outcome: "Reschedule requested", urgency: "Normal", detail: "Caller asked to move appointment", when: "To confirm", next: "Office notified · New time offered" } };
-  if (/(book|appointment|schedule|tune-up|tune up|cleaning|checkup|warm air|not cooling|toothache|pain|broken|repair|come out|visit)/.test(t))
+  if (/(book|appointment|schedule|cleaning|checkup|toothache|pain|broken|visit)/.test(t))
     return { msg: TRADES[currentTrade].scenarios.booking[1][1] + " " + TRADES[currentTrade].scenarios.booking[3][1],
       outcome: TRADES[currentTrade].outcomes.booking };
   if (/(human|person|manager|owner|complaint)/.test(t))
@@ -359,15 +306,28 @@ function setTrade(trade) {
   document.getElementById("tradeLine").textContent = c.line;
   document.getElementById("heroCustomer").textContent = c.heroCustomer;
   document.getElementById("heroJob").textContent = c.heroJob;
+  const heroWhen = document.getElementById("heroWhen");
+  if (heroWhen) heroWhen.textContent = c.outcomes.booking.detail + " · " + c.outcomes.booking.when;
+  const heroTranscript = document.getElementById("heroTranscript");
+  if (heroTranscript) {
+    heroTranscript.innerHTML = "";
+    c.scenarios.booking.slice(0, 3).forEach(([who, text]) => {
+      const row = document.createElement("p");
+      const label = document.createElement("span");
+      label.textContent = who === "caller" ? "Patient" : "Mia";
+      row.append(label, document.createTextNode(" \u201c" + text + "\u201d"));
+      heroTranscript.appendChild(row);
+    });
+  }
   document.getElementById("phoneBiz").textContent = c.biz;
-  const label = trade === "hvac" ? "HVAC" : trade === "dental" ? "Dental"
+  const label = trade === "dental" ? "Dental"
     : (SPECIALTIES[trade] ? SPECIALTIES[trade].label : "Doctors & Clinics");
   document.getElementById("demoTradeNote").textContent =
     "Showing " + label + " flow — pick any specialty to see its scenarios.";
   const specSel = document.getElementById("specialtySelect");
   if (specSel && SPECIALTIES[trade]) specSel.value = trade;
   const sel = document.querySelector('select[name="trade"]');
-  if (sel) sel.value = trade === "hvac" ? "HVAC" : trade === "dental" ? "Dental" : label;
+  if (sel) sel.value = trade === "dental" ? "Dental" : label;
   renderTryList();
   resetDemo();
 }
@@ -384,30 +344,30 @@ document.querySelectorAll("[data-specialty]").forEach(b =>
 
 /* ---------- Dashboard mock (sample data) ---------- */
 const SAMPLE_CALLS = [
-  { time: "Today 11:42 PM", caller: "Sarah M.", reason: "AC no-cool", outcome: "booked", duration: "2m 14s", afterHours: true,
-    transcript: "Caller: Our AC stopped cooling and it's 89 degrees inside.\nMia: I'm sorry — let's get a tech out. I can book tomorrow 8–10 AM, or escalate tonight's on-call tech.\nCaller: Tomorrow morning works.\nMia: Booked. You'll get a confirmation text shortly." },
-  { time: "Today 9:17 PM", caller: "Robert D.", reason: "No heat, elderly resident", outcome: "emergency", duration: "1m 48s", afterHours: true,
-    transcript: "Caller: Our heat went out and my dad is 82.\nMia: I'm treating this as urgent and paging the on-call technician now. They'll call within 15 minutes." },
-  { time: "Today 6:03 PM", caller: "Priya K.", reason: "Tune-up price", outcome: "info", duration: "1m 05s", afterHours: false,
-    transcript: "Caller: How much is a tune-up?\nMia: I explained the flat tune-up fee and offered Saturday 9 AM. Caller said she'd check her calendar." },
-  { time: "Today 1:26 PM", caller: "Mike T.", reason: "Reschedule visit", outcome: "booked", duration: "1m 31s", afterHours: false,
-    transcript: "Caller: I need to move Thursday's visit.\nMia: Done — moved to Friday 10 AM–12 PM. Confirmation text sent." },
-  { time: "Yesterday 10:58 PM", caller: "Elena V.", reason: "Furnace noise", outcome: "booked", duration: "2m 02s", afterHours: true,
-    transcript: "Caller: Furnace is making a loud banging noise.\nMia: Booked a diagnostic for tomorrow 10 AM–12 PM and noted the noise description for the tech." },
-  { time: "Yesterday 7:44 PM", caller: "Unknown", reason: "Weekend hours", outcome: "info", duration: "0m 47s", afterHours: true,
-    transcript: "Caller: Are you open Sunday?\nMia: Office closed Sunday, 24/7 emergency cover available. Offered Saturday booking." },
-  { time: "Yesterday 12:15 PM", caller: "David W.", reason: "New system quote", outcome: "booked", duration: "3m 20s", afterHours: false,
-    transcript: "Caller: I need a quote for a new AC system.\nMia: Booked an in-home estimate for Wednesday 4 PM and collected home size and current system age." },
-  { time: "Mon 11:31 PM", caller: "Grace H.", reason: "Water leak at unit", outcome: "emergency", duration: "2m 37s", afterHours: true,
-    transcript: "Caller: Water is pooling around the indoor unit.\nMia: Guided caller to switch the system off at the thermostat, escalated to on-call tech." }
+  { time: "Today 11:42 PM", caller: "Maria G.", reason: "New-patient annual physical", outcome: "booked", duration: "2m 14s", afterHours: true,
+    transcript: "Patient: Hi, I'm a new patient and I need an annual physical this week.\nMia: Hi, this is Mia, your AI receptionist at Riverside Family Medicine. Dr. Patel has Thursday 9:40 AM or Friday 2:20 PM. May I take your name, callback number, reason for visit and insurance?\nPatient: Thursday 9:40 works.\nMia: Booked. I'll text your confirmation, intake form and reminder." },
+  { time: "Today 9:17 PM", caller: "Robert D.", reason: "Chest pain + shortness of breath", outcome: "emergency", duration: "1m 48s", afterHours: true,
+    transcript: "Patient: I have chest pain and feel short of breath.\nMia: Please hang up and call 911 right now, or go to the nearest emergency department. I'm alerting the practice that you called." },
+  { time: "Today 6:03 PM", caller: "Priya K.", reason: "Insurance question", outcome: "info", duration: "1m 05s", afterHours: false,
+    transcript: "Patient: Do you take my insurance?\nMia: I captured the insurer for the team to verify benefits before the visit; coverage and copay are confirmed only after verification." },
+  { time: "Today 1:26 PM", caller: "Mike T.", reason: "Reschedule follow-up", outcome: "booked", duration: "1m 31s", afterHours: false,
+    transcript: "Patient: I need to move Thursday's follow-up with Dr. Patel.\nMia: Done — moved to Friday 10:20 AM. Confirmation text sent." },
+  { time: "Yesterday 10:58 PM", caller: "Elena V.", reason: "Prescription refill request", outcome: "info", duration: "2m 02s", afterHours: true,
+    transcript: "Patient: Can I get my blood-pressure medication refilled?\nMia: I routed the request to your provider for review. Refills are never approved by me; the team confirms after provider review." },
+  { time: "Yesterday 7:44 PM", caller: "Unknown", reason: "Clinic hours", outcome: "info", duration: "0m 47s", afterHours: true,
+    transcript: "Patient: Are you open Saturday?\nMia: Clinic hours are Monday to Friday, 8 AM–5 PM; after-hours calls are answered by me and I can book the next available appointment." },
+  { time: "Yesterday 12:15 PM", caller: "David W.", reason: "Cardiology referral visit", outcome: "booked", duration: "3m 20s", afterHours: false,
+    transcript: "Patient: My doctor referred me to cardiology.\nMia: Booked a cardiology consultation and noted the referring doctor and reason in your own words for the team." },
+  { time: "Mon 11:31 PM", caller: "Grace H.", reason: "Same-day sick visit", outcome: "booked", duration: "2m 37s", afterHours: true,
+    transcript: "Patient: I need a same-day sick visit tomorrow.\nMia: Booked the first urgent-care slot and noted your symptoms in your own words. If symptoms become severe, call 911." }
 ];
 const BOOKINGS = [
-  { when: "Tomorrow · 8–10 AM", who: "Sarah M.", what: "AC no-cool diagnostic", where: "Austin, TX" },
-  { when: "Tomorrow · 10 AM–12 PM", who: "Elena V.", what: "Furnace noise diagnostic", where: "Round Rock, TX" },
-  { when: "Friday · 10 AM–12 PM", who: "Mike T.", what: "Maintenance visit (rescheduled)", where: "Cedar Park, TX" },
-  { when: "Saturday · 9:00 AM", who: "Priya K. (tentative)", what: "Seasonal tune-up", where: "Austin, TX" },
-  { when: "Wednesday · 4:00 PM", who: "David W.", what: "New system estimate", where: "Pflugerville, TX" },
-  { when: "Today · On-call", who: "Robert D.", what: "No-heat emergency — tech paged", where: "Austin, TX" }
+  { when: "Thursday · 9:40 AM", who: "Maria G.", what: "Annual physical with Dr. Patel", where: "Riverside Family Medicine" },
+  { when: "Friday · 10:20 AM", who: "Mike T.", what: "Follow-up visit (rescheduled)", where: "Riverside Family Medicine" },
+  { when: "Friday · 2:20 PM", who: "Priya K. (tentative)", what: "New-patient visit — insurance verification pending", where: "Riverside Family Medicine" },
+  { when: "Monday · 11:00 AM", who: "David W.", what: "Cardiology consultation", where: "HeartCare Cardiology" },
+  { when: "Tuesday · 8:30 AM", who: "Grace H.", what: "Same-day sick visit", where: "CityCare Urgent Care" },
+  { when: "Today · On-call", who: "Robert D.", what: "Red-flag call — 911 advised, practice alerted", where: "Riverside Family Medicine" }
 ];
 
 function renderDashboard() {
